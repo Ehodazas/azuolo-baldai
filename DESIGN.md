@@ -1,7 +1,7 @@
 # DESIGN.md – Ąžuolo Baldai V1, kryptingas tobulinimas
 
 > Vieša versija – `main` (https://ehodazas.github.io/azuolo-baldai/). Žymos: `v1-pries-tobulinima`, `v1-pries-tekstus`, `v1-pries-dizaina`.
-> **Būsena: 2026-12-30 užbaigta ir paskelbta (`main`).** Atkūrimo žyma prieš paskutinį skelbimą – `v1-pries-apie`.
+> **Būsena: 2026-12-30 užbaigta ir paskelbta (`main`).** Paskutinis skelbimas 2026-12-31 (kvietimas ir poraštė); atkūrimo žyma prieš jį – `v1-pries-poraste`.
 
 ## Project passport
 - Type: product. Site model: catalogue + service/leads (perkama ne internetu, o per užklausą).
