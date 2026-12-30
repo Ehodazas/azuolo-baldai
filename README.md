@@ -28,11 +28,11 @@ Sugeneruotų `*.html`, `js/`, `styles.css` ranka nekeiskite.
 ## Testų rezultatai (2026-12-30, šis kompiuteris)
 | Patikra | Prieš | Po |
 |---|---|---|
-| `npm run gate:final` (Chromium kompiuteryje ir telefone, WebKit iPhone režimu) | – | PASS (2026-12-30, `5e664f8`): 627 pavyko, 0 nepavyko, 81 praleistas (skirti kitam įrenginio tipui) |
-| Lighthouse telefone, 3 eigų mediana | 71 | pradžia 92, „Apie mus“ 97, projektai 92, medžiagos ir konfigūratorius 100; prieinamumas, gera praktika ir SEO 100 |
-| LCP / CLS / TBT | 2,5 s / 0 / 1 200 ms | 2,3 s / 0 / 99 ms |
+| `npm run gate:final` (Chromium kompiuteryje ir telefone, WebKit iPhone režimu) | – | PASS (2026-12-31, `d1a0ef5`): 636 pavyko, 0 nepavyko, 81 praleistas (skirti kitam įrenginio tipui) |
+| Lighthouse telefone, 3 eigų mediana | 71 | pradžia 96, „Apie mus“ 97, projektai 92, medžiagos ir konfigūratorius 100; prieinamumas, gera praktika ir SEO 100 |
+| LCP / CLS / TBT | 2,5 s / 0 / 1 200 ms | 2,3 s / 0 / 92 ms |
 | axe | 3 pažeidimų rūšys | 0 visuose 24 puslapiuose |
-| Pradžios ilgis 1440 / 390 px | 13 988 / 19 685 px | 8 719 / 11 028 px |
+| Pradžios ilgis 1440 / 390 px | 13 988 / 19 685 px | 5 680 / 6 572 px |
 
 Lighthouse matuota vietinėje gamybinėje versijoje. Firefox, tikras telefonas, ekrano skaitytuvas ir PHP siuntimas nepatikrinti.
 **Netikrinta:** tikras telefonas ir tikra „Safari“, PHP siuntimas, ekrano skaitytuvas gyvai.
