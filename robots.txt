@@ -1,7 +1,3 @@
-# Paieškos sistemoms leidžiama indeksuoti visą svetainę, išskyrus serverio dalį.
-# Persikėlus į savo domeną, pakeiskite adresą žemiau.
 User-agent: *
-Disallow: /azuolo-baldai/api/
-Disallow: /api/
-
+Allow: /
 Sitemap: https://ehodazas.github.io/azuolo-baldai/sitemap.xml

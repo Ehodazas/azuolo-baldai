@@ -1,0 +1,9 @@
+// Nuotraukų variantai: src/photos/*.jpg → img/<vardas>-<plotis>.avif ir vienas .webp atsarginis variantas.
+// Jau paruošti failai praleidžiami. Naudojimas: node src/images.mjs
+import sharp from 'sharp'; import { readdirSync, existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
+const IN='src/photos', OUT='img', W=[480,800,1200,1800]; mkdirSync(OUT,{recursive:true}); const man={};
+const job=async f=>{ const n=f.replace(/\.jpg$/,''); const m=await sharp(`${IN}/${f}`).metadata(); const ws=[...new Set(W.map(w=>Math.min(w,m.width)))]; man[n]={w:m.width,h:m.height,ws};
+  for(const w of ws){ const o=`${OUT}/${n}-${w}.avif`; if(!existsSync(o)) await sharp(`${IN}/${f}`).resize({width:w}).avif({quality:w>1000?46:50,effort:3}).toFile(o); }
+  const b=`${OUT}/${n}.webp`; if(!existsSync(b)) await sharp(`${IN}/${f}`).resize({width:Math.min(1000,m.width)}).webp({quality:72}).toFile(b); };
+const q=readdirSync(IN).filter(f=>f.endsWith('.jpg')&&statSync(`${IN}/${f}`).size>10000); await Promise.all([0].map(async()=>{while(q.length)await job(q.shift())}));
+writeFileSync('src/images.json',JSON.stringify(man,null,1)); console.log(Object.keys(man).length,'nuotraukos');

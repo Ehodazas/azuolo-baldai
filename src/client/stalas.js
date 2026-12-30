@@ -1,0 +1,128 @@
+// Stalo konfigūracijos taisyklės, kaina, vietų skaičius ir brėžinys.
+// Naudoja naršyklė (konfigūratorius, pradžios įrankis) ir Node testai. Be priklausomybių.
+//
+// KAINA yra PAVYZDINĖ: formulė ir koeficientai perimti iš V1 skaičiuoklės ir verslo dar nepatvirtinti.
+// Patvirtinus tikras kainas, keiskite tik PRICE.
+export const PRICE = { approved: false, perM2: 600, base: 380, metalLegs: 160, lacquer: 90 };
+
+export const WOOD = {
+  azuolas: { name: 'Ąžuolas', k: 1 }, uosis: { name: 'Uosis', k: 0.85 },
+  riesutmedis: { name: 'Riešutmedis', k: 1.45 }, berzas: { name: 'Beržas', k: 0.7 },
+};
+export const SHAPE = {
+  staciakampis: { name: 'Stačiakampis' }, uzapvalintas: { name: 'Užapvalintais kampais' },
+  ovalus: { name: 'Ovalus' }, apvalus: { name: 'Apvalus' },
+};
+export const LEGS = { medines: { name: 'Medinės kojos' }, metalines: { name: 'Metaliniai rėmai' } };
+export const FINISH = { alyva: { name: 'Alyva' }, lakas: { name: 'Lakas' } };
+export const EDGE = { tiesi: { name: 'Tiesi briauna' }, nuozulni: { name: 'Nuožulni briauna' }, apvali: { name: 'Užapvalinta briauna' } };
+export const WIDTHS = [80, 90, 100];
+export const LEN = { min: 120, max: 300, step: 5 };
+export const DIA = { min: 90, max: 150, step: 5 };
+export const DEFAULT = { wood: 'azuolas', shape: 'staciakampis', l: 180, w: 90, legs: 'medines', finish: 'alyva', edge: 'tiesi' };
+
+const clamp = (v, r) => Math.min(r.max, Math.max(r.min, Math.round((Number(v) || r.min) / r.step) * r.step));
+const own = (o, k, d) => (Object.prototype.hasOwnProperty.call(o, k) ? k : d);
+
+/** Bet kokią įvestį paverčia galiojančia konfigūracija. */
+export function normalize(c = {}) {
+  const n = {
+    wood: own(WOOD, c.wood, DEFAULT.wood), shape: own(SHAPE, c.shape, DEFAULT.shape), legs: own(LEGS, c.legs, DEFAULT.legs),
+    finish: own(FINISH, c.finish, DEFAULT.finish), edge: own(EDGE, c.edge, DEFAULT.edge),
+  };
+  if (n.shape === 'apvalus') { n.l = clamp(c.l ?? 120, DIA); n.w = n.l; }
+  else { n.l = clamp(c.l ?? DEFAULT.l, LEN); n.w = WIDTHS.includes(Number(c.w)) ? Number(c.w) : WIDTHS.reduce((a, b) => (Math.abs(b - (Number(c.w) || 90)) < Math.abs(a - (Number(c.w) || 90)) ? b : a)); }
+  return n;
+}
+
+/** Kainos dalys. Stalviršio plotas skaičiuojamas pagal stačiakampį ruošinį, iš kurio išpjaunama forma. */
+export function priceParts(cfg) {
+  const c = normalize(cfg);
+  const area = (c.l * c.w) / 10000;
+  const top = area * PRICE.perM2 * WOOD[c.wood].k;
+  const legs = c.legs === 'metalines' ? PRICE.metalLegs : 0;
+  const finish = c.finish === 'lakas' ? PRICE.lacquer : 0;
+  return { area, top, base: PRICE.base, legs, finish, total: Math.round((top + PRICE.base + legs + finish) / 10) * 10 };
+}
+export const price = cfg => priceParts(cfg).total;
+
+/** Apytikslis vietų skaičius: apie 60 cm stalo krašto žmogui. */
+export function seats(cfg) {
+  const c = normalize(cfg);
+  if (c.shape === 'apvalus') return Math.floor((Math.PI * c.l) / 62);
+  const allow = c.shape === 'ovalus' ? 44 : 16;
+  return Math.floor((c.l - allow) / 60) * 2 + 2;
+}
+
+/** Ar stalas telpa kambaryje: laisvas tarpas (cm) nuo stalo krašto iki sienos, stalui stovint viduryje.
+ *  90 cm patogu atitraukti kėdę ir praeiti, 70 cm užtenka tik atsisėsti. */
+export function clearance(cfg, roomL, roomW) {
+  const c = normalize(cfg); const a = Number(roomL), b = Number(roomW);
+  if (!(a >= 100 && a <= 2000 && b >= 100 && b <= 2000)) return null;
+  const long = Math.max(a, b), short = Math.min(a, b); const ends = Math.floor((long - c.l) / 2), sides = Math.floor((short - c.w) / 2); const m = Math.min(ends, sides);
+  return { ends, sides, fit: m >= 90 ? 'gerai' : m >= 70 ? 'ankšta' : m >= 0 ? 'per mažai' : 'netelpa' };
+}
+
+export const encode = cfg => { const c = normalize(cfg); return [c.wood, c.shape, `${c.l}x${c.w}`, c.legs, c.finish, c.edge].join('.'); };
+export function decode(code) {
+  const p = String(code || '').split('.');
+  if (p.length !== 6 || !/^\d{2,3}x\d{2,3}$/.test(p[2])) return null;
+  const [l, w] = p[2].split('x').map(Number);
+  if (!WOOD[p[0]] || !SHAPE[p[1]] || !LEGS[p[3]] || !FINISH[p[4]] || !EDGE[p[5]]) return null;
+  return normalize({ wood: p[0], shape: p[1], l, w, legs: p[3], finish: p[4], edge: p[5] });
+}
+
+export const eur = n => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€`;
+export const size = c => (c.shape === 'apvalus' ? `Ø ${c.l}\u00a0cm` : `${c.l}\u00a0×\u00a0${c.w}\u00a0cm`);
+export const describe = cfg => { const c = normalize(cfg); return `${WOOD[c.wood].name}, ${SHAPE[c.shape].name.toLowerCase()}, ${size(c)}, ${LEGS[c.legs].name.toLowerCase()}, ${FINISH[c.finish].name.toLowerCase()}, ${EDGE[c.edge].name.toLowerCase()}`; };
+
+/** Kampų spinduliai (cm): visos formos yra tas pats stačiakampis su skirtingu rx/ry, todėl forma gali tolygiai keistis. */
+export const radii = c => (c.shape === 'staciakampis' ? [1, 1] : c.shape === 'uzapvalintas' ? [12, 12] : [c.l / 2, c.w / 2]);
+
+/** Kėdžių vietos aplink stalą: [x, y, kampas] nuo stalo centro, cm. */
+export function chairs(cfg) {
+  const c = normalize(cfg); const n = seats(c); const out = []; const gap = 8;
+  if (c.shape === 'apvalus') {
+    for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI - Math.PI / 2; const r = c.l / 2 + gap; out.push([Math.cos(a) * r, Math.sin(a) * r, (a * 180) / Math.PI + 90]); }
+    return out;
+  }
+  const side = (n - 2) / 2; const usable = c.l - (c.shape === 'ovalus' ? 44 : 16);
+  for (let i = 0; i < side; i++) {
+    const x = -usable / 2 + (usable / side) * (i + 0.5);
+    const y = c.shape === 'ovalus' ? (c.w / 2) * Math.sqrt(Math.max(0, 1 - (x / (c.l / 2)) ** 2)) : c.w / 2;
+    out.push([x, -y - gap, 0], [x, y + gap, 180]);
+  }
+  out.push([c.l / 2 + gap, 0, 90], [-c.l / 2 - gap, 0, -90]);
+  return out;
+}
+
+const f = n => Math.round(n * 10) / 10;
+/** Stalas iš viršaus. Mastelis pastovus: 1 vienetas = 1 cm, todėl ilgesnis stalas ir ekrane ilgesnis. */
+export function planSVG(cfg, geo, { img = '' } = {}) {
+  const c = normalize(cfg); const g = geo || { l: c.l, w: c.w, r: radii(c) };
+  const X = 200, Y = 125; const x = X - g.l / 2, y = Y - g.w / 2;
+  const seat = chairs(c).map(([cx, cy, a]) => `<g transform="translate(${f(X + cx)} ${f(Y + cy)}) rotate(${f(a)})"><path class="ch" d="M-21-30h42a3 3 0 0 1 3 3V9a3 3 0 0 1-3 3h-42a3 3 0 0 1-3-3v-36a3 3 0 0 1 3-3Z"/><path class="ch-b" d="M-22-33q22-6 44 0"/></g>`).join('');
+  return `<g class="chairs">${seat}</g>
+<rect class="top-sh" x="${f(x)}" y="${f(y + 3)}" width="${f(g.l)}" height="${f(g.w)}" rx="${f(g.r[0])}" ry="${f(g.r[1])}"/>
+<clipPath id="tc"><rect x="${f(x)}" y="${f(y)}" width="${f(g.l)}" height="${f(g.w)}" rx="${f(g.r[0])}" ry="${f(g.r[1])}"/></clipPath>
+<g clip-path="url(#tc)">${img}<rect class="top-l" x="${f(x)}" y="${f(y)}" width="${f(g.l)}" height="${f(g.w)}" rx="${f(g.r[0])}" ry="${f(g.r[1])}"/></g>`;
+}
+/** Matmenų linijos planui. */
+export function dimsSVG(cfg, geo) {
+  const c = normalize(cfg); const g = geo || { l: c.l, w: c.w }; const X = 200, Y = 125;
+  const x1 = f(X - g.l / 2), x2 = f(X + g.l / 2), y1 = f(Y - g.w / 2), y2 = f(Y + g.w / 2);
+  const horizontal = `<path d="M${x1} 252H${x2}M${x1} 246v12M${x2} 246v12"/><text x="${X}" y="271" text-anchor="middle">${c.shape === 'apvalus' ? 'Ø ' : ''}${c.l} cm</text>`;
+  return c.shape === 'apvalus' ? horizontal : `${horizontal}<path d="M8 ${y1}V${y2}M2 ${y1}h12M2 ${y2}h12"/><text transform="translate(26 ${Y}) rotate(-90)" text-anchor="middle">${c.w} cm</text>`;
+}
+/** Stalas iš šono: kojos, briauna ir 75 cm aukštis. */
+export function sideSVG(cfg, geo) {
+  const c = normalize(cfg); const g = geo || { l: c.l }; const X = 200, T = 8, H = 75, th = 4;
+  const x1 = X - g.l / 2, x2 = X + g.l / 2; const round = c.shape === 'apvalus' || c.shape === 'ovalus';
+  const edge = c.edge === 'nuozulni' ? `M${f(x1)} ${T}H${f(x2)}L${f(x2 - 5)} ${T + th}H${f(x1 + 5)}Z`
+    : c.edge === 'apvali' ? `M${f(x1 + 2)} ${T}H${f(x2 - 2)}a2 2 0 0 1 0 ${th}H${f(x1 + 2)}a2 2 0 0 1 0-${th}Z` : `M${f(x1)} ${T}H${f(x2)}V${T + th}H${f(x1)}Z`;
+  const inset = round ? g.l * 0.2 : 8; const a = x1 + inset, b = x2 - inset; const B = T + H;
+  const legs = c.legs === 'medines'
+    ? `<path class="leg" d="M${f(a)} ${T + th}h7v${H - th}h-6ZM${f(b)} ${T + th}h-7v${H - th}h6Z"/><path class="apron" d="M${f(a + 7)} ${T + th}H${f(b - 7)}v8H${f(a + 7)}Z"/>`
+    : `<path class="metal" d="M${f(a + 2)} ${T + th + 1}L${f(a - 3)} ${B - 1}M${f(b - 2)} ${T + th + 1}L${f(b + 3)} ${B - 1}M${f(a - 2)} ${T + th + 1}h14M${f(b + 2)} ${T + th + 1}h-14"/>`;
+  return `<path class="floor" d="M-6 ${B}H406"/>${legs}<path class="slab" d="${edge}"/><g class="dim"><path d="M392 ${T}V${B}M386 ${T}h12M386 ${B}h12"/><text transform="translate(382 ${T + H / 2}) rotate(-90)" text-anchor="middle">75 cm</text></g>`;
+}

@@ -4,8 +4,42 @@
     {
       "name": "svetaine",
       "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude\\serve.ps1", "-Root", "."],
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".claude\\serve.ps1",
+        "-Root",
+        "."
+      ],
       "port": 5500
+    },
+    {
+      "name": "svetaine-v2",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".claude\\serve.ps1",
+        "-Root",
+        "../Svetain* v2",
+        "-Port",
+        "5501"
+      ],
+      "port": 5501
+    },
+    {
+      "name": "svetaine-v3",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../Svetainė v3/scripts/serve.mjs",
+        "../Svetainė v3/docs",
+        "5173"
+      ],
+      "port": 5173
     }
   ]
 }

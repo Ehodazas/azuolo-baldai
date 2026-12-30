@@ -1,0 +1,62 @@
+// Stalo konfigūratorius. Būsena (kaina, tekstai, nuoroda) atnaujinama iš karto, animuojamas tik brėžinys.
+import { $, $$, T, store, toast, topImage, calm, plural } from './app.js';
+const root = $('[data-cfg]'), form = $('.cfg__f', root), plan = $('[data-plan]', root), side = $('[data-side]', root), len = $('#c-l');
+const TONE = { azuolas: '#b98a55', uosis: '#d3b283', riesutmedis: '#6d4630', berzas: '#d9bd94' };
+let cfg = T.decode(location.hash.slice(1)) || { ...T.DEFAULT };
+let editing = store.has('stalas:' + T.encode(cfg)) ? 'stalas:' + T.encode(cfg) : null;
+let geo = { l: cfg.l, w: cfg.w, r: T.radii(cfg) }, raf = 0, lastWood = cfg.wood, lastRect = cfg.shape === 'apvalus' ? 180 : cfg.l;
+
+const paint = (g, prevWood) => {
+  plan.innerHTML = `<title id="pl-t">Stalas iš viršaus: ${T.describe(cfg)}</title>` + T.planSVG(cfg, g, { img: (prevWood ? topImage(prevWood) : '') + topImage(cfg.wood, prevWood ? ' class="nw"' : '') }) + `<g class="dim">${T.dimsSVG(cfg, g)}</g>`;
+  side.style.setProperty('--wt', TONE[cfg.wood]); side.innerHTML = '<title id="sd-t">Stalas iš šono, aukštis 75 cm</title>' + T.sideSVG(cfg, g); const m = $('[data-side-m]'); m.style.setProperty('--wt', TONE[cfg.wood]); m.innerHTML = T.sideSVG(cfg, g);
+};
+const draw = instant => {
+  cancelAnimationFrame(raf); const to = { l: cfg.l, w: cfg.w, r: T.radii(cfg) }; const from = geo; const wood = lastWood !== cfg.wood ? lastWood : null; lastWood = cfg.wood;
+  const still = from.l === to.l && from.w === to.w && from.r[0] === to.r[0] && from.r[1] === to.r[1];
+  if (instant || calm() || document.hidden || still) { geo = to; paint(geo, wood); if (wood && !calm()) $('.nw', plan)?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }); return; }
+  const t0 = performance.now(), D = 260; const mix = (a, b, k) => a + (b - a) * k;
+  const tick = t => { const p = Math.min(1, (t - t0) / D), k = 1 - (1 - p) ** 4; geo = { l: mix(from.l, to.l, k), w: mix(from.w, to.w, k), r: [mix(from.r[0], to.r[0], k), mix(from.r[1], to.r[1], k)] }; paint(geo); if (p < 1) raf = requestAnimationFrame(tick); else geo = to; };
+  raf = requestAnimationFrame(tick);
+};
+const fill = () => {
+  for (const n of ['wood', 'shape', 'legs', 'finish', 'edge']) $(`input[name="${n}"][value="${cfg[n]}"]`, form).checked = true;
+  const round = cfg.shape === 'apvalus', R = round ? T.DIA : T.LEN; len.min = R.min; len.max = R.max; len.value = cfg.l;
+  $('[data-l-name]').textContent = round ? 'Skersmuo' : 'Ilgis'; $('[data-w-row]').hidden = round; if (!round) $(`input[name="w"][value="${cfg.w}"]`, form).checked = true;
+};
+const room = () => {
+  const a = $('#k-l').value.trim(), b = $('#k-w').value.trim(), el = $('[data-fit]'); const r = T.clearance(cfg, a, b);
+  if (!a || !b) { el.textContent = ''; el.dataset.fit = ''; return; }
+  if (!r) { el.textContent = 'Įrašykite matmenis centimetrais, pvz., 420 ir 310.'; el.dataset.fit = ''; return; }
+  const left = `Aplink stalą lieka po ${r.sides} cm iš šonų ir po ${r.ends} cm iš galų.`;
+  el.dataset.fit = r.fit;
+  el.textContent = r.fit === 'gerai' ? `${left} Užteks atitraukti kėdę ir praeiti.` : r.fit === 'ankšta' ? `${left} Atsisėsti pavyks, bet praeiti už sėdinčiojo bus ankšta.` : r.fit === 'per mažai' ? `${left} To per mažai. Rinkitės trumpesnį ar siauresnį stalą arba vieną pusę statykite prie sienos.` : 'Šis stalas į tokį kambarį netelpa. Rinkitės mažesnį.';
+};
+let live;
+const state = () => {
+  room();
+  const p = T.priceParts(cfg), n = T.seats(cfg), code = T.encode(cfg);
+  $('[data-l-out]').textContent = `${cfg.l} cm`; len.setAttribute('aria-valuetext', `${cfg.l} centimetrų`);
+  $('[data-price]').textContent = T.eur(p.total); $('[data-seats]').textContent = `Telpa apie ${n} ${plural(n, 'žmogų', 'žmones', 'žmonių')}`;
+  const rows = [[`Stalviršis, ${T.WOOD[cfg.wood].name.toLowerCase()}, ${p.area.toFixed(2).replace('.', ',')} m²`, p.top], ['Rėmas ir surinkimas', p.base]];
+  if (p.legs) rows.push(['Metaliniai rėmai', p.legs]); if (p.finish) rows.push(['Lakas', p.finish]);
+  $('[data-parts]').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${T.eur(Math.round(b))}</dd></div>`).join('') + `<div><dt>Iš viso, suapvalinta</dt><dd>${T.eur(p.total)}</dd></div>`;
+  $('[data-cfg-ask]').href = `uzklausa.html?stalas=${code}`; history.replaceState(null, '', '#' + code);
+  const key = 'stalas:' + code, b = $('[data-cfg-save]'); b.textContent = store.has(key) ? 'Įsiminta' : editing && store.has(editing) ? 'Išsaugoti pakeitimus' : 'Į mano projektą';
+  clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Telpa apie ${n}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
+};
+form.addEventListener('input', e => {
+  if (e.target.id === 'k-l' || e.target.id === 'k-w') { room(); return; }
+  const v = n => form.elements[n].value; const was = cfg.shape;
+  const next = { wood: v('wood'), shape: v('shape'), legs: v('legs'), finish: v('finish'), edge: v('edge'), l: +len.value, w: +v('w') };
+  if (was !== next.shape && next.shape === 'apvalus') { lastRect = cfg.l; next.l = 120; } else if (was === 'apvalus' && next.shape !== 'apvalus') next.l = lastRect;
+  cfg = T.normalize(next); if (was !== cfg.shape) fill(); state(); draw(e.target === len);
+});
+form.addEventListener('submit', e => e.preventDefault());
+$('[data-cfg-save]').addEventListener('click', () => {
+  const key = 'stalas:' + T.encode(cfg); if (store.has(key)) { toast('Ši konfigūracija jau įsiminta', { link: true }); return; }
+  if (editing && store.has(editing)) store.replace(editing, key); else store.add(key); editing = key; state(); toast('Stalas įtrauktas į „Mano projektą“', { link: true });
+});
+$('[data-cfg-reset]').addEventListener('click', () => { cfg = { ...T.DEFAULT }; editing = null; fill(); state(); draw(); });
+addEventListener('hashchange', () => { const c = T.decode(location.hash.slice(1)); if (c && T.encode(c) !== T.encode(cfg)) { cfg = c; fill(); state(); draw(); } });
+document.addEventListener('ab:projektas', state);
+fill(); state(); draw(true);

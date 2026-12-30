@@ -1,0 +1,95 @@
+{
+  "mode": "demo",
+  "basePath": "/",
+  "pages": [
+    "",
+    "baldai/stalai.html",
+    "baldai/virtuves.html",
+    "baldai/spintos.html",
+    "baldai/lentynos.html",
+    "baldai/lovos.html",
+    "projektai.html",
+    "projektai/istraukiamas-stalas.html",
+    "projektai/virtuve-su-sala.html",
+    "projektai/arkine-lentyna.html",
+    "projektai/spinta-ilgomis-rankenomis.html",
+    "projektai/stalas-istrizomis-kojomis.html",
+    "projektai/virtuve-su-stiklu.html",
+    "projektai/lova-azuolo-remu.html",
+    "projektai/drabuzine.html",
+    "projektai/stalas-ir-suolas.html",
+    "mediena.html",
+    "stalo-konfiguratorius.html",
+    "kainos.html",
+    "procesas.html",
+    "prieziura.html",
+    "mano-projektas.html",
+    "uzklausa.html",
+    "privatumas.html"
+  ],
+  "requiredFeatures": [
+    "@navigation",
+    "@home",
+    "@filters",
+    "@gallery",
+    "@wood",
+    "@calculator",
+    "@favourites",
+    "@contact-form",
+    "@prices",
+    "@motion",
+    "@reduced-motion",
+    "@layout",
+    "@a11y"
+  ],
+  "integrationFeatures": [
+    "@contact-form"
+  ],
+  "integration": {
+    "endpointHost": null,
+    "testEmailPattern": "\\+qa@|^qa@",
+    "clientEmails": []
+  },
+  "preview": {
+    "build": "npm run build",
+    "serve": "node scripts/serve.mjs . 4173",
+    "url": "http://127.0.0.1:4173"
+  },
+  "lighthouseMin": {
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 95,
+    "seo": 95
+  },
+  "sourceDirs": [
+    "src"
+  ],
+  "primaryCta": {
+    "selector": "[data-testid=primary-cta]",
+    "pages": [
+      ""
+    ],
+    "dismiss": null
+  },
+  "fonts": {
+    "system": []
+  },
+  "a11y": {
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "disableRules": [],
+    "exclude": []
+  },
+  "seo": {
+    "lang": "lt",
+    "langOverrides": {},
+    "indexing": "public",
+    "localBusiness": null,
+    "siteUrl": null
+  }
+}

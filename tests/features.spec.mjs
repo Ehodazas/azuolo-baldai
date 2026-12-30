@@ -1,0 +1,125 @@
+// Funkciniai testai pagal DESIGN.md „Business functionality“.
+import { test, expect } from '@playwright/test';
+const KEY = 'ab1-projektas'; const seed = (page, items) => page.addInitScript(([k, i]) => { if (!sessionStorage.s) { localStorage.setItem(k, JSON.stringify({ v: 1, items: i })); sessionStorage.s = 1; } }, [KEY, items]);
+const saved = page => page.evaluate(k => JSON.parse(localStorage.getItem(k) || '{"items":[]}').items, KEY);
+const pick = (page, name, value) => page.locator(`input[name="${name}"][value="${value}"]`).check({ force: true });
+const range = (page, sel, v) => page.locator(sel).evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+
+test.describe('navigacija @navigation', () => {
+  test('meniu telefone: fokusas, Escape, nuorodos', async ({ page }, i) => {
+    test.skip(i.project.name === 'desktop', 'tik telefone'); await page.goto('./'); const b = page.locator('[data-menu-open]'); await b.click(); const d = page.locator('#meniu'); await expect(d).toBeVisible();
+    expect(await d.evaluate(e => e.contains(document.activeElement))).toBe(true); await page.keyboard.press('Escape'); await expect(d).toBeHidden(); await expect(b).toBeFocused();
+    await b.click(); await d.getByRole('link', { name: 'Mediena', exact: true }).click(); await expect(page).toHaveURL(/mediena/); await expect(page.locator('h1')).toBeVisible();
+  });
+  test('kompiuteryje „Baldai“ sąrašas: pelė, rodyklės, Escape', async ({ page }, i) => {
+    test.skip(i.project.name !== 'desktop', 'tik kompiuteryje'); await page.goto('projektai/drabuzine.html'); await expect(page.locator('.nav__links > [aria-current]')).toHaveText('Projektai'); const b = page.locator('.dd__btn'); await b.click(); await expect(page.locator('#dd')).toBeVisible(); await expect(page.locator('#dd a')).toHaveCount(5); await page.keyboard.press('Escape'); await expect(page.locator('#dd')).toBeHidden(); await expect(b).toBeFocused();
+    await page.keyboard.press('ArrowDown'); await expect(page.locator('#dd a').first()).toBeFocused(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/baldai\/virtuves/);
+  });
+  test('seni V1 adresai nuveda į naujus puslapius', async ({ page }) => { for (const [from, to] of [['index.html#kainos', /kainos\.html/], ['index.html#u-spinta', /uzklausa\.html/], ['index.html#skaiciuokle', /stalo-konfiguratorius/], ['projektas.html#sviesi-virtuve', /projektai\.html/], ['informacija.html#prieziura', /prieziura\.html/]]) { await page.goto('about:blank'); await page.goto(from).catch(() => {}); await expect(page).toHaveURL(to); } });
+  test('praleidimo nuoroda pirma', async ({ page }) => { await page.goto('./'); await page.keyboard.press('Tab'); await expect(page.locator('.skip')).toBeFocused(); });
+});
+
+test.describe('pradžia @home', () => {
+  test('stalo skaičiuoklė: kaina, vietos ir nuoroda su pasirinkimu', async ({ page }) => {
+    await page.goto('./'); await page.locator('#skaiciuokle').scrollIntoViewIfNeeded(); await expect(page.locator('[data-calc] [data-price]')).toHaveText('1 350 €'); await range(page, '#calc-l', 240); await pick(page, 'wood', 'uosis'); await expect(page.locator('[data-calc] [data-price]')).toHaveText('1 480 €'); await expect(page.locator('[data-calc] [data-seats]')).toContainText('8'); await expect(page.locator('[data-calc] [data-plan]')).toContainText('240 cm');
+    await page.locator('[data-calc-link]').click(); await expect(page.getByTestId('price')).toHaveText('1 480 €'); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked();
+  });
+  test('greita kortelė perduoda baldą ir matmenis į užklausą', async ({ page }) => { await page.goto('./'); await page.locator('#q-type').selectOption('spintos'); await page.locator('#q-size').fill('Niša 240 × 265 cm'); await page.getByRole('button', { name: 'Tęsti užklausą' }).click(); await expect(page).toHaveURL(/uzklausa\.html/); await expect(page.locator('[name="tipai[]"][value="spintos"]')).toBeChecked(); await expect(page.locator('#matmenys')).toHaveValue('Niša 240 × 265 cm'); });
+  test('nėra išgalvotų faktų, krepšelio, paskyros ir sutikimo lango', async ({ page }) => { await page.goto('./'); const t = await page.locator('body').innerText(); for (const bad of ['4,9', '180+', '1 240', '2009', 'garantija', 'Blum', 'krepšel', 'Paskyra', 'sertifikuot', 'nemokam']) expect(t.toLowerCase()).not.toContain(bad.toLowerCase()); await expect(page.locator('a[href="#"], #cookie')).toHaveCount(0); });
+});
+
+test.describe('kainos @prices', () => {
+  test('skirtukai pele ir klaviatūra, aiški žyma', async ({ page }) => { await page.goto('kainos.html'); await expect(page.getByRole('tab')).toHaveCount(5); await expect(page.getByRole('tabpanel')).toHaveCount(1); await expect(page.locator('main')).toContainText('Pavyzdinės kainos'); await page.getByRole('tab', { name: 'Spintos' }).click(); await expect(page.getByRole('tabpanel')).toContainText('Įmontuota spinta'); await page.keyboard.press('ArrowRight'); await expect(page.getByRole('tab', { name: 'Lentynos' })).toBeFocused(); await expect(page.getByRole('tabpanel')).toContainText('pagal'); await page.reload(); await expect(page.getByRole('tab', { name: 'Spintos' })).toHaveAttribute('aria-selected', 'true'); });
+});
+
+test.describe('filtrai @filters', () => {
+  test('filtruoja, praneša skaičių, atsimena adresą', async ({ page }) => {
+    await page.goto('projektai.html'); await expect(page.locator('.pcard:visible')).toHaveCount(9); await page.locator('[data-f="stalai"]').click(); await expect(page.locator('.pcard:visible')).toHaveCount(3); await expect(page.locator('[data-filter-status]')).toHaveText('Rodoma: 3 pavyzdžiai');
+    await page.reload(); await expect(page.locator('.pcard:visible')).toHaveCount(3); await page.locator('[data-f=""]').click(); await expect(page.locator('.pcard:visible')).toHaveCount(9);
+  });
+});
+
+test.describe('nuotraukos ir projektai @gallery', () => {
+  test('didinimas: rodyklės, Escape, fokusas grįžta', async ({ page }) => {
+    await page.goto('projektai/istraukiamas-stalas.html'); const z = page.locator('[data-zoom="0"]'); await z.click(); const d = page.locator('.lb'); await expect(d).toBeVisible(); await expect(d.locator('p')).toContainText('1 iš 3'); await page.keyboard.press('ArrowRight'); await expect(d.locator('p')).toContainText('2 iš 3'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await expect(d.locator('p')).toContainText('3 iš 3');
+    expect(await d.locator('img').evaluate(async i => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(700); await page.keyboard.press('Escape'); await expect(d).toBeHidden(); await expect(z).toBeFocused();
+  });
+  test('iš galerijos į projektą ir į užklausą su kontekstu', async ({ page }) => { await page.goto('projektai.html'); await page.getByRole('link', { name: 'Drabužinė su suolais' }).click(); await expect(page.locator('h1')).toHaveText('Drabužinė su suolais'); await page.getByRole('link', { name: 'Noriu panašaus' }).click(); await expect(page.getByTestId('summary')).toContainText('Drabužinė su suolais'); await expect(page.locator('[name="tipai[]"][value="spintos"]')).toBeChecked(); });
+});
+
+test.describe('mediena @wood', () => {
+  test('palyginimas, įsiminimas ir perkėlimas į konfigūratorių', async ({ page }) => {
+    await page.goto('mediena.html'); await pick(page, 'w-a', 'uosis'); await pick(page, 'f-a', 'lakas'); const a = page.locator('[data-sm="a"]'); await expect(a.locator('picture.on img')).toHaveAttribute('data-w', 'uosis'); await expect(a.locator('dl')).toContainText('banguotomis');
+    await a.locator('[data-add]').click(); expect(await saved(page)).toEqual(['mediena:uosis-lakas']); await pick(page, 'w-a', 'berzas'); await expect(a.locator('[data-label]')).toHaveText('Įsiminti');
+    await pick(page, 'w-a', 'uosis'); await expect(a.locator('[data-label]')).toHaveText('Įsiminta'); await a.getByRole('link', { name: 'Naudoti stalui' }).click(); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked(); await expect(page.locator('input[name="finish"][value="lakas"]')).toBeChecked();
+  });
+});
+
+test.describe('konfigūratorius @calculator', () => {
+  test('kaina, dalys, brėžinys ir forma', async ({ page }) => {
+    await page.goto('stalo-konfiguratorius.html'); const p = page.getByTestId('price'); await expect(p).toHaveText('1 350 €'); await pick(page, 'wood', 'riesutmedis'); await expect(p).toHaveText('1 790 €'); await pick(page, 'legs', 'metalines'); await pick(page, 'finish', 'lakas'); await expect(p).toHaveText('2 040 €'); await expect(page.locator('[data-parts]')).toContainText('Metaliniai rėmai');
+    await range(page, '#c-l', 240); await pick(page, 'w', '100'); await expect(p).toHaveText('2 720 €'); await expect(page.locator('[data-seats]')).toContainText('8'); await expect(page.locator('[data-plan]')).toContainText('240 cm');
+    await pick(page, 'edge', 'apvali'); await expect(p).toHaveText('2 720 €'); await pick(page, 'shape', 'apvalus'); await expect(page.locator('[data-l-name]')).toHaveText('Skersmuo'); await expect(page.locator('[data-w-row]')).toBeHidden(); await expect(page.locator('#c-l')).toHaveValue('120');
+    await pick(page, 'shape', 'ovalus'); await expect(page.locator('#c-l')).toHaveValue('240'); await expect(page.locator('.cfg .note').first()).toContainText('Pavyzdinės kainos');
+  });
+  test('kaina atsinaujina ir sustabdžius animacijų kadrus', async ({ page }) => { await page.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await page.goto('stalo-konfiguratorius.html'); await pick(page, 'wood', 'berzas'); await expect(page.getByTestId('price')).toHaveText('1 060 €'); await expect(page.locator('[data-cfg-ask]')).toHaveAttribute('href', /berzas/); });
+  test('išsaugojimas, perkrovimas, keitimas ir užklausa', async ({ page }) => {
+    await page.goto('stalo-konfiguratorius.html'); await pick(page, 'wood', 'uosis'); await range(page, '#c-l', 200); await page.getByTestId('cfg-save').click(); await expect(page.locator('[data-count]').first()).toHaveText('1'); const [k] = await saved(page); expect(k).toBe('stalas:uosis.staciakampis.200x90.medines.alyva.tiesi');
+    await page.reload(); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked(); await expect(page.getByTestId('cfg-save')).toHaveText('Įsiminta'); await pick(page, 'legs', 'metalines'); await expect(page.getByTestId('cfg-save')).toHaveText('Išsaugoti pakeitimus'); await page.getByTestId('cfg-save').click(); expect(await saved(page)).toEqual(['stalas:uosis.staciakampis.200x90.metalines.alyva.tiesi']);
+    await page.goto('uzklausa.html'); await expect(page.getByTestId('summary')).toContainText('metaliniai rėmai'); await expect(page.getByTestId('summary')).toContainText('pavyzdinė kaina 1 460 €');
+  });
+  test('kambario patikra reaguoja į stalo dydį', async ({ page }) => { await page.goto('stalo-konfiguratorius.html'); const f = page.getByTestId('fit'); await page.locator('#k-l').fill('400'); await page.locator('#k-w').fill('300'); await expect(f).toContainText('Užteks atitraukti'); await range(page, '#c-l', 280); await expect(f).toContainText('per mažai'); await page.locator('#k-w').fill('abc'); await expect(f).toContainText('centimetrais'); });
+  test('sugadinta nuoroda atveria numatytąjį stalą', async ({ page }) => { await page.goto('stalo-konfiguratorius.html#zzz.<img>'); await expect(page.getByTestId('price')).toHaveText('1 350 €'); });
+});
+
+test.describe('mano projektas @favourites', () => {
+  test('pridėti, išlieka, pašalinti, atšaukti', async ({ page }) => {
+    await page.goto('projektai.html'); const b = page.locator('[data-add="projektas:arkine-lentyna"]'); await b.click(); await expect(b).toHaveAttribute('aria-pressed', 'true'); await page.goto('baldai/lovos.html'); await page.locator('[data-add="baldas:lovos"]').click();
+    await page.goto('mano-projektas.html'); await expect(page.getByTestId('my-item')).toHaveCount(2); await page.getByRole('button', { name: 'Pašalinti: Lovos' }).click(); await expect(page.getByTestId('my-item')).toHaveCount(1); await page.getByRole('button', { name: 'Atšaukti' }).click(); await expect(page.getByTestId('my-item')).toHaveCount(2);
+    await page.reload(); await expect(page.getByTestId('my-item')).toHaveCount(2); await page.getByRole('button', { name: 'Išvalyti sąrašą' }).click(); await expect(page.getByTestId('my-project')).toContainText('Kol kas čia tuščia');
+  });
+  test('sugadinta saugykla ir nežinomi įrašai nesugriauna puslapio', async ({ page }) => { const errs = []; page.on('pageerror', e => errs.push(e.message)); await seed(page, ['projektas:nera', 'stalas:<script>', 5, 'baldas:stalai', 'projektas:constructor']); await page.goto('mano-projektas.html'); await expect(page.getByTestId('my-item')).toHaveCount(1); await page.evaluate(k => localStorage.setItem(k, '{blogai'), KEY); await page.reload(); await expect(page.getByTestId('my-project')).toContainText('tuščia'); expect(errs).toEqual([]); });
+});
+
+const fill = async page => { await page.getByLabel('Vardas').fill('Testas'); await page.getByLabel('El. paštas').fill('testas@example.com'); await page.getByTestId('consent').check(); };
+const send = page => page.getByRole('button', { name: 'Siųsti užklausą' }).click();
+const withApi = async (page, handler) => { await page.route('**/config.js*', r => r.fulfill({ contentType: 'text/javascript', body: "export default { formEndpoint: 'api/uzklausa.php' };" })); await page.route('**/api/uzklausa.php', handler); };
+test.describe('užklausa @contact-form', () => {
+  test('klaidos, fokusas, užtenka vieno kontakto', async ({ page }) => {
+    await page.goto('uzklausa.html'); await send(page); await expect(page.locator('#vardas')).toBeFocused(); await expect(page.locator('#vardas')).toHaveAttribute('aria-invalid', 'true'); await expect(page.locator('#telefonas-e')).toContainText('telefono numerį arba el. paštą'); await expect(page.locator('#sutikimas-e')).toBeVisible();
+    await page.locator('#telefonas').fill('abc'); await page.locator('#vardas').fill('Testas'); await send(page); await expect(page.locator('#telefonas-e')).toContainText('Patikrinkite numerį'); await page.locator('#telefonas').fill(''); await page.locator('#pastas').fill('blogas@'); await send(page); await expect(page.locator('#pastas-e')).toContainText('Patikrinkite adresą');
+  });
+  test('demonstracinė būsena: niekada nerodo sėkmės, duomenys lieka', async ({ page }) => {
+    const posts = []; page.on('request', r => r.method() === 'POST' && posts.push(r.url())); await page.goto('uzklausa.html'); await expect(page.locator('[data-demo]')).toBeVisible(); await fill(page); await send(page); const r = page.locator('[data-result]'); await expect(r).toContainText('Užklausa neišsiųsta'); await expect(r).not.toHaveClass(/ok/); await expect(page.locator('#vardas')).toHaveValue('Testas'); expect(posts).toEqual([]);
+  });
+  test('failų ribos', async ({ page }) => {
+    await page.goto('uzklausa.html'); const f = page.locator('#failai'); await f.setInputFiles({ name: 'a.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('x') }); await expect(page.locator('#failai-e')).toContainText('netinka'); await f.setInputFiles({ name: 'didelis.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(11 * 1048576) }); await expect(page.locator('#failai-e')).toContainText('didesnis nei 10 MB');
+    await f.setInputFiles(Array.from({ length: 6 }, (_, i) => ({ name: `${i}.png`, mimeType: 'image/png', buffer: Buffer.from('x') }))); await expect(page.locator('#failai-e')).toContainText('iki 5 failų'); await f.setInputFiles({ name: 'eskizas.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') }); await expect(page.locator('#failai-e')).toBeHidden(); await expect(page.locator('[data-files]')).toContainText('eskizas.pdf');
+  });
+  test('patvirtintas siuntimas: visas kontekstas vieną kartą, sąrašas išvalomas', async ({ page }) => {
+    const got = []; await seed(page, ['mediena:azuolas-alyva', 'projektas:drabuzine']); await withApi(page, async r => { got.push(r.request().postDataBuffer().toString('utf8')); await new Promise(x => setTimeout(x, 200)); await r.fulfill({ json: { ok: true } }); });
+    await page.goto('uzklausa.html?stalas=azuolas.ovalus.220x100.medines.alyva.tiesi'); await expect(page.locator('[data-demo]')).toBeHidden(); await page.locator('[data-k="projektas:drabuzine"]').uncheck(); await fill(page); await send(page); await page.locator('[type=submit]').click({ force: true }).catch(() => {});
+    await expect(page.locator('[data-result]')).toContainText('Užklausą išsiuntėme'); expect(got).toHaveLength(1); expect(got[0]).toContain('220'); expect(got[0]).toContain('Mediena: Ąžuolas'); expect(got[0]).not.toContain('Drabužinė su suolais'); expect(await saved(page)).toEqual(['projektas:drabuzine']);
+  });
+  for (const [n, h, t] of [['500', r => r.fulfill({ status: 500, body: 'x' }), 'Serveris užklausos nepriėmė'], ['200 ne JSON', r => r.fulfill({ status: 200, body: 'ok' }), 'Serveris užklausos nepriėmė'], ['429', r => r.fulfill({ status: 429, json: { ok: false } }), 'per daug užklausų'], ['nėra ryšio', r => r.abort(), 'interneto ryšį']])
+    test(`serverio klaida (${n}): duomenys lieka`, async ({ page }) => { await withApi(page, h); await page.goto('uzklausa.html'); await fill(page); await send(page); await expect(page.locator('[data-result]')).toContainText('Išsiųsti nepavyko'); await expect(page.locator('[data-result]')).toContainText(t); await expect(page.locator('#vardas')).toHaveValue('Testas'); await expect(page.locator('[type=submit]')).toBeEnabled(); });
+});
+
+test.describe('ramesnis judesys @reduced-motion', () => {
+  test('viskas matoma ir veikia be animacijų', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('./'); await expect(page.locator('.rv')).toHaveCount(0); await expect(page.locator('#duk .faq__list')).toHaveCSS('opacity', '1'); const long = await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().duration > 50).length); expect(long).toBe(0);
+    await page.goto('stalo-konfiguratorius.html'); await pick(page, 'shape', 'ovalus'); expect(await page.locator('[data-plan] .top-l').getAttribute('rx')).toBe('90');
+  });
+});
+
+test.describe('skilčių atsiradimas @motion', () => {
+  test('nuslinkus viskas matoma', async ({ page }) => { await page.goto('./'); const n = await page.locator('.rv').count(); expect(n).toBeGreaterThan(3); await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .6) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } }); await expect(page.locator('.rv:not(.in)')).toHaveCount(0); });
+});
+
+test.describe('pločiai @layout', () => {
+  const P = ['', 'projektai.html', 'mediena.html', 'stalo-konfiguratorius.html', 'uzklausa.html', 'baldai/stalai.html', 'projektai/istraukiamas-stalas.html', 'mano-projektas.html', 'kainos.html', 'privatumas.html'];
+  for (const w of [320, 375, 390, 768, 1024, 1170, 1440, 1920]) test(`${w} px: niekas neišlenda, antraštė vienoje eilutėje`, async ({ page }, i) => {
+    test.skip(i.project.name !== 'desktop', 'pločiai tikrinami vieną kartą'); await seed(page, ['stalas:azuolas.uzapvalintas.240x100.metalines.lakas.nuozulni', 'baldas:stalai']); await page.setViewportSize({ width: w, height: w < 700 ? 780 : 900 });
+    for (const p of P) { await page.goto(p || './'); const r = await page.evaluate(() => { const h = document.querySelector('.nav'); const wrapped = [...h.querySelectorAll('a,button')].filter(e => e.offsetParent && e.getBoundingClientRect().height > 60).length; const over = [...h.children].filter(e => e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1).length; return [document.documentElement.scrollWidth - document.documentElement.clientWidth, wrapped, over]; }); expect(r, `${p || 'pradžia'} ${w}`).toEqual([0, 0, 0]); }
+  });
+});

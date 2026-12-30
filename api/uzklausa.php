@@ -1,8 +1,8 @@
 <?php
 /* =========================================================
-   Ąžuolo Baldai — užklausų priėmimas (PHP 7.4+)
+   Ąžuolo Baldai V3: užklausų priėmimas (NEPATIKRINTA tikrame serveryje) (PHP 7.4+)
    ---------------------------------------------------------
-   Priima abi svetainės formas, dar kartą tikrina duomenis,
+   Priima užklausos formą, dar kartą tikrina duomenis,
    apsaugo nuo brukalo ir išsiunčia laišką su priedais.
 
    NUSTATYMAI — TIK SERVERIO APLINKOS KINTAMIEJI (ne šiame faile):
@@ -69,49 +69,30 @@ if (count($hits) >= 5) {
 $clean = fn($v, int $max) => mb_substr(trim(str_replace(["\r\n", "\r"], "\n", (string) $v)), 0, $max);
 $oneLine = fn($v, int $max) => preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $clean($v, $max));
 
-$formType = ($_POST['form_type'] ?? '') === 'quick' ? 'quick' : 'full';
-$name    = $oneLine($_POST['name'] ?? '', 100);
-$phone   = $oneLine($_POST['phone'] ?? '', 25);
-$email   = $oneLine($_POST['email'] ?? '', 150);
-$type    = (string) ($_POST['type'] ?? '');
-$budget  = (string) ($_POST['budget'] ?? '');
-$message = $clean($_POST['msg'] ?? '', 3000);
-$project = $oneLine($_POST['project'] ?? '', 200);
-$cart    = $clean($_POST['cart'] ?? '', 5000);
-$favs    = $oneLine($_POST['favorites'] ?? '', 1500);
-$visitType = (string) ($_POST['visit_type'] ?? '');
-$visitDate = (string) ($_POST['visit_date'] ?? '');
-$visitTime = (string) ($_POST['visit_time'] ?? '');
-$page    = $oneLine($_POST['page'] ?? '', 300);
-$consent = ($_POST['consent'] ?? '') === '1';
+$name    = $oneLine($_POST['vardas'] ?? '', 100);
+$phone   = $oneLine($_POST['telefonas'] ?? '', 25);
+$email   = $oneLine($_POST['pastas'] ?? '', 150);
+$size    = $oneLine($_POST['matmenys'] ?? '', 200);
+$budget  = (string) ($_POST['biudzetas'] ?? '');
+$message = $clean($_POST['zinute'] ?? '', 3000);
+$project = $clean($_POST['projektas'] ?? '', 6000);
+$page    = $oneLine($_POST['puslapis'] ?? '', 300);
+$consent = ($_POST['sutikimas'] ?? '') === '1';
 
-$types = ['virtuve' => 'Virtuvė', 'spinta' => 'Spinta / drabužinė', 'stalai' => 'Stalas ar kėdės', 'miegamasis' => 'Miegamojo baldai',
-          'svetaine' => 'Svetainės baldai', 'restauravimas' => 'Restauravimas', 'garantija' => 'Garantinis aptarnavimas', 'kita' => 'Kita'];
-$budgets = ['iki-1000' => 'Iki 1 000 €', '1000-3000' => '1 000–3 000 €', '3000-7000' => '3 000–7 000 €', 'virs-7000' => 'Daugiau nei 7 000 €', 'nezinau' => 'Dar nežinau'];
+$typeLabels = ['stalai' => 'Stalai', 'virtuves' => 'Virtuvės', 'spintos' => 'Spintos', 'lentynos' => 'Lentynos', 'lovos' => 'Lovos', 'kita' => 'Kita'];
+$budgets = ['iki-1000' => 'Iki 1 000 €', '1000-3000' => '1 000–3 000 €', '3000-7000' => '3 000–7 000 €', 'virs-7000' => 'Daugiau nei 7 000 €'];
+/* FormData siunčia kelias to paties pavadinimo reikšmes; PHP pasiimtų tik paskutinę, todėl forma siunčia tipai[] ir detales[] */
+$types = array_values(array_intersect_key($typeLabels, array_flip(array_map('strval', array_slice((array) ($_POST['tipai'] ?? []), 0, 10)))));
+$detailLabels = ['stalai:valgomojo' => 'Valgomojo stalas', 'stalai:istraukiamas' => 'Ištraukiamas stalas', 'stalai:kavos' => 'Kavos staliukas', 'stalai:rasomasis' => 'Rašomasis stalas', 'stalai:kedes' => 'Kėdės', 'stalai:suoliukas' => 'Suolas', 'virtuves:visa' => 'Visa virtuvė', 'virtuves:fasadai' => 'Tik fasadai', 'virtuves:stalvirsis' => 'Stalviršis', 'virtuves:sala' => 'Virtuvės sala', 'spintos:imontuota' => 'Įmontuota spinta', 'spintos:stumdoma' => 'Spinta stumdomomis durimis', 'spintos:drabuzine' => 'Drabužinė', 'spintos:prieskambaris' => 'Prieškambario baldai', 'lentynos:lentynos' => 'Lentyna ar knygų siena', 'lentynos:tv' => 'TV baldas', 'lentynos:komoda' => 'Komoda', 'lentynos:indauja' => 'Indauja', 'lovos:lova' => 'Lova', 'lovos:lova-deze' => 'Lova su patalynės dėže', 'lovos:naktine' => 'Naktinė spintelė', 'lovos:komoda' => 'Komoda'];
+$details = array_values(array_intersect_key($detailLabels, array_flip(array_map('strval', array_slice((array) ($_POST['detales'] ?? []), 0, 30)))));
 
 $errors = [];
-if (mb_strlen($name) < 2) $errors['name'] = 'Įrašykite vardą.';
-if (!preg_match('/^\+?[0-9 ()-]{6,20}$/', $phone) || strlen(preg_replace('/\D/', '', $phone)) < 6) $errors['phone'] = 'Patikrinkite telefono numerį.';
-if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Patikrinkite el. pašto adresą.';
-if (!isset($types[$type])) $errors['type'] = 'Pasirinkite gaminį.';
-if ($formType === 'full') {
-    if ($budget !== '' && !isset($budgets[$budget])) $errors['budget'] = 'Pasirinkite biudžetą.';
-    if (!$consent) $errors['consent'] = 'Reikalingas sutikimas.';
-}
-
-/* matavimas / vizitas (neprivaloma) */
-$visitTypes = ['matavimas' => 'Matavimas pas klientą', 'vizitas' => 'Vizitas į dirbtuvę'];
-$visitTimes = ['8-10' => '8:00–10:00', '10-12' => '10:00–12:00', '12-14' => '12:00–14:00', '14-17' => '14:00–17:00'];
-if ($formType === 'full' && $visitType !== '') {
-    if (!isset($visitTypes[$visitType])) $errors['visit_type'] = 'Pasirinkite vizito tipą.';
-    $d = DateTime::createFromFormat('!Y-m-d', $visitDate);
-    $tomorrow = new DateTime('tomorrow');
-    $limit = (new DateTime('today'))->modify('+90 days');
-    if (!$d || $d->format('Y-m-d') !== $visitDate) $errors['visit_date'] = 'Patikrinkite datą.';
-    elseif ($d < $tomorrow || $d > $limit) $errors['visit_date'] = 'Pasirinkite datą per artimiausius 3 mėnesius, nuo rytojaus.';
-    elseif ($d->format('w') === '0') $errors['visit_date'] = 'Sekmadieniais nedirbame.';
-    if (!isset($visitTimes[$visitTime])) $errors['visit_time'] = 'Pasirinkite laiką.';
-}
+if (mb_strlen($name) < 2) $errors['vardas'] = 'Įrašykite vardą.';
+if ($phone === '' && $email === '') $errors['telefonas'] = 'Įrašykite telefono numerį arba el. paštą.';
+if ($phone !== '' && (!preg_match('/^\+?[0-9 ()-]{6,20}$/', $phone) || strlen(preg_replace('/\D/', '', $phone)) < 6)) $errors['telefonas'] = 'Patikrinkite telefono numerį.';
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['pastas'] = 'Patikrinkite el. pašto adresą.';
+if ($budget !== '' && !isset($budgets[$budget])) $errors['biudzetas'] = 'Pasirinkite biudžetą.';
+if (!$consent) $errors['sutikimas'] = 'Reikalingas sutikimas.';
 
 /* ---------- Failų tikrinimas ---------- */
 const MAX_FILE = 10 * 1024 * 1024;
@@ -119,24 +100,24 @@ const MAX_TOTAL = 20 * 1024 * 1024;
 const MAX_FILES = 5;
 $allowed = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'pdf' => 'application/pdf'];
 $attachments = [];
-if ($formType === 'full' && !empty($_FILES['files']) && is_array($_FILES['files']['name'])) {
-    $f = $_FILES['files'];
+if (!empty($_FILES['failai']) && is_array($_FILES['failai']['name'])) {
+    $f = $_FILES['failai'];
     $count = 0; $total = 0;
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     foreach ($f['name'] as $i => $origName) {
         if ($f['error'][$i] === UPLOAD_ERR_NO_FILE) continue;
         $count++;
-        if ($f['error'][$i] !== UPLOAD_ERR_OK) { $errors['files'] = 'Nepavyko įkelti failo „' . $oneLine($origName, 80) . '“.'; break; }
+        if ($f['error'][$i] !== UPLOAD_ERR_OK) { $errors['failai'] = 'Nepavyko įkelti failo „' . $oneLine($origName, 80) . '“.'; break; }
         $ext = strtolower(pathinfo((string) $origName, PATHINFO_EXTENSION));
         $mime = $finfo->file($f['tmp_name'][$i]);
-        if (!isset($allowed[$ext]) || $allowed[$ext] !== $mime) { $errors['files'] = 'Leidžiami tik JPG, PNG ir PDF failai.'; break; }
-        if ($f['size'][$i] > MAX_FILE) { $errors['files'] = 'Kiekvienas failas turi būti ne didesnis nei 10 MB.'; break; }
+        if (!isset($allowed[$ext]) || $allowed[$ext] !== $mime) { $errors['failai'] = 'Leidžiami tik JPG, PNG ir PDF failai.'; break; }
+        if ($f['size'][$i] > MAX_FILE) { $errors['failai'] = 'Kiekvienas failas turi būti ne didesnis nei 10 MB.'; break; }
         $total += $f['size'][$i];
         $safeName = preg_replace('/[^A-Za-z0-9._-]+/', '_', basename((string) $origName)) ?: ('failas.' . $ext);
         $attachments[] = ['name' => $safeName, 'mime' => $mime, 'path' => $f['tmp_name'][$i]];
     }
-    if (!isset($errors['files']) && $count > MAX_FILES) $errors['files'] = 'Galima pridėti ne daugiau kaip 5 failus.';
-    if (!isset($errors['files']) && $total > MAX_TOTAL) $errors['files'] = 'Bendras failų dydis viršija 20 MB.';
+    if (!isset($errors['failai']) && $count > MAX_FILES) $errors['failai'] = 'Galima pridėti ne daugiau kaip 5 failus.';
+    if (!isset($errors['failai']) && $total > MAX_TOTAL) $errors['failai'] = 'Bendras failų dydis viršija 20 MB.';
 }
 
 if ($errors) {
@@ -144,20 +125,14 @@ if ($errors) {
 }
 
 /* ---------- Laiško sudarymas ---------- */
-$subjectText = ($formType === 'quick' ? 'Skambučio užsakymas' : 'Nauja užklausa') . ': ' . $types[$type] . ' — ' . $name;
+$subjectText = 'Nauja užklausa: ' . ($types ? implode(', ', $types) : 'baldai') . ' – ' . $name;
 $subject = '=?UTF-8?B?' . base64_encode($subjectText) . '?=';
-$lines = [
-    'Forma: ' . ($formType === 'quick' ? 'Greita konsultacija' : 'Išsami užklausa'),
-    'Vardas: ' . $name,
-    'Telefonas: ' . $phone,
-    'El. paštas: ' . ($email !== '' ? $email : '—'),
-    'Gaminys: ' . $types[$type],
-];
-if ($formType === 'full') $lines[] = 'Biudžetas: ' . ($budgets[$budget] ?? '—');
-if ($project !== '') $lines[] = 'Domina projektas: ' . $project;
-if ($favs !== '') $lines[] = 'Mėgstami projektai: ' . $favs;
-if ($formType === 'full' && $visitType !== '') $lines[] = 'Pageidauja: ' . $visitTypes[$visitType] . ', ' . $visitDate . ', ' . $visitTimes[$visitTime] . ' (patvirtinti telefonu)';
-if ($cart !== '') { $lines[] = ''; $lines[] = 'Užsakymo krepšelis (orientacinės kainos):'; $lines[] = $cart; }
+$lines = ['Vardas: ' . $name, 'Telefonas: ' . ($phone !== '' ? $phone : '–'), 'El. paštas: ' . ($email !== '' ? $email : '–')];
+if ($types) $lines[] = 'Baldai: ' . implode(', ', $types);
+if ($details) $lines[] = 'Tiksliau: ' . implode(', ', $details);
+if ($size !== '') $lines[] = 'Matmenys: ' . $size;
+if ($budget !== '') $lines[] = 'Biudžetas: ' . $budgets[$budget];
+if ($project !== '') { $lines[] = ''; $lines[] = '„Mano projektas“ (kainos pavyzdinės, iš svetainės skaičiuoklės):'; $lines[] = $project; }
 if ($message !== '') { $lines[] = ''; $lines[] = 'Žinutė:'; $lines[] = $message; }
 $lines[] = '';
 $lines[] = 'Pridėti failai: ' . (count($attachments) ?: 'nėra');

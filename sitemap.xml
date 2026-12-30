@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Svetainės žemėlapis paieškos sistemoms.
-     Svetainė paskelbta per GitHub Pages. Persikėlus į savo domeną, pakeiskite adresus čia ir robots.txt.
-     Privatumo politika ir pirkėjo informacija čia neįtrauktos, kol jos yra juodraščiai (noindex). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=virtuve-su-atviromis-lentynomis</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=sviesi-virtuve</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=valgomojo-stalas-su-reminemis-kojomis</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=miegamasis-su-naktine-spintele</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=svetaine-su-zalia-sofa</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=lofto-stiliaus-svetaine</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=miegamasis-su-minkstu-galvugaliu</loc><priority>0.7</priority></url>
-  <url><loc>https://ehodazas.github.io/azuolo-baldai/projektas.html?id=svetaine-su-geltonu-foteliu</loc><priority>0.7</priority></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/baldai/stalai.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/baldai/virtuves.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/baldai/spintos.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/baldai/lentynos.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/baldai/lovos.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/istraukiamas-stalas.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/virtuve-su-sala.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/arkine-lentyna.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/spinta-ilgomis-rankenomis.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/stalas-istrizomis-kojomis.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/virtuve-su-stiklu.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/lova-azuolo-remu.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/drabuzine.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/projektai/stalas-ir-suolas.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/mediena.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/stalo-konfiguratorius.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/kainos.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/procesas.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/prieziura.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/uzklausa.html</loc></url>
+<url><loc>https://ehodazas.github.io/azuolo-baldai/privatumas.html</loc></url>
 </urlset>
