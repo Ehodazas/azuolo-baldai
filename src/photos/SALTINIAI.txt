@@ -21,3 +21,10 @@ detale-kregzdes 1789654499278-0ad599c8c241
 detale-stalvirsis 1694830470410-2339a679c942
 detale-pakaba 1793606368927-e0320565b502
 hero-valgomasis 1770988962875-1a9f50e56eb6
+stalas-d1 1792498599080-cddbc3adaf7f
+virtuve-c1 1610733374054-59454fe657cd
+komoda-a1 1767963758785-b9def36c13e3
+drabuzine-b1 1723258344172-0af23318a4a5
+lova-a2 1688383454669-9f5cc5991778
+lova-c1 1780672823770-dc40e2181cdf
+mediena-azuolas Poly Haven oak_veneer_01 (CC0), https://polyhaven.com/a/oak_veneer_01

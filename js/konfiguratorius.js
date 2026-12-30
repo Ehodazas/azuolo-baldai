@@ -4,7 +4,7 @@ let cfg = T.decode(location.hash.slice(1)) || { ...T.DEFAULT };
 let editing = store.has('stalas:' + T.encode(cfg)) ? 'stalas:' + T.encode(cfg) : null;
 let geo = { l: cfg.l, w: cfg.w, r: T.radii(cfg) }, raf = 0, lastWood = cfg.wood, lastRect = cfg.shape === 'apvalus' ? 180 : cfg.l;
 const paint = (g, prevWood) => {
-const img = (prevWood ? topImage(prevWood) : '') + topImage(cfg.wood, prevWood ? ' class="nw"' : ''); root.style.setProperty('--wt', TONE[cfg.wood]);
+const img = (prevWood ? topImage(prevWood) : '') + topImage(cfg.wood, prevWood ? ' class="nw"' : ''); root.style.setProperty('--wt', TONE[cfg.wood]); view.style.setProperty('--wt', TONE[cfg.wood]);
 view.innerHTML = `<title id="vw-t">Stalo vaizdas: ${T.describe(cfg)}</title>` + T.viewSVG(cfg, g, { img });
 plan.innerHTML = `<title id="pl-t">Stalas iš viršaus: ${T.describe(cfg)}</title>` + T.planSVG(cfg, g) + `<g class="dim">${T.dimsSVG(cfg, g)}</g>`;
 side.innerHTML = '<title id="sd-t">Stalas iš šono, aukštis 75 cm</title>' + T.sideSVG(cfg, g);
@@ -62,4 +62,4 @@ if (editing && store.has(editing)) store.replace(editing, key); else store.add(k
 $('[data-cfg-reset]').addEventListener('click', () => { cfg = { ...T.DEFAULT }; editing = null; fill(); state(); draw(); });
 addEventListener('hashchange', () => { const c = T.decode(location.hash.slice(1)); if (c && T.encode(c) !== T.encode(cfg)) { cfg = c; fill(); state(); draw(); } });
 document.addEventListener('ab:projektas', state);
-fill(); state(); draw(true);
+fill(); state(); draw(true); document.documentElement.classList.remove('wait');

@@ -102,6 +102,20 @@ Peržiūrėta 1366 px pločiu (tą pačią dieną). Room & Board (https://www.ro
 
 **Nepriklausomas auditas (qa-reviewer, 2026-12-30): 7,8/10, blokuojančių nėra.** Pataisyta: konfigūratorius mažame nešiojamajame ir telefone, stalų puslapio nuotrauka, kontaktai formos pradžioje, kategorijų nuotraukos nebesikartoja su projektų kortelėmis (išskyrus lentyną ir lovą – kitų nuotraukų nėra), brėžinio užrašai telefone, skirtukų kraštas, 44 px plotai, HTML struktūra, nebenaudojamas CSS. Atmesta: metalinis rėmas iš šono matomas kaip linija – brėžinys teisingas. Lieka: medienos pavyzdžių spalva (reikia tikrų pavyzdžių), ilgo stalo sutvirtinimas (tvirtina gamintojas).
 
+## Galutinis kokybės etapas 2026-12-30
+Atskaitos taškas: žyma `v1-dizainas-8.3`. Problemų registras ir sprendimai:
+| Problema | Atkartota | Sprendimas |
+|---|---|---|
+| Nuoroda su konfigūracija ~0,35 s rodo 1 350 € ir ąžuolą | Taip (1,6 Mb/s, 150 ms, be talpyklos) | Kol būsena atkuriama, rodoma „Įkeliamas pasirinktas stalas…“; moduliai įkeliami iš anksto |
+| Išsaugotų pasirinkimų puslapis ~0,4 s sako „dar nėra“ | Taip | Neutralus įkėlimo tekstas; skaičius prie ikonėlės tik kai > 0 |
+| Nuotraukos langas ~0,26 s tuščias | Taip | Iš karto rodoma jau įkelta miniatiūra, didelė pakeičia ją toje pačioje vietoje |
+| Tušti kategorijų vaizdai greitai slenkant | Taip, greitai slenkant lėtame ryšyje (vietoje iki 4, per githack iki 6 dėl papildomų nukreipimų) | Kiekviena nuotrauka turi ~150 B suliejusią miniatiūrą; dvi pirmos kategorijos kraunamos iškart |
+| Filtras palieka tuščią dešinę pusę | Taip | Maketas pagal skaičių: 1 – nuotrauka ir aprašymas, 2 – 7/5, 3 – 4/4/4 |
+| Kategorijos vardininku po „Ką gaminame“ | Taip | Laukas `make` galininku; navigacija – vardininku |
+| Stalo vaizdas kompiuteriškas, ąžuolas oranžinis | Taip | Ąžuolo skenas Poly Haven (CC0), rievės kojose, minkštas šešėlis, šviesos perėjimas, metalo blyksnis, artesnis mastelis |
+
+Nuotraukos: penkioms grupėms parinkti nauji Unsplash kadrai (`src/photos/SALTINIAI.txt`), nebesikartojantys projektų kortelėse; lovos projektas gavo antrą tikrą tos pačios lovos kadrą. Beržo, uosio ir riešutmedžio pavyzdžiai nekeisti.
+
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
 |---|---|---|

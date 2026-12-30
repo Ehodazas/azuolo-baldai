@@ -413,6 +413,22 @@ Balai yra mano vertinimas, ne matavimas.
 
 ---
 
+## 7. Galutinis kalbos patikrinimas (šaka `v1-dizainas`)
+Patikrinti visi 26 puslapiai, pranešimai, prieinamumo etiketės ir SEO aprašymai.
+| Buvo | Dabar | Priežastis |
+|---|---|---|
+| Ką gaminame: Virtuvės, Spintos ir drabužinės, Stalai… | Virtuves, Spintas ir drabužines, Stalus, Svetainės baldus, Miegamojo baldus | Galininkas |
+| Visa virtuvė, fasadai, stalviršis | Virtuvės baldus, fasadus ir stalviršius | Galininkas, aiškiau |
+| gaminame visas virtuves | gaminame virtuvės baldus | „Visas virtuves“ dviprasmiška |
+| elektros ir vandens vietas | elektros ir vandentiekio įvadus | Įprastas terminas (taip rašo ir IKEA Lietuva) |
+| elektros vietą šviestuvui | elektros įvadą šviestuvui | Tas pats |
+| Atidaryti konfigūratorių | Konfigūruoti stalą | Trumpiau, veiksmas |
+| Vieta paltams, batams ir atsisėsti | Spinta, batų lentyna ir suolelis | Nederėjo daiktavardžiai ir veiksmažodis |
+| jungiamos dygiu ir lizdu | sujungtos dygio ir lizdo jungtimi | Staliaus terminas |
+| Dvi strypų eilės abiejose pusėse | Abiejose pusėse – po dvi strypų eiles | Tikslu |
+| tirpiklių ir abrazyvinių kempinių, taip pat melamino: jos | tirpiklių, abrazyvinių ir melamino kempinių: jie | Derinimas |
+| sugniaužtos (šluostės) | suglamžytos | Tikslesnis žodis |
+
 ## 6. Įgyvendinta 2026-12-30 (šaka `v1-tekstai`)
 Pagal jūsų pastabas skiriasi nuo 1–3 dalių: hero antraštė „Baldai pagal individualų užsakymą“, „Dažniausi klausimai“, „Projektų pavyzdžiai“, visur „Pavyzdinės kainos“. Grupė lieka „Stalai“ (ne „Stalai ir kėdės“): atskiro kėdžių projekto neturime, kėdės lieka tik užsakymo ir kainų sąrašuose, kaip ir anksčiau. „Vonios baldai“ nepridėti. Mygtukas prie medienos – „Pasirinkti stalui“ (ilgesnis netilpo 320 px ekrane). Kursyvo antraštėse nebeliko.
 

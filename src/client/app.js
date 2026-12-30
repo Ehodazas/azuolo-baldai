@@ -82,9 +82,9 @@ if (menu) {
 }
 
 /** Kojų ir briaunų tonas, artimas medienos nuotraukai. */
-export const TONE = { azuolas: '#b57a45', uosis: '#d8ae70', riesutmedis: '#6b4029', berzas: '#d6a46f' };
+export const TONE = { azuolas: '#b08a5e', uosis: '#d8ae70', riesutmedis: '#6b4029', berzas: '#d6a46f' };
 /** Stalviršis iš 15 cm pločio lamelių: kiekviena rodo kitą tos pačios medienos nuotraukos vietą. */
-export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.webp" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".2" stroke-width=".5"/>`).join('')}</g>`;
+export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.webp" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".16" stroke-width=".4"/>`).join('')}</g>`;
 const calc = $('[data-calc]');
 if (calc) {
   const input = $('#calc-l'), svg = $('[data-plan]', calc);
@@ -113,14 +113,14 @@ const flt = $('[data-filter]');
 if (flt) {
   const gal = $('[data-gallery]'), cards = $$('.pcard', gal), btns = $$('[data-f]', flt);
   const set = (f, push) => {
-    const apply = () => { let n = 0; gal.classList.toggle('pgrid--m', !f); gal.classList.toggle('pgrid--u', !!f); cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) n++; }); $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
+    const apply = () => { let n = 0; gal.classList.toggle('pgrid--m', !f); gal.classList.toggle('pgrid--u', !!f); cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) c.dataset.i = ++n; }); gal.dataset.n = n; $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
     if (push) history.replaceState(null, '', f ? `#${f}` : location.pathname);
     if (push && document.startViewTransition && !calm()) document.startViewTransition(apply); else apply();
   };
   flt.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) set(b.dataset.f, true); });
   const from = () => { const h = location.hash.slice(1); if (btns.some(b => b.dataset.f === h)) set(h, false); };
-  from(); addEventListener('hashchange', from);
+  from(); document.documentElement.classList.remove('wait'); addEventListener('hashchange', from);
 }
 
 /* ---------- Perėjimas iš galerijos į projektą ---------- */
@@ -141,13 +141,13 @@ export function openPhotos(list, index, from) {
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lb.step(1); if (e.key === 'ArrowLeft') lb.step(-1); });
   }
   const img = $('img', lb); img.draggable = false; let i = index;
-  const show = () => { const p = list[i]; img.src = p.src; img.alt = p.alt; $('p', lb).textContent = `${p.alt}${list.length > 1 ? ` (${i + 1} iš ${list.length})` : ''}`; };
+  const show = () => { const p = list[i]; img.alt = p.alt; img.style.setProperty('--ar', p.w / p.h); img.src = p.small || p.src; if (p.small && p.small !== p.src) { const hi = new Image(); hi.src = p.src; hi.decode().then(() => { if (list[i] === p) img.src = p.src; }).catch(() => {}); } $('p', lb).textContent = `${p.alt}${list.length > 1 ? ` (${i + 1} iš ${list.length})` : ''}`; };
   lb.step = d => { if (list.length < 2) return; i = (i + d + list.length) % list.length; show(); };
   $('[data-p]', lb).hidden = $('[data-n]', lb).hidden = list.length < 2; $('[data-p]', lb).onclick = () => lb.step(-1); $('[data-n]', lb).onclick = () => lb.step(1);
   lb.from = from; show(); lb.showModal(); $('[data-x]', lb).focus(); lock(true);
   if (from && !calm()) { const a = from.getBoundingClientRect(); img.decode().catch(() => {}).then(() => { const b = img.getBoundingClientRect(); if (!b.width) return; const s = Math.max(.3, Math.min(1, a.width / b.width)); img.animate([{ transform: `translate(${a.x + a.width / 2 - b.x - b.width / 2}px,${a.y + a.height / 2 - b.y - b.height / 2}px) scale(${s})` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' }); }); }
 }
-const big = p => { const im = $('img', p); /* didelis AVIF tik jei naršyklė jį tikrai rodo, kitaip WebP */ const s = /\.avif$/.test(im.currentSrc) && $('source', p)?.srcset.split(', ').at(-1).split(' ')[0]; return { src: s ? new URL(s, location.href).href : im.src, alt: im.alt }; };
+const big = p => { const im = $('img', p); /* didelis AVIF tik jei naršyklė jį tikrai rodo, kitaip WebP */ const s = /\.avif$/.test(im.currentSrc) && $('source', p)?.srcset.split(', ').at(-1).split(' ')[0]; return { src: s ? new URL(s, location.href).href : im.src, alt: im.alt, small: im.complete && im.naturalWidth ? im.currentSrc : thumb(im.src.match(/([\w-]+)\.webp$/)[1]), w: +im.getAttribute('width'), h: +im.getAttribute('height') }; };
 const grp = $('[data-zoom-group]');
 if (grp) { const zs = $$('[data-zoom]', grp); zs.forEach((z, i) => z.addEventListener('click', () => openPhotos(zs.map(x => big($('picture', x))), i, z))); }
 export { big };

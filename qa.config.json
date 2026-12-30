@@ -40,6 +40,7 @@
     "@motion",
     "@reduced-motion",
     "@layout",
+    "@loading",
     "@a11y"
   ],
   "integrationFeatures": [

@@ -12,13 +12,14 @@ export const SITE = {
 
 export const CATEGORIES = [
   {
-    top: ['virtuve-a2', 'Virtuvė su medžio rašto apatinėmis spintelėmis po plačiu langu', '50% 70%'],
-    home: ['virtuve-a2', 'Virtuvė su medžio rašto apatinėmis spintelėmis po plačiu langu', '50% 70%'],
+    make: ['Virtuves', 'Virtuvės baldus, fasadus ir stalviršius'],
+    top: ['virtuve-c1', 'Virtuvė medinėmis spintelėmis iki lubų, sala šviesiu stalviršiu', '50% 42%'],
+    home: ['virtuve-c1', 'Virtuvė medinėmis spintelėmis iki lubų, sala šviesiu stalviršiu', '50% 42%'],
     id: 'virtuves', nav: 'Virtuvės', title: 'Virtuvės baldai pagal užsakymą', one: 'Virtuvė', seo: 'Virtuvės baldai pagal užsakymą',
     hero: 'virtuve-b1', pos: '50% 55%',
-    lead: 'Projektuojame ir gaminame visas virtuves, atskirus fasadus, stalviršius ir salas. Išplanavimą deriname prie patalpos ir buitinės technikos.',
+    lead: 'Projektuojame ir gaminame virtuvės baldus, atskirus fasadus, stalviršius ir salas. Išdėstymą deriname prie patalpos ir buitinės technikos.',
     desc: 'Virtuvės, fasadai, stalviršiai ir salos pagal patalpos matmenis. Pavyzdinės kainos ir projektų pavyzdžiai.',
-    types: [['visa', 'Visa virtuvė'], ['fasadai', 'Fasadai'], ['stalvirsis', 'Stalviršis'], ['sala', 'Virtuvės sala']],
+    types: [['visa', 'Visi virtuvės baldai'], ['fasadai', 'Fasadai'], ['stalvirsis', 'Stalviršis'], ['sala', 'Virtuvės sala']],
     facts: [
       ['Buitinė technika', 'Orkaitės, šaldytuvo ir indaplovės modelius geriausia pasirinkti prieš projektavimą: nuo jų priklauso spintelių plotis ir vėdinimo tarpai.'],
       ['Stalviršio aukštis', 'Įprastas aukštis – apie 90 cm, bet jį verta pritaikyti pagal ūgį. Aukštį suderiname projektuodami.'],
@@ -34,8 +35,9 @@ export const CATEGORIES = [
     ],
   },
   {
-    top: ['spinta-b1', 'Spinta per visą sieną: medžio rašto durys, dvi veidrodinės dalys ir stalčiai', '50% 50%'],
-    home: ['spinta-b1', 'Spinta per visą sieną: medžio rašto durys, dvi veidrodinės dalys ir stalčiai', '55% 50%'],
+    make: ['Spintas ir drabužines', 'Įmontuojamas ir stumdomųjų durų spintas, prieškambario baldus'],
+    top: ['drabuzine-b1', 'Drabužinė su medinėmis lentynomis nuo grindų iki lubų abiejose pusėse', '40% 50%'],
+    home: ['drabuzine-b1', 'Drabužinė su medinėmis lentynomis nuo grindų iki lubų abiejose pusėse', '40% 50%'],
     id: 'spintos', nav: 'Spintos ir drabužinės', title: 'Spintos ir drabužinės pagal užsakymą', one: 'Spinta', seo: 'Spintos ir drabužinės pagal užsakymą',
     hero: 'spinta-a1', pos: '60% 55%',
     lead: 'Gaminame įmontuojamas spintas, drabužines ir prieškambario baldus nišoms, palėpėms ir nestandartinio aukščio patalpoms.',
@@ -45,18 +47,19 @@ export const CATEGORIES = [
       ['Gylis', 'Drabužiams ant pakabų reikia apie 60 cm gylio. Spinta stumdomomis durimis dėl bėgių paprastai būna 65–70 cm gylio.'],
       ['Varstomos ar stumdomos durys', 'Atidarius varstomas duris matyti visa spinta. Stumdomos patogesnės, kai prieš spintą lieka mažai vietos.'],
       ['Nelygios sienos', 'Sienos dažnai nėra visiškai statmenos. Todėl nišą matuojame keliuose aukščiuose, o tarpą uždengiame apdailos juosta.'],
-      ['Vidaus išplanavimas', 'Įvertinkite, kiek drabužių kabinsite, o kiek laikysite sulankstytų. Pagal tai parenkame strypų, lentynų ir stalčių skaičių.'],
+      ['Vidaus išdėstymas', 'Įvertinkite, kiek drabužių kabinsite, o kiek laikysite sulankstytų. Pagal tai parenkame strypų, lentynų ir stalčių skaičių.'],
     ],
     prices: [
       ['Spinta stumdomomis durimis', 'Iki lubų', 'nuo 720 €/m'],
       ['Įmontuojama spinta varstomomis durimis', 'Faneruoti arba dažyti fasadai', 'nuo 890 €/m'],
       ['Drabužinė be durų', 'Strypai, lentynos, stalčiai', 'nuo 1 200 €'],
-      ['Prieškambario baldai', 'Vieta paltams, batams ir atsisėsti', 'nuo 780 €'],
+      ['Prieškambario baldai', 'Spinta, batų lentyna ir suolelis', 'nuo 780 €'],
     ],
   },
   {
-    top: ['stalas-b3', 'Valgomojo stalas su kėdėmis, šalia komoda ir atvira lentyna', '50% 58%'],
-    home: ['stalas-b3', 'Valgomojo stalas su kėdėmis, šalia komoda ir atvira lentyna', '50% 82%'],
+    make: ['Stalus', 'Valgomojo, rašomuosius ir kavos stalus'],
+    top: ['stalas-d1', 'Apvalus medinis stalas, kėdė šviesia sėdyne ir medinė lentyna prie lango', '60% 78%'],
+    home: ['stalas-d1', 'Apvalus medinis stalas, kėdė šviesia sėdyne ir medinė lentyna prie lango', '60% 78%'],
     id: 'stalai', nav: 'Stalai', title: 'Stalai pagal užsakymą', one: 'Stalas', seo: 'Stalai pagal užsakymą',
     hero: 'stalas-a1', pos: '40% 60%',
     lead: 'Gaminame valgomojo, rašomuosius ir kavos stalus. Matmenis ir formą pritaikome patalpai ir žmonių skaičiui.',
@@ -78,7 +81,9 @@ export const CATEGORIES = [
     ],
   },
   {
-    home: ['lentyna-a1', 'Į sieną įmontuota arkinė lentyna su medine nugarėle', '50% 40%'],
+    make: ['Svetainės baldus', 'Lentynas, TV baldus ir komodas'],
+    top: ['komoda-a1', 'Šviesios medienos komoda rievėtomis durimis, ant jos lempa ir vaza', '50% 60%'],
+    home: ['komoda-a1', 'Šviesios medienos komoda rievėtomis durimis, ant jos lempa ir vaza', '50% 60%'],
     id: 'lentynos', nav: 'Svetainės baldai', title: 'Svetainės baldai pagal užsakymą', one: 'Svetainės baldai', seo: 'Svetainės baldai pagal užsakymą',
     hero: 'lentyna-a1', pos: '50% 45%',
     lead: 'Gaminame lentynas, TV baldus, komodas ir indaujas pagal jūsų svetainės matmenis.',
@@ -97,8 +102,9 @@ export const CATEGORIES = [
     ],
   },
   {
-    top: ['lova-b1', 'Miegamasis su žema medine lova ir medžio apdailos siena', '50% 60%'],
-    home: ['lova-a1', 'Medinė lova ir apvali naktinė spintelė šviesiame miegamajame', '45% 60%'],
+    make: ['Miegamojo baldus', 'Lovas, naktines spinteles ir komodas'],
+    top: ['lova-c1', 'Medinės lovos galvūgalis ir naktinė spintelė su lempa saulėtame miegamajame', '40% 45%'],
+    home: ['lova-c1', 'Medinės lovos galvūgalis ir naktinė spintelė su lempa saulėtame miegamajame', '40% 45%'],
     id: 'lovos', nav: 'Miegamojo baldai', title: 'Miegamojo baldai pagal užsakymą', one: 'Miegamojo baldai', seo: 'Miegamojo baldai pagal užsakymą',
     hero: 'lova-a1', pos: '50% 60%',
     lead: 'Gaminame lovas, naktines spinteles ir komodas iš tos pačios medienos.',
@@ -126,7 +132,7 @@ export const PROJECTS = [
     images: [['stalas-a1', 'Medinis ištraukiamas stalas su šešiomis kėdėmis, matoma stalviršio sandūra', '40% 60%'], ['stalas-a3', 'Stalo kampas iš arti: nusklembtas stalviršio kraštas ir kvadratinė koja', '40% 60%'], ['stalas-a2', 'Visas stalas su kėdėmis ir komoda prie sienos', '50% 70%']],
     lead: 'Stalas šešiems, kurį prireikus galima pailginti. Tinka valgomajam, kuriame kartais susirenka daugiau žmonių.',
     purpose: 'Valgomasis', materials: 'Medienos masyvas, minkštos kėdžių sėdynės',
-    build: [['Stalviršis', 'Dvi dalys, tarp kurių įdedama pailginimo plokštė. Rievės abiejose dalyse eina ta pačia kryptimi.'], ['Kojos', 'Kvadratinės, stalo kampuose. Su rėmu gali būti jungiamos dygiu ir lizdu.'], ['Briauna', 'Nusklembta apatinė briauna: stalviršis atrodo plonesnis, nors jo storis nesumažintas.']],
+    build: [['Stalviršis', 'Dvi dalys, tarp kurių įdedama pailginimo plokštė. Rievės abiejose dalyse eina ta pačia kryptimi.'], ['Kojos', 'Kvadratinės, stalo kampuose. Su rėmu gali būti sujungtos dygio ir lizdo jungtimi.'], ['Briauna', 'Nusklembta apatinė briauna: stalviršis atrodo plonesnis, nors jo storis nesumažintas.']],
     check: 'Ištraukto stalo ilgį, tarpą iki kitų baldų ir vietą pailginimo plokštei laikyti.',
   },
   {
@@ -134,8 +140,8 @@ export const PROJECTS = [
     images: [['virtuve-a1', 'Virtuvė su šviesiais medžio rašto fasadais, juodu salos stalviršiu ir apšviestu cokoliu', '50% 60%'], ['virtuve-a2', 'Ta pati virtuvė nuo salos pusės: platus langas ir apatinės spintelės po juo', '50% 60%']],
     lead: 'Lygūs šviesūs fasadai, tamsus salos stalviršis ir apšviestas cokolis. Po langu – tik apatinės spintelės.',
     purpose: 'Virtuvė, sujungta su valgomuoju', materials: 'Faneruoti arba LMDP fasadai medžio raštu, akmens arba kompozito stalviršis',
-    build: [['Fasadai', 'Medžio raštas parenkamas vertikaliai, kad stalčių ir durelių rievės sutaptų.'], ['Cokolis', 'Įgilintas, su LED juosta. Elektros vietą reikia numatyti prieš klojant grindis.'], ['Sala', 'Vienoje pusėje – indaplovė ir stalčiai, kitoje – vieta kėdėms.']],
-    check: 'Palangių aukštį, gartraukio išvadą, elektros ir vandens vietas salai.',
+    build: [['Fasadai', 'Medžio raštas parenkamas vertikaliai, kad stalčių ir durelių rievės sutaptų.'], ['Cokolis', 'Įgilintas, su LED juosta. Elektros laidus reikia nutiesti prieš klojant grindis.'], ['Sala', 'Vienoje pusėje – indaplovė ir stalčiai, kitoje – vieta kėdėms.']],
+    check: 'Palangių aukštį, gartraukio ortakio vietą, elektros ir vandentiekio įvadus salai.',
   },
   {
     slug: 'arkine-lentyna', cat: 'lentynos', title: 'Įmontuota arkinė lentyna',
@@ -143,14 +149,14 @@ export const PROJECTS = [
     lead: 'Atviros lentynos viršuje ir uždaros spintelės apačioje, įmontuotos į sienos nišą.',
     purpose: 'Svetainė arba valgomasis', materials: 'Faneruota plokštė, dažyto MDF durelės',
     build: [['Arka', 'Lankas pjaunamas pagal nišos šabloną, nes tinkuota arka retai būna visiškai tiksli.'], ['Vidurinė atrama', 'Dalija lentynas pusiau, todėl jos mažiau linksta.'], ['Medžiagos', 'Viduje – faneruotė, išorėje – dažytas MDF.']],
-    check: 'Nišos gylį, sienos konstrukciją ir elektros vietą šviestuvui.',
+    check: 'Nišos gylį, sienos konstrukciją ir elektros įvadą šviestuvui.',
   },
   {
     slug: 'spinta-ilgomis-rankenomis', cat: 'spintos', title: 'Spinta varstomomis durimis',
     images: [['spinta-a1', 'Šviesi aukšta spinta su vertikaliu medžio raštu ir ilgomis juodomis rankenomis', '60% 55%']],
-    lead: 'Lygūs medžio rašto fasadai su ilgomis juodomis rankenomis.',
+    lead: 'Aukšta spinta lygiais medžio rašto fasadais ir ilgomis juodomis rankenomis.',
     purpose: 'Miegamasis arba koridorius', materials: 'Faneruota plokštė arba LMDP medžio raštu, metalinės rankenos',
-    build: [['Fasadai', 'Aukštos durys be horizontalių sandūrų. Kad nesikraipytų, jose gali būti montuojami ištiesinimo profiliai.'], ['Vyriai', 'Jų skaičius priklauso nuo durų aukščio, pločio ir svorio.'], ['Tarpas iki lubų', 'Paliekamas tarpas arba uždengiama apdailos juosta.']],
+    build: [['Fasadai', 'Aukštos durys be horizontalių sandūrų. Kad nesikraipytų, jose gali būti montuojami ištiesinimo profiliai.'], ['Vyriai', 'Jų skaičius priklauso nuo durų aukščio, pločio ir svorio.'], ['Viršus', 'Tarp spintos ir lubų paliekamas tarpas arba jis uždengiamas apdailos juosta.']],
     check: 'Lubų aukštį keliose vietose, karnizo išsikišimą ir grindų lygumą.',
   },
   {
@@ -171,7 +177,7 @@ export const PROJECTS = [
   },
   {
     slug: 'lova-azuolo-remu', cat: 'lovos', title: 'Medinė lova ir naktinė spintelė',
-    images: [['lova-a1', 'Lova šviesios medienos rėmu, šalia – apvali medinė naktinė spintelė', '50% 60%']],
+    images: [['lova-a1', 'Lova šviesios medienos rėmu, šalia – apvali medinė naktinė spintelė', '50% 60%'], ['lova-a2', 'Ta pati lova iš priekio: žemas galvūgalis ir matomos rėmo kojos', '45% 50%']],
     lead: 'Šviesios medienos lova su žemu galvūgaliu ir apvalia naktine spintele.',
     purpose: 'Miegamasis', materials: 'Medienos masyvas, alyva',
     build: [['Rėmas', 'Šoninės dalys prie kojų tvirtinamos išardomomis jungtimis.'], ['Galvūgalis', 'Masyvo lentos tvirtinamos paliekant vietos medienai plėstis.'], ['Naktinė spintelė', 'Aukštis derinamas prie čiužinio viršaus.']],
@@ -180,7 +186,7 @@ export const PROJECTS = [
   {
     slug: 'drabuzine', cat: 'spintos', title: 'Atvira drabužinė',
     images: [['drabuzine-a1', 'Siaura drabužinė: iš abiejų pusių strypai su drabužiais, apačioje suolai, viršuje šviesos juostos', '50% 60%']],
-    lead: 'Dvi strypų eilės abiejose pusėse, apačioje – suolai, lentynose – apšvietimas.',
+    lead: 'Abiejose pusėse – po dvi strypų eiles, apačioje – suolai, lentynose – apšvietimas.',
     purpose: 'Atskiras kambarys arba atskirta miegamojo dalis', materials: 'Faneruota plokštė arba LMDP, metalo rėmas, LED profiliai',
     build: [['Karkasas', 'Metalo karkasas laiko strypus ir lentynas, todėl nereikia šoninių sienelių.'], ['Suolai', 'Juose gali būti stalčiai batams ar patalynei.'], ['Apšvietimas', 'LED juosta įleidžiama į lentynos priekį.']],
     check: 'Praėjimo plotį: tarp suolų palikite apie 90 cm.',
@@ -197,10 +203,10 @@ export const PROJECTS = [
 
 // Medienos nuotraukos: Achim Raschka, Wikimedia Commons, CC BY-SA 3.0 (apkirptos 4:5).
 export const WOODS = [
-  { id: 'azuolas', name: 'Ąžuolas', k: 1, img: 'mediena-azuolas', look: 'Ryškios, aiškiai matomos rievės.', work: 'Kieta ir tvirta mediena. Tinka stalviršiams, lovoms, fasadams.', mind: 'Nuo drėgno plieno ar ketaus gali atsirasti tamsių dėmių.' },
+  { id: 'azuolas', name: 'Ąžuolas', k: 1, img: 'mediena-azuolas', look: 'Šiltas rusvas tonas, aiškiai matomos rievės.', work: 'Kieta ir tvirta mediena. Tinka stalviršiams, lovoms, fasadams.', mind: 'Nuo drėgno plieno ar ketaus gali atsirasti tamsių dėmių.' },
   { id: 'uosis', name: 'Uosis', k: 0.85, img: 'mediena-uosis', look: 'Šviesus, su ryškiu stambiu raštu.', work: 'Kieta ir tampri mediena. Tinka kėdėms, stalams, lenktoms detalėms.', mind: 'Kaip ir kita mediena, nuo šviesos ilgainiui keičia atspalvį.' },
   { id: 'riesutmedis', name: 'Riešutmedis', k: 1.45, img: 'mediena-riesutmedis', look: 'Tamsiai rudas, raštas įvairus.', work: 'Vidutinio kietumo mediena. Tinka stalviršiams ir fasadams.', mind: 'Nuo šviesos ilgainiui šviesėja.' },
-  { id: 'berzas', name: 'Beržas', k: 0.7, img: 'mediena-berzas', look: 'Šviesus, raštas švelnus ir tolygus.', work: 'Šviesi, tolygi mediena. Tinka lentynoms, stalčiams, faneros gamybai.', mind: 'Dėl švelnaus rašto gerai dera su šviesiu interjeru.' },
+  { id: 'berzas', name: 'Beržas', k: 0.7, img: 'mediena-berzas', look: 'Šviesus, raštas švelnus ir tolygus.', work: 'Šviesi, tolygi mediena. Tinka lentynoms ir stalčiams, iš jos gaminama fanera.', mind: 'Dėl švelnaus rašto gerai dera su šviesiu interjeru.' },
 ];
 
 export const FINISHES = [
@@ -218,7 +224,7 @@ export const BOARDS = [
 
 export const STEPS = [
   ['Konsultacija', 'Aptariame poreikius, medžiagas ir biudžetą.'],
-  ['Matavimas', 'Išmatuojame patalpą, patikriname sienas, grindis, elektros ir vandens vietas.'],
+  ['Matavimas', 'Išmatuojame patalpą, patikriname sienas, grindis, elektros ir vandentiekio įvadus.'],
   ['Projektavimas', 'Parengiame brėžinius ir sąmatą. Prieš gamybą juos suderiname su jumis.'],
   ['Gamyba', 'Gaminame pagal jūsų patvirtintą projektą.'],
   ['Montavimas', 'Pristatome, sumontuojame ir sureguliuojame baldus.'],
@@ -228,7 +234,7 @@ export const PREPARE = [
   ['Patalpos nuotraukos', 'Bendras vaizdas ir vieta, kurioje stovės baldas.'],
   ['Apytiksliai matmenys', 'Plotis, aukštis ir gylis. Tiksliai išmatuosime vėliau.'],
   ['Patinkančių baldų pavyzdžiai', 'Nuotraukos arba nuorodos.'],
-  ['Pageidaujamas terminas', 'Kada norėtumėte turėti baldus. Virtuvei – ir buitinės technikos modeliai.'],
+  ['Pageidaujamas terminas', 'Kada norėtumėte turėti baldus. Jei planuojate virtuvę, atsineškite ir buitinės technikos modelių sąrašą.'],
 ];
 
 export const FACTORS = [
@@ -240,8 +246,8 @@ export const FACTORS = [
 ];
 
 export const CARE = {
-  alyva: ['Valykite drėgna, gerai išgręžta šluoste, tada nusausinkite.', 'Išsiliejusį vyną, kavą ar aliejų nuvalykite iš karto.', 'Kai paviršius tampa sausas, atnaujinkite jį medienai skirta alyva. Kaip dažnai, priklauso nuo alyvos ir naudojimo, todėl laikykitės jos gamintojo nurodymų.', 'Nedidelį įbrėžimą pašlifuokite smulkiu švitriniu popieriumi išilgai rievių ir patepkite alyva.', 'Alyva suvilgytas šluostes išdžiovinkite išskleistas lauke: sugniaužtos jos gali savaime užsidegti.'],
-  lakas: ['Valykite drėgna šluoste su švelniu valikliu, be abrazyvo.', 'Karštus puodus dėkite ant padėklo: karštis gali palikti žymių.', 'Nenaudokite tirpiklių ir abrazyvinių kempinių, taip pat melamino: jos gali pažeisti paviršių.', 'Jei įbrėžimas siekia medieną, saugokite vietą nuo drėgmės ir pasitarkite su dirbtuve.'],
+  alyva: ['Valykite drėgna, gerai išgręžta šluoste, tada nusausinkite.', 'Išsiliejusį vyną, kavą ar aliejų nuvalykite iš karto.', 'Kai paviršius tampa sausas, atnaujinkite jį medienai skirta alyva. Kaip dažnai tai daryti, nurodo alyvos gamintojas.', 'Nedidelį įbrėžimą pašlifuokite smulkiu švitriniu popieriumi išilgai rievių ir patepkite alyva.', 'Alyva suvilgytas šluostes išskleiskite ir išdžiovinkite lauke: suglamžytos jos gali savaime užsidegti.'],
+  lakas: ['Valykite drėgna šluoste su švelniu valikliu, be abrazyvo.', 'Karštus puodus dėkite ant padėklo: karštis gali palikti žymių.', 'Nenaudokite tirpiklių, abrazyvinių ir melamino kempinių: jie gali pažeisti paviršių.', 'Jei įbrėžimas siekia medieną, saugokite vietą nuo drėgmės ir pasitarkite su dirbtuve.'],
   bendra: [['Drėgmė', 'Mediniams baldams tinkamiausia 40–60 % patalpos drėgmė. Per sausame ore mediena traukiasi, gali atsirasti plyšelių.'], ['Šviesa', 'Nuo šviesos mediena keičia atspalvį. Pirmaisiais mėnesiais nepalikite daiktų ilgai toje pačioje stalo vietoje.'], ['Šiluma', 'Nestatykite medinių baldų prie pat radiatoriaus ar židinio.'], ['Durelės', 'Ilgainiui durelės gali šiek tiek nusileisti. Dažniausiai jas galima sureguliuoti vyriais.']],
 };
 

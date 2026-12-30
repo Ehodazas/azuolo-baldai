@@ -113,11 +113,13 @@ return `<path class="floor" d="M-6 ${B}H406"/>${legs}<path class="slab" d="${edg
 /* ---------- Erdvinis vaizdas ----------
 * Aksonometrija: kiekvienas taškas skaičiuojamas iš tikrų matmenų (cm), todėl proporcijos teisingos.
 * x – stalo ilgis, y – plotis (į žiūrovą), z – aukštis. */
-const A = (24 * Math.PI) / 180, E = (24 * Math.PI) / 180, K = 1.16, OX = 205, OY = 118;
+const A = (24 * Math.PI) / 180, E = (24 * Math.PI) / 180, OX = 205, OY = 118; let K = 1.16;
 const CA = Math.cos(A), SA = Math.sin(A), SE = Math.sin(E), CE = Math.cos(E);
 const P = (x, y, z = 0) => [f(OX + K * (x * CA - y * SA)), f(OY + K * ((x * SA + y * CA) * SE - (z - 40) * CE))];
 const poly = (pts, cls, extra = '') => `<path class="${cls}"${extra} d="M${pts.map(p => p.join(' ')).join('L')}Z"/>`;
 const HT = 75, TH = 4;
+/** Trumpesnis stalas priartinamas, kad būtų gerai matomas, bet ilgesnis ekrane vis tiek lieka ilgesnis. */
+const zoom = l => 1.16 * Math.min(1.3, (300 / Math.max(l, 90)) ** .42);
 /** Stalviršio kontūras (cm) su atitraukimu nuo krašto. */
 function outline(g, inset = 0) {
 const [rx, ry] = g.r, a = g.l / 2 - rx, b = g.w / 2 - ry, X = Math.max(.1, rx - inset), Y = Math.max(.1, ry - inset), o = [];
@@ -126,16 +128,21 @@ const n = rx > 2 ? 14 : 1, sharp = rx <= 2 ? inset : 0;
 return o;
 }
 const box = (x, y, sx, sy, z0, z1, m) => poly([P(x - sx, y + sy, z0), P(x + sx, y + sy, z0), P(x + sx, y + sy, z1), P(x - sx, y + sy, z1)], `${m} f1`) + poly([P(x + sx, y + sy, z0), P(x + sx, y - sy, z0), P(x + sx, y - sy, z1), P(x + sx, y + sy, z1)], `${m} f2`);
+/** Kojos ar rėmo paviršiaus rievės: plonos linijos išilgai medienos. */
+const grain = (x, y, s, z0, z1) => `<path class="v-g" d="${[-.45, .1, .55].map(k => `M${P(x + s * k, y + s, z0).join(' ')}L${P(x + s * k, y + s, z1).join(' ')}`).join('')}"/>`;
+const leg = (x, y, u) => box(x, y, 3.2, 3.2, 0, u, 'v-w') + grain(x, y, 3.2, 1, u);
 /** Stalas erdvėje: tikros proporcijos, pasirinkta forma, kojos, briauna ir medienos tekstūra. */
 export function viewSVG(cfg, geo, { img = '', dims = true, id = 'tv' } = {}) {
 const c = normalize(cfg); const g = geo || { l: c.l, w: c.w, r: radii(c) }; const oval = c.shape === 'apvalus' || c.shape === 'ovalus';
-const hx = oval ? g.l * .3 : g.l / 2 - 8, hy = oval ? g.w * .3 : g.w / 2 - 8, u = HT - TH;
-const floor = outline(g, -4).map(([x, y]) => P(x + 5, y + 3, 0)); let s = poly(floor, 'v-sh') + poly(outline(g, 9).map(([x, y]) => P(x + 3, y + 2, 0)), 'v-sh');
+K = zoom(g.l); const hx = oval ? g.l * .3 : g.l / 2 - 8, hy = oval ? g.w * .3 : g.w / 2 - 8, u = HT - TH;
+let s = `<defs><filter id="${id}-b" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6"/></filter><filter id="${id}-c" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="${id}-l" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1a0c" stop-opacity=".16"/></linearGradient></defs>`;
+s += `<g filter="url(#${id}-b)">${poly(outline(g, 3).map(([x, y]) => P(x + 7, y + 5, 0)), 'v-sh')}</g><g filter="url(#${id}-c)">${[[-hx, -hy], [hx, -hy], [-hx, hy], [hx, hy]].map(([x, y]) => poly([P(x - 4, y - 4), P(x + 9, y - 3), P(x + 10, y + 7), P(x - 3, y + 6)], 'v-sc')).join('')}</g>`;
 if (c.legs === 'medines') {
-s += box(-hx, -hy, 3.5, 3.5, 0, u, 'v-w') + box(hx, -hy, 3.5, 3.5, 0, u, 'v-w') + box(0, -hy, hx - 3.5, 1.2, u - 9, u, 'v-w');
-s += box(-hx, 0, 1.2, hy - 3.5, u - 9, u, 'v-w') + box(hx, 0, 1.2, hy - 3.5, u - 9, u, 'v-w') + box(-hx, hy, 3.5, 3.5, 0, u, 'v-w') + box(0, hy, hx - 3.5, 1.2, u - 9, u, 'v-w') + box(hx, hy, 3.5, 3.5, 0, u, 'v-w');
+s += leg(-hx, -hy, u) + leg(hx, -hy, u) + box(0, -hy, hx - 3.2, 1.1, u - 8, u, 'v-w') + box(-hx, 0, 1.1, hy - 3.2, u - 8, u, 'v-w') + box(hx, 0, 1.1, hy - 3.2, u - 8, u, 'v-w');
+s += leg(-hx, hy, u) + box(0, hy, hx - 3.2, 1.1, u - 8, u, 'v-w') + leg(hx, hy, u);
+s += poly([P(-hx, hy + 1.2, u), P(hx, hy + 1.2, u), P(hx, hy + 1.2, u - 3), P(-hx, hy + 1.2, u - 3)], 'v-ao');
 } else {
-const fr = x => { const t = hy - 4, b = hy + 2; const bar = (a, d) => `<path class="v-m" d="M${a.join(' ')}L${d.join(' ')}"/>`; return bar(P(x, -t, u - 2), P(x, -b, 3)) + bar(P(x, -b, 3), P(x, b, 3)) + bar(P(x, b, 3), P(x, t, u - 2)) + bar(P(x, -t, u - 2), P(x, t, u - 2)); };
+const fr = x => { const t = hy - 4, b = hy + 2; const bar = (a, d) => `<path class="v-m" d="M${a.join(' ')}L${d.join(' ')}"/><path class="v-mh" d="M${a[0] - 1.1} ${a[1]}L${d[0] - 1.1} ${d[1]}"/>`; return bar(P(x, -t, u - 2), P(x, -b, 3)) + bar(P(x, -b, 3), P(x, b, 3)) + bar(P(x, b, 3), P(x, t, u - 2)) + bar(P(x, -t, u - 2), P(x, t, u - 2)); };
 s += fr(-hx) + fr(hx);
 }
 const prof = c.edge === 'nuozulni' ? [[0, 0], [0, 1], [6, 4]] : c.edge === 'apvali' ? [[1.4, 0], [.3, .8], [0, 2], [.3, 3.2], [1.4, 4]] : [[0, 0], [0, 4]];
@@ -146,9 +153,9 @@ const front = (nx * SA + ny * CA) / L; if (front < -.02) continue; const sh = Ma
 side += `<path class="v-e" d="M${P(...a).join(' ')}L${P(...b).join(' ')}L${P(...rings[j][(i + 1) % N]).join(' ')}L${P(...rings[j][i]).join(' ')}Z" style="--d:${sh}%"/>`;
 }
 const top = rings[0].map(p => P(...p)); const o = P(0, 0, HT); const m = [K * CA, K * SA * SE, -K * SA, K * CA * SE].map(n => Math.round(n * 1e4) / 1e4); const d = `M${top.map(p => p.join(' ')).join('L')}Z`;
-s += side + `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path class="v-t" d="${d}"/><g transform="matrix(${m.join(' ')} ${o[0]} ${o[1]}) translate(-200 -125)">${img}</g></g><path class="v-l" d="${d}"/>`;
+s += side + `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path class="v-t" d="${d}"/><g transform="matrix(${m.join(' ')} ${o[0]} ${o[1]}) translate(-200 -125)">${img}</g><path d="${d}" fill="url(#${id}-l)"/></g><path class="v-l" d="${d}"/>`;
 if (dims) {
-const y = g.w / 2 + 24, x = g.l / 2 + 22, tick = (p, q) => `M${p.join(' ')}L${q.join(' ')}`; const a1 = P(-g.l / 2, y), a2 = P(g.l / 2, y), b1 = P(x, g.w / 2), b2 = P(x, -g.w / 2); const rot = (p, q) => f((Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI);
+const y = g.w / 2 + 20, x = g.l / 2 + 18, tick = (p, q) => `M${p.join(' ')}L${q.join(' ')}`; const a1 = P(-g.l / 2, y), a2 = P(g.l / 2, y), b1 = P(x, g.w / 2), b2 = P(x, -g.w / 2); const rot = (p, q) => f((Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI);
 const lab = (p, q, t, dy) => `<text transform="translate(${f((p[0] + q[0]) / 2)} ${f((p[1] + q[1]) / 2)}) rotate(${rot(p, q)})" y="${dy}" text-anchor="middle">${t}</text>`;
 s += `<g class="dim"><path d="${tick(a1, a2)}${tick(P(-g.l / 2, y - 5), P(-g.l / 2, y + 5))}${tick(P(g.l / 2, y - 5), P(g.l / 2, y + 5))}"/>${lab(a1, a2, `${c.shape === 'apvalus' ? 'Ø ' : ''}${c.l} cm`, 17)}`;
 s += c.shape === 'apvalus' ? '</g>' : `<path d="${tick(b1, b2)}${tick(P(x - 5, g.w / 2), P(x + 5, g.w / 2))}${tick(P(x - 5, -g.w / 2), P(x + 5, -g.w / 2))}"/>${lab(b1, b2, `${c.w} cm`, 17)}</g>`;
