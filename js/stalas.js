@@ -107,6 +107,51 @@ const edge = c.edge === 'nuozulni' ? `M${f(x1)} ${T}H${f(x2)}L${f(x2 - 5)} ${T +
 const inset = round ? g.l * 0.2 : 8; const a = x1 + inset, b = x2 - inset; const B = T + H;
 const legs = c.legs === 'medines'
 ? `<path class="leg" d="M${f(a)} ${T + th}h7v${H - th}h-6ZM${f(b)} ${T + th}h-7v${H - th}h6Z"/><path class="apron" d="M${f(a + 7)} ${T + th}H${f(b - 7)}v8H${f(a + 7)}Z"/>`
-: `<path class="metal" d="M${f(a + 2)} ${T + th + 1}L${f(a - 3)} ${B - 1}M${f(b - 2)} ${T + th + 1}L${f(b + 3)} ${B - 1}M${f(a - 2)} ${T + th + 1}h14M${f(b + 2)} ${T + th + 1}h-14"/>`;
+: `<path class="metal" d="M${f(a)} ${T + th}V${B}M${f(b)} ${T + th}V${B}"/>`;
 return `<path class="floor" d="M-6 ${B}H406"/>${legs}<path class="slab" d="${edge}"/><g class="dim"><path d="M392 ${T}V${B}M386 ${T}h12M386 ${B}h12"/><text transform="translate(382 ${T + H / 2}) rotate(-90)" text-anchor="middle">75 cm</text></g>`;
+}
+/* ---------- Erdvinis vaizdas ----------
+* Aksonometrija: kiekvienas taškas skaičiuojamas iš tikrų matmenų (cm), todėl proporcijos teisingos.
+* x – stalo ilgis, y – plotis (į žiūrovą), z – aukštis. */
+const A = (24 * Math.PI) / 180, E = (24 * Math.PI) / 180, K = 1.16, OX = 205, OY = 118;
+const CA = Math.cos(A), SA = Math.sin(A), SE = Math.sin(E), CE = Math.cos(E);
+const P = (x, y, z = 0) => [f(OX + K * (x * CA - y * SA)), f(OY + K * ((x * SA + y * CA) * SE - (z - 40) * CE))];
+const poly = (pts, cls, extra = '') => `<path class="${cls}"${extra} d="M${pts.map(p => p.join(' ')).join('L')}Z"/>`;
+const HT = 75, TH = 4;
+/** Stalviršio kontūras (cm) su atitraukimu nuo krašto. */
+function outline(g, inset = 0) {
+const [rx, ry] = g.r, a = g.l / 2 - rx, b = g.w / 2 - ry, X = Math.max(.1, rx - inset), Y = Math.max(.1, ry - inset), o = [];
+const n = rx > 2 ? 14 : 1, sharp = rx <= 2 ? inset : 0;
+[[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].forEach(([sx, sy, q]) => { for (let i = 0; i <= n; i++) { const t = ((q + i / n) * Math.PI) / 2; o.push([sx * a - sx * sharp + Math.cos(t) * X, sy * b - sy * sharp + Math.sin(t) * Y]); } });
+return o;
+}
+const box = (x, y, sx, sy, z0, z1, m) => poly([P(x - sx, y + sy, z0), P(x + sx, y + sy, z0), P(x + sx, y + sy, z1), P(x - sx, y + sy, z1)], `${m} f1`) + poly([P(x + sx, y + sy, z0), P(x + sx, y - sy, z0), P(x + sx, y - sy, z1), P(x + sx, y + sy, z1)], `${m} f2`);
+/** Stalas erdvėje: tikros proporcijos, pasirinkta forma, kojos, briauna ir medienos tekstūra. */
+export function viewSVG(cfg, geo, { img = '', dims = true, id = 'tv' } = {}) {
+const c = normalize(cfg); const g = geo || { l: c.l, w: c.w, r: radii(c) }; const oval = c.shape === 'apvalus' || c.shape === 'ovalus';
+const hx = oval ? g.l * .3 : g.l / 2 - 8, hy = oval ? g.w * .3 : g.w / 2 - 8, u = HT - TH;
+const floor = outline(g, -4).map(([x, y]) => P(x + 5, y + 3, 0)); let s = poly(floor, 'v-sh') + poly(outline(g, 9).map(([x, y]) => P(x + 3, y + 2, 0)), 'v-sh');
+if (c.legs === 'medines') {
+s += box(-hx, -hy, 3.5, 3.5, 0, u, 'v-w') + box(hx, -hy, 3.5, 3.5, 0, u, 'v-w') + box(0, -hy, hx - 3.5, 1.2, u - 9, u, 'v-w');
+s += box(-hx, 0, 1.2, hy - 3.5, u - 9, u, 'v-w') + box(hx, 0, 1.2, hy - 3.5, u - 9, u, 'v-w') + box(-hx, hy, 3.5, 3.5, 0, u, 'v-w') + box(0, hy, hx - 3.5, 1.2, u - 9, u, 'v-w') + box(hx, hy, 3.5, 3.5, 0, u, 'v-w');
+} else {
+const fr = x => { const t = hy - 4, b = hy + 2; const bar = (a, d) => `<path class="v-m" d="M${a.join(' ')}L${d.join(' ')}"/>`; return bar(P(x, -t, u - 2), P(x, -b, 3)) + bar(P(x, -b, 3), P(x, b, 3)) + bar(P(x, b, 3), P(x, t, u - 2)) + bar(P(x, -t, u - 2), P(x, t, u - 2)); };
+s += fr(-hx) + fr(hx);
+}
+const prof = c.edge === 'nuozulni' ? [[0, 0], [0, 1], [6, 4]] : c.edge === 'apvali' ? [[1.4, 0], [.3, .8], [0, 2], [.3, 3.2], [1.4, 4]] : [[0, 0], [0, 4]];
+const rings = prof.map(([i, d]) => outline(g, i).map(([x, y]) => [x, y, HT - d])); const N = rings[0].length; let side = '';
+for (let j = rings.length - 1; j > 0; j--) for (let i = 0; i < N; i++) {
+const a = rings[j - 1][i], b = rings[j - 1][(i + 1) % N], nx = b[1] - a[1], ny = a[0] - b[0], L = Math.hypot(nx, ny); if (L < .01) continue;
+const front = (nx * SA + ny * CA) / L; if (front < -.02) continue; const sh = Math.round(20 + 34 * Math.max(0, nx / L) + 9 * (j - 1));
+side += `<path class="v-e" d="M${P(...a).join(' ')}L${P(...b).join(' ')}L${P(...rings[j][(i + 1) % N]).join(' ')}L${P(...rings[j][i]).join(' ')}Z" style="--d:${sh}%"/>`;
+}
+const top = rings[0].map(p => P(...p)); const o = P(0, 0, HT); const m = [K * CA, K * SA * SE, -K * SA, K * CA * SE].map(n => Math.round(n * 1e4) / 1e4); const d = `M${top.map(p => p.join(' ')).join('L')}Z`;
+s += side + `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path class="v-t" d="${d}"/><g transform="matrix(${m.join(' ')} ${o[0]} ${o[1]}) translate(-200 -125)">${img}</g></g><path class="v-l" d="${d}"/>`;
+if (dims) {
+const y = g.w / 2 + 24, x = g.l / 2 + 22, tick = (p, q) => `M${p.join(' ')}L${q.join(' ')}`; const a1 = P(-g.l / 2, y), a2 = P(g.l / 2, y), b1 = P(x, g.w / 2), b2 = P(x, -g.w / 2); const rot = (p, q) => f((Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI);
+const lab = (p, q, t, dy) => `<text transform="translate(${f((p[0] + q[0]) / 2)} ${f((p[1] + q[1]) / 2)}) rotate(${rot(p, q)})" y="${dy}" text-anchor="middle">${t}</text>`;
+s += `<g class="dim"><path d="${tick(a1, a2)}${tick(P(-g.l / 2, y - 5), P(-g.l / 2, y + 5))}${tick(P(g.l / 2, y - 5), P(g.l / 2, y + 5))}"/>${lab(a1, a2, `${c.shape === 'apvalus' ? 'Ø ' : ''}${c.l} cm`, 17)}`;
+s += c.shape === 'apvalus' ? '</g>' : `<path d="${tick(b1, b2)}${tick(P(x - 5, g.w / 2), P(x + 5, g.w / 2))}${tick(P(x - 5, -g.w / 2), P(x + 5, -g.w / 2))}"/>${lab(b1, b2, `${c.w} cm`, 17)}</g>`;
+}
+return s;
 }

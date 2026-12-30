@@ -32,7 +32,7 @@ clear() { const old = [...memory]; write([]); return old; }, restore(l) { write(
 export function info(key) {
 const i = key.indexOf(':'), t = key.slice(0, i), id = key.slice(i + 1);
 if (t === 'stalas') { const c = T.decode(id); return { t, id, title: `Stalas ${T.size(c)}`, detail: T.describe(c), price: T.price(c), url: `stalo-konfiguratorius.html#${id}`, cfg: c }; }
-if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, fin: !!f, detail: f ? `Apdaila: ${DATA.apdaila[f].toLowerCase()}` : DATA.mediena[w].look, img: DATA.mediena[w].i, url: `mediena.html#${id}` }; }
+if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, fin: !!f, detail: f ? `Apdaila: ${DATA.apdaila[f].toLowerCase()}` : DATA.mediena[w].look, img: DATA.mediena[w].i, url: `mediena.html#${w}` }; }
 const d = DATA[t][id]; return { t, id, title: d.t, detail: d.d, img: d.i, url: d.u };
 }
 export const thumb = i => `${ROOT}img/${i}-480.webp`;
@@ -59,6 +59,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-add]
 addEventListener('storage', e => { if (e.key === KEY) { read(); sync(); } });
 addEventListener('pageshow', e => { if (e.persisted) { read(); sync(); } });
 read(); sync();
+/* Nuslinkus antraštė tampa ištisine juosta: turinys pro kraštus nebematomas */
+const head = $('[data-header]');
+if (head) { const st = () => head.classList.toggle('is-on', scrollY > 12); addEventListener('scroll', st, { passive: true }); st(); }
 /* Slinkties užraktas, kai atidarytas langas: juostos vieta lieka, todėl turinys nepašoka */
 const lock = on => { const h = document.documentElement; if (on && innerWidth > h.clientWidth) h.style.scrollbarGutter = 'stable'; h.style.overflow = on ? 'hidden' : ''; if (!on) h.style.scrollbarGutter = ''; };
 /* ---------- Meniu ---------- */
@@ -70,6 +73,8 @@ let went = false; menu.addEventListener('close', () => { lock(false); if (!went)
 menu.addEventListener('click', e => { const a = e.target.closest('a'); if (e.target !== menu && !a) return; went = !!a; menu.close(); if (a?.hash && a.pathname === location.pathname) { const t = document.getElementById(a.hash.slice(1)); if (t) { t.tabIndex = -1; setTimeout(() => t.focus(), 0); } } });
 matchMedia('(min-width: 1160px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
+/** Kojų ir briaunų tonas, artimas medienos nuotraukai. */
+export const TONE = { azuolas: '#b57a45', uosis: '#d8ae70', riesutmedis: '#6b4029', berzas: '#d6a46f' };
 /** Stalviršis iš 15 cm pločio lamelių: kiekviena rodo kitą tos pačios medienos nuotraukos vietą. */
 export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.webp" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".2" stroke-width=".5"/>`).join('')}</g>`;
 const calc = $('[data-calc]');
@@ -77,7 +82,7 @@ if (calc) {
 const input = $('#calc-l'), svg = $('[data-plan]', calc);
 const draw = () => {
 const c = T.normalize({ ...T.DEFAULT, wood: $('input[name="wood"]:checked', calc).value, l: +input.value }), n = T.seats(c);
-svg.innerHTML = T.planSVG(c, null, { img: topImage(c.wood) }) + `<g class="dim">${T.dimsSVG(c)}</g>`;
+svg.style.setProperty('--wt', TONE[c.wood]); svg.innerHTML = T.viewSVG(c, null, { img: topImage(c.wood) });
 $('[data-len]', calc).textContent = `${c.l} cm`; input.setAttribute('aria-valuetext', `${c.l} centimetrų`); $('[data-price]', calc).textContent = T.eur(T.price(c));
 $('[data-seats]', calc).textContent = `Vietų skaičius: apie ${n}`; $('[data-calc-link]', calc).href = `stalo-konfiguratorius.html#${T.encode(c)}`;
 };
@@ -93,17 +98,12 @@ b.addEventListener('click', () => open(m.hidden)); b.addEventListener('keydown',
 m.addEventListener('keydown', e => { const i = items.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); } });
 dd.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { open(false); b.focus(); } }); document.addEventListener('pointerdown', e => { if (!dd.contains(e.target)) open(false); }); dd.addEventListener('focusout', e => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) open(false); });
 }
-/* ---------- Ramus skilčių atsiradimas (tik žemiau pirmo ekrano) ---------- */
-if (!calm() && 'IntersectionObserver' in window) {
-const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('.section__head, .about__media, .about__text, .cards, .pgrid, .calc, .woods, .faq__list, .ask').forEach(el => { if (el.getBoundingClientRect().top > innerHeight * 1.1) { el.classList.add('rv'); io.observe(el); } });
-}
 /* ---------- Galerijos filtras ---------- */
 const flt = $('[data-filter]');
 if (flt) {
 const gal = $('[data-gallery]'), cards = $$('.pcard', gal), btns = $$('[data-f]', flt);
 const set = (f, push) => {
-const apply = () => { let n = 0; cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) n++; }); $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
+const apply = () => { let n = 0; gal.classList.toggle('pgrid--m', !f); gal.classList.toggle('pgrid--u', !!f); cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) n++; }); $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
 btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
 if (push) history.replaceState(null, '', f ? `#${f}` : location.pathname);
 if (push && document.startViewTransition && !calm()) document.startViewTransition(apply); else apply();

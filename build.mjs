@@ -21,9 +21,26 @@ const ICONS = {
   chev: '<path d="m6 9 6 6 6-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   zoom: '<circle cx="11" cy="11" r="6.5" stroke-width="1.7"/><path d="m16 16 4.500 4.500M11 8v6M8 11h6" stroke-width="1.7" stroke-linecap="round"/>',
   upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  minus: '<path d="M6 12h12" stroke-width="1.8" stroke-linecap="round"/>',
+  plus: '<path d="M6 12h12M12 6v12" stroke-width="1.8" stroke-linecap="round"/>',
   mark: '<path class="hf" d="M6.500 4h11a.8.8 0 0 1 .8.8V20.500L12 16.200 5.700 20.500V4.800A.8.8 0 0 1 6.500 4Z" stroke-width="1.7" stroke-linejoin="round"/>',
 };
 const ico = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">${ICONS[n]}</svg>`;
+// Vienos šeimos linijinės ikonėlės: 32 px tinklelis, 1.4 linija
+const LINE = {
+  pokalbis: '<path d="M4 6h17v11H12l-5 4.500V17H4zM24 11h4v10h-3v4.500L20 21h-7v-1.500M8.500 10h8M8.500 13h5"/>',
+  matavimas: '<path d="M4 23V14a8 8 0 0 1 16 0v9zM20 23h8v-4M23.500 23v-2.500M4 23h16"/><circle cx="12" cy="14.500" r="3.200"/>',
+  projektas: '<path d="M4 6h24v20H4zM9 11.500h9.500v6H9zM22.500 11.500v6M21 11.500h3M21 17.500h3M9 21.500h9.500M9 20v3M18.500 20v3"/>',
+  gamyba: '<path d="M3 23h26v-6h-9l-2.500-6H12l-2 6H3zM22 17c0-4 1.200-6.500 4.500-6.500M13.500 11l4 12M7 17v6"/>',
+  montavimas: '<path d="M3 9h15.500v13.500H12M7 22.500H3V9M18.500 13.500h6L29 18v4.500h-2M22 22.500h-3.500M23.500 13.500V18H29"/><circle cx="9.500" cy="23" r="2.500"/><circle cx="24.500" cy="23" r="2.500"/>',
+  nuotrauka: '<path d="M4 9.500h6L12.500 6h7L22 9.500h6V25H4z"/><circle cx="16" cy="17" r="4.500"/>',
+  matmenys: '<path d="M3 12h26v9H3zM7.500 12v4M12 12v5.500M16.500 12v4M21 12v5.500M25.500 12v4"/>',
+  pavyzdys: '<path d="M8 4h16v24l-8-6-8 6zM12 10h8M12 14h5"/>',
+  terminas: '<path d="M4 7h24v20H4zM4 13h24M10 4v5M22 4v5M12.500 20l2.500 2.500 5-5"/>',
+};
+const line = n => `<svg class="li" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${LINE[n]}</svg>`;
+const STEP_I = ['pokalbis', 'matavimas', 'projektas', 'gamyba', 'montavimas'], PREP_I = ['nuotrauka', 'matmenys', 'pavyzdys', 'terminas'];
+const stepsHTML = lvl => `<ol class="flow">${STEPS.map(([t, d], i) => `<li>${line(STEP_I[i])}<div><${lvl}><span class="flow__n">${i + 1}.</span> ${t}</${lvl}><p>${d}</p></div></li>`).join('')}</ol>`;
 const logo = `<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="17" cy="17" r="15.500" stroke-width="1.500"/><circle cx="17" cy="17" r="10.500" stroke-width="1.400"/><circle cx="17" cy="17" r="6" stroke-width="1.300"/><path d="M17 11v12" stroke-width="1.300"/></svg>`;
 
 function pic(r, name, alt, { sizes = '100vw', pos = '', lazy = true, high = false, cls = '', attrs = '' } = {}) {
@@ -58,7 +75,7 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
 </head>
 <body class="${cls}">
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
-<header class="site-header"><div class="wrap"><div class="nav">
+<header class="site-header" data-header><div class="wrap"><div class="nav">
   <a class="logo" href="${r}index.html" aria-label="Ąžuolo Baldai, pradžia">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></a>
   <nav class="nav__links" aria-label="Pagrindinis meniu">
     <div class="dd"><button class="dd__btn" type="button" aria-expanded="false" aria-controls="dd"${/^baldai/.test(here) ? ' data-on' : ''}>Baldai ${ico('chev')}</button>
@@ -77,7 +94,7 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
 </div></dialog>
 <main id="turinys" tabindex="-1">
 ${body(r)}
-${band ? `<section class="wrap band-w"><div class="band"><div><h2 class="h3">Reikia baldų pagal matmenis?</h2><p>Atsiųskite matmenis, nuotrauką arba eskizą ir gaukite pasiūlymą.</p></div><div class="band__a"><a class="btn btn--light" href="${r}uzklausa.html">Gauti pasiūlymą</a><a class="btn btn--outline" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a></div></div></section>` : ''}
+${band ? `<section class="cta"><div class="wrap cta__in"><div><h2 class="h3">Reikia baldų pagal matmenis?</h2><p>Atsiųskite matmenis, nuotrauką arba eskizą ir gaukite pasiūlymą.</p></div><div class="acts"><a class="btn" href="${r}uzklausa.html">Gauti pasiūlymą</a><a class="btn btn--ghost" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a></div></div></section>` : ''}
 </main>
 <footer class="footer"><div class="wrap">
   <div class="footer__top">
@@ -96,9 +113,11 @@ ${band ? `<section class="wrap band-w"><div class="band"><div><h2 class="h3">Rei
 const h = (e, t, side = '') => `<div class="section__head${side ? ' section__head--row' : ''}"><div>${e ? `<p class="eyebrow">${e}</p>` : ''}<h2 class="h2">${t}</h2></div>${side ? `<p class="section__side">${side}</p>` : ''}</div>`;
 const ph = (e, t, lead, extra = '') => `<div class="wrap ph"><div>${e ? `<p class="eyebrow">${e}</p>` : ''}<h1 class="h1">${t}</h1></div><div class="ph__s"><p class="lead">${lead}</p>${extra}</div></div>`;
 const crumb = (r, l) => l.map(([u, t]) => `<a href="${r}${u}">${t}</a>`).join('<span aria-hidden="true">/</span>');
-const pcard = (r, p, sizes, first = 0) => { const [im, alt, pos] = p.images[0]; return `<article class="pcard" data-cat="${p.cat}"><a class="pcard__a" href="${r}projektai/${p.slug}.html" data-vt><span class="pcard__img">${pic(r, im, alt, { sizes, pos, lazy: !first, high: first === 1 })}</span><span class="pcard__tag">${cat(p.cat).one}</span><h3>${esc(p.title)}</h3></a><p>${esc(p.materials)}</p>${save('projektas:' + p.slug, p.title)}</article>`; };
+const pcard = (r, p, sizes, first = 0) => { const [im, alt, pos] = p.images[0]; return `<article class="pcard" data-cat="${p.cat}"><a class="pcard__a" href="${r}projektai/${p.slug}.html" data-vt><span class="pcard__img">${pic(r, im, alt, { sizes, pos, lazy: !first, high: first === 1 })}</span><h3>${esc(p.title)}</h3></a>${save('projektas:' + p.slug, p.title, 'save--i')}<p>${esc(p.materials)}</p></article>`; };
 const rows = l => `<div class="prices">${l.map(([n, d, p]) => `<div class="row"><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><span>${p.replace(/ /g, '\u00a0')}</span></div>`).join('')}</div>`;
+const viewBox = 'viewBox="4 20 428 226"';
 const priceNote = '<p class="note"><strong>Pavyzdinės kainos.</strong> Tiksli kaina nurodoma sąmatoje.</p>';
+const swatch = def => `<fieldset data-group="wood"><legend>Mediena</legend><div class="sw">${WOODS.map(w => `<label><input type="radio" name="wood" value="${w.id}"${w.id === def ? ' checked' : ''}><span><img src="img/${w.img}-480.webp" width="480" height="600" alt="" loading="lazy" decoding="async">${w.name}</span></label>`).join('')}</div></fieldset>`;
 const facts = l => `<dl class="facts">${l.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 const seg = (name, map, legend, def, sub = {}) => `<fieldset data-group="${name}"><legend>${legend}</legend><div class="seg">${Object.entries(map).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${def === k ? ' checked' : ''}><span>${name === 'wood' ? `<i style="background-image:url(img/mediena-${k}-480.webp)"></i>` : ''}${v.name}${sub[k] ? `<small>${sub[k]}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
 
@@ -108,59 +127,44 @@ const hm = IMG['hero-valgomasis'];
 pages.push(page({
   path: 'index.html', cls: 'home', band: false, title: 'Baldai pagal individualų užsakymą Kaune | Ąžuolo Baldai', desc: 'Projektuojame ir gaminame virtuves, spintas, stalus ir kitus nestandartinius baldus. Projektų pavyzdžiai ir stalo konfigūratorius.',
   head: `<script>(function(m,h){h=location.hash.slice(1);if(m[h])location.replace(m[h]);else if(h.indexOf('f-')===0)location.replace('projektai.html');else if(h.indexOf('u-')===0)location.replace('uzklausa.html')})({darbai:'projektai.html',kainos:'kainos.html',skaiciuokle:'stalo-konfiguratorius.html',pavyzdziai:'mediena.html'})</script>
-<link rel="preload" as="image" type="image/avif" imagesrcset="${hm.ws.map(w => `img/hero-valgomasis-${w}.avif ${w}w`).join(', ')}" imagesizes="(max-width: 700px) 120vw, 100vw" fetchpriority="high">\n`,
+<link rel="preload" as="image" type="image/avif" imagesrcset="${hm.ws.map(w => `img/hero-valgomasis-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">\n`,
   body: r => `
-<section class="hero"><div class="hero__bg">${pic(r, 'hero-valgomasis', 'Valgomasis žalsvomis sienomis: medinis stalas, kėdės ir medinė komoda', { sizes: '(max-width: 700px) 120vw, 100vw', lazy: false, high: true })}</div>
-  <div class="wrap hero__in"><p class="hero__eyebrow"><span></span>Baldų gamyba Kaune</p>
-    <h1 class="hero__title">Baldai pagal individualų užsakymą</h1>
-    <p class="hero__sub">Projektuojame ir gaminame virtuves, spintas, stalus ir kitus nestandartinius baldus.</p>
+<section class="hero"><div class="hero__bg">${pic(r, 'hero-valgomasis', 'Valgomasis žalsvomis sienomis: medinis stalas, kėdės ir medinė komoda', { sizes: '100vw', lazy: false, high: true })}</div>
+  <div class="wrap hero__in"><h1 class="hero__title">Baldai pagal individualų užsakymą</h1>
+    <p class="hero__sub">Kaune projektuojame ir gaminame virtuves, spintas, stalus ir kitus nestandartinius baldus.</p>
     <div class="hero__actions"><a href="uzklausa.html" class="btn btn--light" data-testid="primary-cta">Gauti pasiūlymą</a><a href="projektai.html" class="btn btn--outline">Peržiūrėti projektus</a></div></div>
 </section>
 
-
-<section class="section" id="apie"><div class="wrap about__grid">
-  <div class="about__media"><div class="about__img about__img--main">${pic(r, 'dirbtuve-zymejimas', 'Rankos pieštuku žymi medinę detalę, aplink drožlės ir kaltas', { sizes: '(max-width: 900px) 80vw, 40vw', pos: '46% 50%' })}</div><div class="about__img about__img--small">${pic(r, 'stalas-a3', 'Medinio stalo kampas ir koja iš arti', { sizes: '(max-width: 900px) 40vw, 20vw', pos: '45% 70%' })}</div></div>
-  <div class="about__text"><h2 class="h2">Individualių baldų gamyba</h2>
-    <p class="lead">Gaminame baldus nišoms, nuožulnioms luboms ir kitoms vietoms, kurioms netinka standartiniai matmenys.</p>
-    <ul class="ticks"><li>${ico('check')}Prieš gamybą suderiname brėžinį, medžiagas ir furnitūrą</li><li>${ico('check')}Gaminame pagal jūsų patvirtintą projektą</li><li>${ico('check')}Pristatome ir sumontuojame</li></ul>
-    <a href="procesas.html" class="link-arrow">Užsakymo eiga ${ico('arrow')}</a>${illus('Nuotraukos iliustracinės, ne iš mūsų dirbtuvės.')}</div>
+<section class="section" id="paslaugos"><div class="wrap">${h('', 'Ką gaminame', 'Baldus pritaikome nišoms, nuožulnioms luboms ir kitoms vietoms, kurioms netinka standartiniai matmenys.')}
+  <div class="cat">${CATEGORIES.map((c, i) => { const [n, alt, pos] = c.home; return `<a href="baldai/${c.id}.html" class="cat__a cat__a--${i + 1}"><span class="cat__i">${pic(r, n, alt, { sizes: i < 2 ? '(max-width: 700px) 92vw, 55vw' : '(max-width: 700px) 46vw, 38vw', pos })}</span><span class="cat__t"><h3>${c.nav}</h3>${ico('arrow')}</span><span class="cat__d">${esc(c.types.slice(0, 3).map((t, k) => (k ? lc(t[1]) : t[1])).join(', '))}</span></a>`; }).join('')}</div>
 </div></section>
 
-<section class="section section--alt" id="paslaugos"><div class="wrap">${h('', 'Ką gaminame', 'Virtuvės, spintos, stalai ir kiti baldai pagal jūsų patalpos matmenis.')}
-  <div class="cards swipe">${CATEGORIES.map(c => `<a href="baldai/${c.id}.html" class="card">${pic(r, c.hero, heroAlt(c), { sizes: '(max-width: 640px) 82vw, (max-width: 1100px) 46vw, 30vw', pos: c.pos })}<div class="card__body"><h3 class="card__tag">${c.nav}</h3><p>${esc(c.types.slice(0, 3).map((t, i) => (i ? lc(t[1]) : t[1])).join(', '))}</p></div></a>`).join('')}
-    <a href="stalo-konfiguratorius.html" class="card card--cfg"><svg viewBox="-6 0 412 250" aria-hidden="true">${T.planSVG({ ...T.DEFAULT, shape: 'ovalus', l: 220, w: 100 }).replace('id="tc"', 'id="tc-k"').replace('url(#tc)', 'url(#tc-k)')}</svg><div class="card__body"><h3 class="card__tag">Stalo konfigūratorius</h3><p>Pasirinkite medieną, formą ir matmenis. Iškart matysite pavyzdinę kainą ir vietų skaičių.</p></div></a></div>${illus()}
+<section class="section section--t" id="darbai"><div class="wrap">${h('', 'Projektų pavyzdžiai', '<a class="link-arrow" href="projektai.html">Visi projektai</a>')}
+  <div class="strip" tabindex="0" role="group" aria-label="Projektų pavyzdžiai">${[PROJECTS[8], PROJECTS[5], PROJECTS[7]].map(p => pcard(r, p, '(max-width: 700px) 78vw, 42vw')).join('')}</div>${illus()}
 </div></section>
 
-<section class="section" id="darbai"><div class="wrap">${h('', 'Projektų pavyzdžiai', 'Prie kiekvieno – galimos medžiagos, konstrukcija ir ką reikia patikrinti prieš gamybą.')}
-  <div class="pgrid">${[PROJECTS[1], PROJECTS[4], PROJECTS[7]].map(p => pcard(r, p, '(max-width: 640px) 92vw, 30vw')).join('')}</div>
-  <p class="more"><a href="projektai.html" class="btn btn--ghost">Visi projektai ${ico('arrow')}</a></p>${illus()}
-</div></section>
-
-<section class="section section--alt" id="skaiciuokle"><div class="wrap"><div class="calc" data-calc>
-  <div class="calc__form"><p class="eyebrow">Stalo konfigūratorius</p><h2 class="h3">Kiek kainuotų jūsų stalas?</h2>
-    ${seg('wood', T.WOOD, 'Mediena', 'azuolas')}
+<section class="section section--alt" id="skaiciuokle"><div class="wrap calc" data-calc>
+  <div class="calc__v"><svg ${viewBox} role="img" aria-label="Stalo vaizdas pagal pasirinktus matmenis" style="--wt:#b57a45" data-plan>${T.viewSVG(T.DEFAULT)}</svg></div>
+  <div class="calc__form"><h2 class="h2">Kiek kainuotų jūsų stalas?</h2>
+    ${swatch('azuolas')}
     <fieldset><legend><label for="calc-l">Ilgis</label> <output data-len>180 cm</output></legend><input id="calc-l" type="range" min="120" max="300" step="5" value="180"><div class="range-scale"><span>120</span><span>300 cm</span></div></fieldset>
-    <p class="calc__more">Konfigūratoriuje galėsite pasirinkti formą, plotį, kojas, apdailą ir patikrinti, ar stalas tilps kambaryje.</p></div>
-  <div class="calc__result"><svg class="plan" viewBox="-6 0 412 276" role="img" aria-label="Stalas iš viršaus su kėdėmis" data-plan></svg>
-    <p class="calc__label">Pavyzdinė kaina</p><p class="calc__price" data-price>${T.eur(T.price(T.DEFAULT))}</p><p class="calc__note" data-seats>Vietų skaičius: apie 6</p>
-    <a class="btn btn--light" href="stalo-konfiguratorius.html" data-calc-link>Atidaryti konfigūratorių ${ico('arrow')}</a></div>
-</div></div></section>
+    <div class="calc__p"><div><p class="calc__label">Pavyzdinė kaina</p><p class="calc__price" data-price>${T.eur(T.price(T.DEFAULT))}</p><p class="calc__note" data-seats>Vietų skaičius: apie 6</p></div><a class="btn" href="stalo-konfiguratorius.html" data-calc-link>Atidaryti konfigūratorių</a></div>
+    <p class="fine">Konfigūratoriuje pasirinksite formą, plotį, kojas, apdailą ir patikrinsite, ar stalas tilps kambaryje.</p></div>
+</div></section>
 
-<section class="section" id="mediena"><div class="wrap">${h('', 'Medienos rūšys', 'Nuo rūšies priklauso baldo spalva, raštas, kietumas ir kaina.')}
-  <div class="woods">${WOODS.map(w => `<a class="wood" href="mediena.html#${w.id}">${pic(r, w.img, w.name + ', medienos raštas iš arti', { sizes: '(max-width: 640px) 46vw, 22vw' })}<h3>${w.name}</h3><p>${w.work}</p></a>`).join('')}</div>
-  <p class="more"><a class="btn btn--ghost" href="mediena.html">Visos medžiagos ${ico('arrow')}</a></p></div></section>
+<section class="section" id="mediena"><div class="wrap">${h('', 'Medienos rūšys', '<a class="link-arrow" href="mediena.html">Visos medžiagos</a>')}
+  <div class="woods">${WOODS.map(w => `<a class="wood" href="mediena.html#${w.id}">${pic(r, w.img, w.name + ', medienos raštas iš arti', { sizes: '(max-width: 700px) 46vw, 23vw' })}<h3>${w.name}</h3><p>${w.look}</p></a>`).join('')}</div></div></section>
 
-<section class="process" id="procesas"><div class="wrap process__in"><div class="process__intro"><h2 class="h2">Užsakymo eiga</h2><p class="process__lead">Pirmai konsultacijai pakanka nuotraukos ir apytikslių matmenų.</p><a class="btn btn--outline" href="procesas.html">Kaip pasiruošti</a></div>
-  <ol class="steps">${STEPS.map(([t, d], i) => `<li class="step"><span class="step__n" aria-hidden="true">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol></div></section>
+<section class="section section--line" id="procesas"><div class="wrap">${h('', 'Užsakymo eiga', '<a class="link-arrow" href="procesas.html">Kaip pasiruošti konsultacijai</a>')}${stepsHTML('h3')}</div></section>
 
-<section class="section" id="duk"><div class="wrap faq"><div class="faq__head"><h2 class="h2">Dažniausi klausimai</h2></div>
-  <div class="faq__list">${FAQ.map(([q, t], i) => `<details class="faq__item" name="duk"${i ? '' : ' open'}><summary>${q}</summary><div class="faq__a"><p>${t}</p></div></details>`).join('')}</div></div></section>
+<section class="section section--line" id="duk"><div class="wrap faq"><h2 class="h2">Dažniausi klausimai</h2><dl class="faq__list">${FAQ.map(([q, t]) => `<div><dt>${q}</dt><dd>${t}</dd></div>`).join('')}</dl></div></section>
 
-<section class="section contact" id="kontaktai"><div class="wrap contact__grid"><div><h2 class="h2">Kontaktai</h2>
-  <ul class="contact__list"><li><span class="ico">${ico('phone')}</span><div><small>Telefonas</small><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></div></li><li><span class="ico">${ico('mail')}</span><div><small>El. paštas</small><a href="mailto:${SITE.email}">${SITE.email}</a></div></li><li><span class="ico">${ico('pin')}</span><div><small>Dirbtuvė</small>${SITE.address}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaunas" target="_blank" rel="noopener">Atidaryti „Google Maps“</a></div></li><li><span class="ico">${ico('clock')}</span><div><small>Darbo laikas</small>${SITE.hours}</div></li></ul>
-  <p class="note"><strong>Pavyzdiniai kontaktai.</strong> Bus pakeisti tikrais.</p></div>
-  <div class="ask"><div class="ask__i">${pic(r, 'detale-stalvirsis', 'Ąžuolo stalviršis iš arti, ant jo lėkštės ir kriaušės', { sizes: '(max-width: 900px) 92vw, 44vw', pos: "50% 55%" })}</div><div class="ask__t"><div><h3 class="h3">Greita užklausa</h3><p class="ask__p">Pasirinkite baldą ir įrašykite apytikslius matmenis. Nuotraukas ir kontaktus pridėsite kitame žingsnyje.</p></div>
-    <form class="ask__f" action="uzklausa.html" method="get" novalidate data-quick><div class="field"><label for="q-type">Kokių baldų reikia?</label><select id="q-type" name="tipas">${CATEGORIES.map(c => `<option value="${c.id}">${c.nav}</option>`).join('')}</select></div><div class="field"><label for="q-size">Apytiksliai matmenys</label><input id="q-size" name="matmenys" maxlength="120" placeholder="Pvz., niša 240 × 265 cm"></div><button class="btn btn--block" type="submit">Tęsti ${ico('arrow')}</button></form></div></div>
+<section class="contact" id="kontaktai"><div class="wrap contact__grid"><div class="contact__l"><h2 class="h2">Kontaktai</h2>
+  <a class="contact__tel" href="tel:${SITE.phoneHref}">${SITE.phone}</a>
+  <dl><div><dt>El. paštas</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>Darbo laikas</dt><dd>${SITE.hours}</dd></div><div><dt>Dirbtuvė</dt><dd>${SITE.address}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaunas" target="_blank" rel="noopener">Atidaryti „Google Maps“</a></dd></div></dl>
+  <p class="contact__n">Kontaktai pavyzdiniai, bus pakeisti tikrais.</p></div>
+  <form class="ask" action="uzklausa.html" method="get" novalidate data-quick><h3 class="h3">Greita užklausa</h3><p>Nuotraukas ir savo kontaktus pridėsite kitame žingsnyje.</p>
+    <div class="field"><label for="q-type">Kokių baldų reikia?</label><select id="q-type" name="tipas">${CATEGORIES.map(c => `<option value="${c.id}">${c.nav}</option>`).join('')}</select></div><div class="field"><label for="q-size">Apytiksliai matmenys</label><input id="q-size" name="matmenys" maxlength="120" placeholder="Pvz., niša 240 × 265 cm"></div><button class="btn btn--block" type="submit">Tęsti</button></form>
 </div></section>` }));
 
 /* ---------- Baldų grupės ---------- */
@@ -168,56 +172,63 @@ for (const c of CATEGORIES) {
   const ps = PROJECTS.filter(p => p.cat === c.id);
   pages.push(page({
     path: `baldai/${c.id}.html`, nav: 'baldai/', title: `${c.seo} | Ąžuolo Baldai`, desc: c.desc,
-    body: r => `<div class="wrap ch"><div class="ch__t"><p class="eyebrow">Baldai</p><h1 class="h1">${c.title}</h1><p class="lead">${esc(c.lead)}</p><div class="acts"><a class="btn" href="${r}uzklausa.html?tipas=${c.id}">Gauti pasiūlymą</a>${save('baldas:' + c.id, c.nav)}</div></div><div class="ch__i">${pic(r, c.hero, heroAlt(c), { sizes: '(max-width: 900px) 92vw, 46vw', pos: c.pos, lazy: false, high: true })}</div></div>
-<section class="wrap types"><h2 class="h3">Ką galima užsakyti</h2><ul>${c.types.map(([k, t]) => `<li><a class="chip" href="${r}uzklausa.html?tipas=${c.id}&amp;kas=${k}">${t}</a></li>`).join('')}</ul></section>
+    body: r => `<div class="wrap ch"><div class="ch__t"><h1 class="h1">${c.title}</h1><p class="lead">${esc(c.lead)}</p><div class="acts"><a class="btn" href="${r}uzklausa.html?tipas=${c.id}">Gauti pasiūlymą</a>${save('baldas:' + c.id, c.nav)}</div></div><div class="ch__i">${pic(r, c.hero, heroAlt(c), { sizes: '(max-width: 900px) 92vw, 46vw', pos: c.pos, lazy: false, high: true })}</div></div>
+<section class="wrap types"><h2 class="h3">Ką galima užsakyti</h2><ul>${c.types.map(([k, t]) => `<li><a href="${r}uzklausa.html?tipas=${c.id}&amp;kas=${k}">${t}${ico('arrow')}</a></li>`).join('')}</ul></section>
 <section class="section section--alt mt"><div class="wrap">${h('', 'Ką verta žinoti prieš užsakant')}${facts(c.facts)}</div></section>
-${c.id === 'stalai' ? `<section class="wrap band-w"><div class="band"><div><h2 class="h3">Stalo konfigūratorius</h2><p>Pasirinkite medieną, formą ir matmenis. Matysite brėžinį, vietų skaičių ir pavyzdinę kainą.</p></div><a class="btn btn--light" href="${r}stalo-konfiguratorius.html">Atidaryti konfigūratorių</a></div></section>` : ''}
+${c.id === 'stalai' ? `<section class="wrap tcfg"><svg ${viewBox} aria-hidden="true" style="--wt:#b57a45">${T.viewSVG({ ...T.DEFAULT, shape: 'ovalus', l: 220, w: 100 }, null, { dims: false, id: 'tv-s' })}</svg><div><h2 class="h2">Stalo konfigūratorius</h2><p class="lead">Pasirinkite medieną, formą ir matmenis. Matysite stalo vaizdą, vietų skaičių ir pavyzdinę kainą.</p><a class="btn" href="${r}stalo-konfiguratorius.html">Atidaryti konfigūratorių</a></div></section>` : ''}
 <section class="section section--t"><div class="wrap two-c"><div><h2 class="h2">Pavyzdinės kainos</h2><p class="note">Tiksli kaina priklauso nuo matmenų, medžiagų ir furnitūros. Ji nurodoma sąmatoje.</p></div>${rows(c.prices)}</div></section>
-<section class="section section--t"><div class="wrap">${h('', 'Projektų pavyzdžiai')}<div class="pgrid">${ps.map(p => pcard(r, p, '(max-width: 640px) 92vw, 30vw')).join('')}</div>${illus()}</div></section>` }));
+<section class="section section--t"><div class="wrap">${h('', 'Projektų pavyzdžiai')}<div class="pgrid pgrid--u">${ps.map(p => pcard(r, p, '(max-width: 640px) 92vw, 30vw')).join('')}</div>${illus()}</div></section>` }));
 }
 
 /* ---------- Projektai ---------- */
 pages.push(page({
   path: 'projektai.html', title: 'Baldų projektų pavyzdžiai | Ąžuolo Baldai', desc: 'Virtuvių, spintų, stalų ir kitų baldų pavyzdžiai: galimos medžiagos, konstrukcija ir ką reikia patikrinti prieš gamybą.',
   body: r => `${ph('', 'Projektų pavyzdžiai', 'Iliustraciniai pavyzdžiai su galimomis medžiagomis ir konstrukcija. Tai nėra mūsų atlikti darbai.')}
-<div class="wrap"><div class="filters" role="group" aria-label="Filtruoti pagal baldą" data-filter><button class="chip" type="button" data-f="" aria-pressed="true">Visi <span class="chip__n">${PROJECTS.length}</span></button>${CATEGORIES.map(c => `<button class="chip" type="button" data-f="${c.id}" aria-pressed="false">${c.nav} <span class="chip__n">${PROJECTS.filter(p => p.cat === c.id).length}</span></button>`).join('')}</div>
-<p class="vh" role="status" data-filter-status></p><h2 class="vh">Pavyzdžių sąrašas</h2><div class="pgrid" data-gallery>${PROJECTS.map((p, i) => pcard(r, p, '(max-width: 640px) 92vw, (max-width: 900px) 46vw, 30vw', i < 3 ? i + 1 : 0)).join('')}</div></div>` }));
+<div class="wrap"><div class="filters" role="group" aria-label="Filtruoti pagal baldą" data-filter><button class="tab" type="button" data-f="" aria-pressed="true">Visi <span class="tab__n">${PROJECTS.length}</span></button>${CATEGORIES.map(c => `<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.nav} <span class="tab__n">${PROJECTS.filter(p => p.cat === c.id).length}</span></button>`).join('')}</div>
+<p class="vh" role="status" data-filter-status></p><h2 class="vh">Pavyzdžių sąrašas</h2><div class="pgrid pgrid--m" data-gallery>${PROJECTS.map((p, i) => pcard(r, p, '(max-width: 700px) 92vw, 54vw', i < 2 ? i + 1 : 0)).join('')}</div></div>` }));
 PROJECTS.forEach((p, i) => {
   const next = PROJECTS[(i + 1) % PROJECTS.length], c = cat(p.cat);
   const z = (r, [n, a, o], j, sizes, first, near) => `<button class="zm" type="button" data-zoom="${j}" aria-label="Padidinti nuotrauką: ${esc(a)}">${pic(r, n, a, { sizes, pos: o, lazy: !first && !near, high: first })}<span class="zm__i">${ico('zoom')}</span></button>`;
+  const im = IMG[p.images[0][0]], kind = p.images.length > 2 ? 'set' : im.w > im.h ? 'wide' : 'tall';
+  const spec = `<dl class="spec"><div><dt>Paskirtis</dt><dd>${esc(p.purpose)}</dd></div><div><dt>Galimos medžiagos</dt><dd>${esc(p.materials)}</dd></div><div><dt>Ką reikia patikrinti</dt><dd>${esc(p.check)}</dd></div></dl>`;
+  const head = r => `<p class="crumb">${crumb(r, [['projektai.html', 'Projektai'], [`baldai/${c.id}.html`, c.nav]])}</p><h1 class="h1">${esc(p.title)}</h1><p class="lead">${esc(p.lead)}</p><div class="acts"><a class="btn" href="${r}uzklausa.html?projektas=${p.slug}">Teirautis dėl panašaus baldo</a>${save('projektas:' + p.slug, p.title)}</div>`;
+  const build = `<section class="pj__b"><h2 class="h3">Konstrukcija</h2><dl>${p.build.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`, note = illus('Iliustracinis pavyzdys, ne mūsų atliktas darbas. Medžiagos ir konstrukcija – galimas sprendimas.');
+  const body = {
+    set: r => `<div class="wrap pj pj--set"><div class="pj__m"><div class="pj__c" data-cover>${z(r, p.images[0], 0, '(max-width: 900px) 92vw, 58vw', true)}</div>${p.images.slice(1).map((m, j) => z(r, m, j + 1, '(max-width: 900px) 46vw, 34vw', false, true)).join('')}</div>${note}<div class="pj__x"><div class="pj__t">${head(r)}</div><div>${spec}${build}</div></div></div>`,
+    wide: r => `<div class="pj pj--wide"><div class="wrap"><div class="pj__c" data-cover>${z(r, p.images[0], 0, '(max-width: 1360px) 92vw, 1232px', true)}</div>${note}<div class="pj__x"><div class="pj__t">${head(r)}</div><div>${spec}${p.images[1] ? z(r, p.images[1], 1, '(max-width: 900px) 92vw, 48vw', false) : ''}${build}</div></div></div></div>`,
+    tall: r => `<div class="wrap pj pj--tall"><div><div class="pj__c" data-cover>${z(r, p.images[0], 0, '(max-width: 900px) 92vw, 46vw', true)}</div>${note}</div><div class="pj__t">${head(r)}${spec}${build}</div></div>`,
+  }[kind];
   pages.push(page({
     path: `projektai/${p.slug}.html`, nav: 'projektai.html', title: `${p.title} | Projekto pavyzdys`, desc: p.lead.slice(0, 155),
-    body: r => `<article data-zoom-group><div class="wrap pj"><div class="pj__m"><div data-cover>${z(r, p.images[0], 0, '(max-width: 900px) 92vw, 54vw', true)}</div>${p.images.length > 1 ? `<div class="pj__g">${p.images.slice(1).map((m, j) => z(r, m, j + 1, '(max-width: 900px) 46vw, 27vw', false, true)).join('')}</div>` : ''}${illus('Iliustracinis pavyzdys, ne mūsų atliktas darbas. Medžiagos ir konstrukcija – galimas sprendimas.')}</div>
-<div class="pj__t"><p class="crumb">${crumb(r, [['projektai.html', 'Projektai'], [`baldai/${c.id}.html`, c.nav]])}</p><h1 class="h1">${esc(p.title)}</h1><p class="lead">${esc(p.lead)}</p><dl class="spec"><div><dt>Paskirtis</dt><dd>${esc(p.purpose)}</dd></div><div><dt>Galimos medžiagos</dt><dd>${esc(p.materials)}</dd></div><div><dt>Ką reikia patikrinti</dt><dd>${esc(p.check)}</dd></div></dl><div class="acts"><a class="btn" href="${r}uzklausa.html?projektas=${p.slug}">Teirautis dėl panašaus baldo</a>${save('projektas:' + p.slug, p.title)}</div></div></div>
-<section class="section section--alt mt"><div class="wrap">${h('', 'Konstrukcija')}${facts(p.build)}</div></section></article>
+    body: r => `<article data-zoom-group>${body(r)}</article>
 <nav class="wrap nx" aria-label="Kitas projektas"><a href="${next.slug}.html" data-vt><span class="nx__i">${pic(r, next.images[0][0], '', { sizes: '200px', pos: next.images[0][2] })}</span><span><small>Kitas projektas</small><strong>${esc(next.title)}</strong></span>${ico('arrow')}</a></nav>` }));
 });
 
 /* ---------- Mediena ---------- */
-const sample = (side, w) => `<div class="sm" data-sm="${side}"><button class="sm__i" type="button" data-sm-zoom aria-label="Padidinti medienos pavyzdį">${WOODS.map(x => { const on = x.id === w, t = pic('', x.img, x.name + ', medienos paviršius iš arti', { sizes: '(max-width: 640px) 46vw, 44vw', cls: on ? 'on' : '', lazy: false, high: on && side === 'a', attrs: ` data-w="${x.id}"` }); return on ? t : `<template data-w="${x.id}">${t}</template>`; }).join('')}</button>
-<fieldset><legend>${side === 'a' ? 'Pirmas pavyzdys' : 'Antras pavyzdys'}</legend><div class="seg">${WOODS.map(x => `<label><input type="radio" name="w-${side}" value="${x.id}"${x.id === w ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div></fieldset>
-<dl class="spec" data-sm-info>${[["Raštas", "look"], ["Kur naudojama", "work"], ["Kas svarbu", "mind"]].map(([t, k]) => `<div><dt>${t}</dt><dd>${WOODS.find(x => x.id === w)[k]}</dd></div>`).join("")}</dl><div class="acts"><a class="btn btn--sm" data-sm-table href="stalo-konfiguratorius.html">Pasirinkti stalui</a>${save(`mediena:${w}`, WOODS.find(x => x.id === w).name)}</div></div>`;
 pages.push(page({
-  path: 'mediena.html', title: 'Baldų medžiagos ir apdaila | Ąžuolo Baldai', desc: 'Ąžuolas, uosis, riešutmedis ir beržas, alyva ir lakas. Kuo skiriasi masyvas, faneruota plokštė, fanera, MDF ir LMDP.', scripts: ['mediena.js'],
-  body: r => `${ph('', 'Medžiagos ir apdaila', 'Medienos rūšys, plokštės ir apdaila: kuo jos skiriasi ir kur naudojamos.')}
-<div class="wrap"><h2 class="h3 smp-h">Palyginkite medienos rūšis</h2><div class="smp" data-samples>${sample('a', 'azuolas')}${sample('b', 'riesutmedis')}</div>${illus('Medienos nuotraukos: Achim Raschka, <a href="https://commons.wikimedia.org/wiki/Category:Wood_by_species">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.lt">CC BY-SA 3.0</a>, apkirptos. Spalva ekrane gali skirtis, o apdaila ją taip pat keičia, todėl prieš užsakydami apžiūrėkite tikrą pavyzdį.')}</div>
-<section class="section section--alt mt"><div class="wrap">${h('', 'Alyva ar lakas?')}${facts(FINISHES.map(f => [f.name, f.text]))}<p class="tip">Alyva tinka, jei svarbi medienos faktūra ir galimybė patiems pataisyti įbrėžimus. Lakas – jei norite paprastesnės kasdienės priežiūros. <a href="prieziura.html">Baldų priežiūra</a></p></div></section>
-<section class="section"><div class="wrap">${h('', 'Baldų gamybos medžiagos', 'Schemose parodytas medžiagos pjūvis. Stalviršiams dažniausiai tinka masyvas, dideliems fasadams – faneruota plokštė.')}<div class="boards">${BOARDS.map(b => `<article>${boardSVG(b.id)}<h3>${b.name}</h3><p>${b.what}</p><dl class="spec"><div><dt>Privalumas</dt><dd>${b.plus}</dd></div><div><dt>Trūkumas</dt><dd>${b.minus}</dd></div><div><dt>Kur naudojama</dt><dd>${b.use}</dd></div></dl></article>`).join('')}</div></div></section>` }));
+  path: 'mediena.html', title: 'Baldų medžiagos ir apdaila | Ąžuolo Baldai', desc: 'Ąžuolas, uosis, riešutmedis ir beržas, alyva ir lakas. Kuo skiriasi masyvas, faneruota plokštė, fanera, MDF ir LMDP.',
+  body: r => `${ph('', 'Medžiagos ir apdaila', 'Medienos rūšys, apdaila ir plokštės: kuo jos skiriasi ir kur naudojamos.')}
+<section class="wrap" aria-labelledby="m-r"><h2 class="vh" id="m-r">Medienos rūšys</h2><div class="lib" data-zoom-group>${WOODS.map((w, i) => `<article class="lib__a" id="${w.id}"><button class="zm" type="button" data-zoom="${i}" aria-label="Padidinti pavyzdį: ${w.name}">${pic(r, w.img, w.name + ', medienos paviršius iš arti', { sizes: '(max-width: 700px) 40vw, 24vw', lazy: false, high: !i })}<span class="zm__i">${ico('zoom')}</span></button><div class="lib__t"><h3>${w.name}</h3><p>${w.look}</p><dl><div><dt>Kur naudojama</dt><dd>${w.work}</dd></div><div><dt>Kas svarbu</dt><dd>${w.mind}</dd></div></dl><div class="lib__b"><a class="lnk" href="stalo-konfiguratorius.html#${T.encode({ ...T.DEFAULT, wood: w.id })}">Pasirinkti stalui</a>${save('mediena:' + w.id, w.name, 'save--i')}</div></div></article>`).join('')}</div>${illus('Medienos nuotraukos: Achim Raschka, <a href="https://commons.wikimedia.org/wiki/Category:Wood_by_species">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.lt">CC BY-SA 3.0</a>, apkirptos. Spalva ekrane gali skirtis, o apdaila ją taip pat keičia, todėl prieš užsakydami apžiūrėkite tikrą pavyzdį.')}</section>
+<section class="section section--line fin"><div class="wrap fin__in"><div><h2 class="h2">Alyva ar lakas?</h2><p class="lead">Alyva tinka, jei svarbi medienos faktūra ir galimybė patiems pataisyti įbrėžimus. Lakas – jei norite paprastesnės kasdienės priežiūros.</p><a class="link-arrow" href="prieziura.html">Baldų priežiūra</a></div><dl>${FINISHES.map(f => `<div><dt>${f.name}</dt><dd>${f.text}</dd></div>`).join('')}</dl></div></section>
+<section class="section section--alt"><div class="wrap">${h('', 'Plokštės ir masyvas', 'Schemose parodytas medžiagos pjūvis. Stalviršiams dažniausiai tinka masyvas, dideliems fasadams – faneruota plokštė.')}<div class="boards">${BOARDS.map(b => `<article>${boardSVG(b.id)}<div><h3>${b.name}</h3><p>${b.what}</p></div><dl><div><dt>Privalumas</dt><dd>${b.plus}</dd></div><div><dt>Trūkumas</dt><dd>${b.minus}</dd></div><div><dt>Kur naudojama</dt><dd>${b.use}</dd></div></dl></article>`).join('')}</div></div></section>` }));
 
 /* ---------- Konfigūratorius ---------- */
 pages.push(page({
   path: 'stalo-konfiguratorius.html', cls: 'cfgp', band: false, title: 'Stalo konfigūratorius su pavyzdine kaina | Ąžuolo Baldai', desc: 'Pasirinkite stalo medieną, formą, matmenis, kojas ir apdailą. Matysite brėžinį mastelyje, vietų skaičių ir pavyzdinę kainą.', scripts: ['konfiguratorius.js'],
   body: r => `${ph('', 'Stalo konfigūratorius', 'Pasirinkite medieną, formą ir matmenis. Brėžinys ir pavyzdinė kaina atsinaujins iš karto.')}
 <div class="wrap"><div class="cfg" data-cfg data-testid="configurator"><div class="cfg__v"><div class="cfg__s">
-  <svg class="plan" viewBox="-6 0 412 276" role="img" aria-labelledby="pl-t" data-plan><title id="pl-t">Stalas iš viršaus</title></svg><svg class="side" viewBox="-6 0 412 92" role="img" aria-labelledby="sd-t" data-side><title id="sd-t">Stalas iš šono</title></svg>
-  <div class="cfg__p"><div><p class="calc__label">Pavyzdinė kaina</p><p class="calc__price" data-price data-testid="price">${T.eur(T.price(T.DEFAULT))}</p><p class="calc__note" data-seats>Vietų skaičius: apie 6</p></div><button class="btn btn--light" type="button" data-cfg-save data-testid="cfg-save">Išsaugoti</button></div></div></div>
+  <svg class="view" ${viewBox} role="img" aria-labelledby="vw-t" style="--wt:#b57a45" data-view><title id="vw-t">Stalo vaizdas</title>${T.viewSVG(T.DEFAULT)}</svg>
+  <div class="cfg__d"><figure><svg class="plan" viewBox="-6 0 412 276" role="img" aria-labelledby="pl-t" data-plan><title id="pl-t">Stalas iš viršaus</title></svg><figcaption>Iš viršaus</figcaption></figure><figure><svg class="side" viewBox="-6 0 412 92" role="img" aria-labelledby="sd-t" data-side><title id="sd-t">Stalas iš šono</title></svg><figcaption>Iš šono</figcaption></figure></div>
+  <div class="cfg__p"><div><p class="calc__label">Pavyzdinė kaina</p><p class="calc__price" data-price data-testid="price">${T.eur(T.price(T.DEFAULT))}</p><p class="calc__note" data-seats>Vietų skaičius: apie 6</p></div><button class="btn btn--ghost" type="button" data-cfg-save data-testid="cfg-save">Išsaugoti</button></div></div></div>
 <form class="cfg__f" autocomplete="off">
-  ${seg('wood', T.WOOD, 'Mediena', 'azuolas')}${seg('shape', T.SHAPE, 'Stalviršio forma', 'staciakampis')}
-  <fieldset data-group="size"><legend>Matmenys</legend><label class="rng" for="c-l"><span data-l-name>Ilgis</span> <output data-l-out>180 cm</output></label><input id="c-l" type="range" name="l" min="120" max="300" step="5" value="180"><div data-w-row><p class="sublab" id="w-l">Plotis</p><div class="seg" role="group" aria-labelledby="w-l">${T.WIDTHS.map(w => `<label><input type="radio" name="w" value="${w}"${w === 90 ? ' checked' : ''}><span>${w} cm</span></label>`).join('')}</div></div></fieldset>
-  <fieldset data-group="room"><legend>Ar tilps jūsų kambaryje? <span class="muted">(neprivaloma)</span></legend><div class="room"><div class="field"><label for="k-l">Kambario ilgis, cm</label><input id="k-l" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="field"><label for="k-w">Kambario plotis, cm</label><input id="k-w" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><p class="fit" data-fit role="status" data-testid="fit"></p></fieldset>
-  ${seg('legs', T.LEGS, 'Kojos', 'medines', { medines: 'Keturios kojos ir rėmas po stalviršiu', metalines: 'Du rėmai, vidurys laisvas' })}<figure class="side-m"><figcaption>Vaizdas iš šono</figcaption><svg class="side" viewBox="-6 0 412 92" aria-hidden="true" data-side-m></svg></figure>${seg('edge', T.EDGE, 'Briaunos profilis', 'tiesi')}<p class="fine">Briaunos profilis pavyzdinės kainos nekeičia, bet bus nurodytas užklausoje.</p>
-  ${seg('finish', T.FINISH, 'Apdaila', 'alyva', { alyva: 'Lengviau pataisyti, reikia atnaujinti', lakas: 'Paprastesnė kasdienė priežiūra' })}
-  <section class="sum" aria-labelledby="su-h"><h2 class="h3" id="su-h">Kainos sudėtis</h2><dl data-parts></dl><p class="fine" data-blank hidden>Apvalus ir ovalus stalviršis išpjaunamas iš stačiakampio ruošinio, todėl kaina skaičiuojama pagal ruošinio plotą, o ne pagal gatavo stalviršio plotą.</p>${priceNote}<div class="acts"><a class="btn" href="uzklausa.html" data-cfg-ask>Gauti pasiūlymą šiam stalui ${ico('arrow')}</a><button class="lnk" type="button" data-cfg-reset>Pradėti iš naujo</button></div></section>
+  ${swatch('azuolas')}
+  <fieldset data-group="shape"><legend>Stalviršio forma</legend><div class="opt">${Object.entries(T.SHAPE).map(([k, v]) => `<label><input type="radio" name="shape" value="${k}"${k === 'staciakampis' ? ' checked' : ''}><span><svg viewBox="0 0 64 40" aria-hidden="true">${{ staciakampis: '<rect x="8" y="9" width="48" height="22" rx=".5"/>', uzapvalintas: '<rect x="8" y="9" width="48" height="22" rx="6"/>', ovalus: '<ellipse cx="32" cy="20" rx="25" ry="12"/>', apvalus: '<circle cx="32" cy="20" r="14"/>' }[k]}</svg>${v.name}</span></label>`).join('')}</div></fieldset>
+  <fieldset data-group="size"><legend>Matmenys</legend><div class="len"><label for="c-l" data-l-name>Ilgis</label><div class="len__b"><button type="button" data-step="-5" aria-label="Sumažinti 5 cm">${ico('minus')}</button><output data-l-out>180 cm</output><button type="button" data-step="5" aria-label="Padidinti 5 cm">${ico('plus')}</button></div></div><input id="c-l" type="range" name="l" min="120" max="300" step="5" value="180"><div data-w-row><p class="sublab" id="w-l">Plotis</p><div class="seg seg--j" role="group" aria-labelledby="w-l">${T.WIDTHS.map(w => `<label><input type="radio" name="w" value="${w}"${w === 90 ? ' checked' : ''}><span>${w} cm</span></label>`).join('')}</div></div></fieldset>
+  <fieldset data-group="legs"><legend>Kojos</legend><div class="legs">${[['medines', 'stalas-a3', 'Keturios kojos ir rėmas po stalviršiu', '30% 78%'], ['metalines', 'stalas-c1', 'Du rėmai, vidurys laisvas', '42% 78%']].map(([k, n, d, pos], i) => `<label><input type="radio" name="legs" value="${k}"${i ? '' : ' checked'}><span>${pic(r, n, '', { sizes: '(max-width: 700px) 44vw, 22vw', pos })}<strong>${T.LEGS[k].name}</strong><small>${d}</small></span></label>`).join('')}</div><p class="fine">Nuotraukos iliustracinės: parodytas kojų tipas, o ne tikslus gaminys.</p></fieldset>
+  <details class="more-o" data-more><summary><span>Apdaila ir briauna</span><small data-more-t>Alyva, tiesi briauna</small>${ico('chev')}</summary><div>${seg('finish', T.FINISH, 'Apdaila', 'alyva', { alyva: 'Lengviau pataisyti, reikia atnaujinti', lakas: 'Paprastesnė kasdienė priežiūra' })}
+  <fieldset data-group="edge"><legend>Briaunos profilis</legend><div class="opt opt--3">${Object.entries(T.EDGE).map(([k, v]) => `<label><input type="radio" name="edge" value="${k}"${k === 'tiesi' ? ' checked' : ''}><span><svg viewBox="0 0 64 40" aria-hidden="true"><path d="${{ tiesi: 'M4 12H50V28H4', nuozulni: 'M4 12H54V15L36 28H4', apvali: 'M4 12H44a8 8 0 0 1 0 16H4' }[k]}"/></svg>${v.name}</span></label>`).join('')}</div></fieldset><p class="fine">Briaunos profilis pavyzdinės kainos nekeičia, bet bus nurodytas užklausoje.</p></div></details>
+  <details class="more-o" data-room><summary><span>Ar tilps jūsų kambaryje?</span><small>Neprivaloma</small>${ico('chev')}</summary><div><div class="room"><div class="field"><label for="k-l">Kambario ilgis, cm</label><input id="k-l" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="field"><label for="k-w">Kambario plotis, cm</label><input id="k-w" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><p class="fit" data-fit role="status" data-testid="fit"></p></div></details>
+  <section class="sum" aria-labelledby="su-h"><h2 class="h3" id="su-h">Kainos sudėtis</h2><dl data-parts></dl><p class="fine" data-blank hidden>Apvalus ir ovalus stalviršis išpjaunamas iš stačiakampio ruošinio, todėl kaina skaičiuojama pagal ruošinio plotą, o ne pagal gatavo stalviršio plotą.</p>${priceNote}<div class="acts"><a class="btn" href="uzklausa.html" data-cfg-ask>Gauti pasiūlymą šiam stalui</a><button class="lnk" type="button" data-cfg-reset>Pradėti iš naujo</button></div></section>
 </form></div></div><p class="vh" role="status" data-cfg-live></p>
 <noscript><p class="wrap note">Konfigūratoriui reikia JavaScript. Stalo matmenis galite parašyti <a href="uzklausa.html">užklausoje</a>.</p></noscript>` }));
 
@@ -225,17 +236,17 @@ pages.push(page({
 pages.push(page({
   path: 'kainos.html', title: 'Pavyzdinės baldų kainos | Ąžuolo Baldai', desc: 'Pavyzdinės virtuvių, spintų, stalų, svetainės ir miegamojo baldų kainos bei veiksniai, nuo kurių priklauso sąmata.', scripts: ['kainos.js'],
   body: r => `${ph('', 'Pavyzdinės kainos', 'Tiksli kaina priklauso nuo matmenų, medžiagų, furnitūros ir montavimo. Ji nurodoma sąmatoje.')}
-<div class="wrap"><div class="tabs" data-tabs hidden>${CATEGORIES.map((c, i) => `<button class="chip" type="button" id="t-${c.id}" data-tab="${c.id}">${c.nav}</button>`).join('')}</div>${CATEGORIES.map(c => `<section class="panel" id="k-${c.id}" data-panel="${c.id}"><h2 class="h3">${c.nav}</h2>${rows(c.prices)}<p class="more more--l"><a class="link-arrow" href="${c.id === 'stalai' ? 'stalo-konfiguratorius.html' : `baldai/${c.id}.html`}">${c.id === 'stalai' ? 'Atidaryti stalo konfigūratorių' : 'Plačiau apie šiuos baldus'} ${ico('arrow')}</a></p></section>`).join('')}</div>
+<div class="wrap"><div class="tabs" data-tabs hidden>${CATEGORIES.map((c, i) => `<button class="tab" type="button" id="t-${c.id}" data-tab="${c.id}">${c.nav}</button>`).join('')}</div>${CATEGORIES.map(c => `<section class="panel" id="k-${c.id}" data-panel="${c.id}"><h2 class="h3">${c.nav}</h2>${rows(c.prices)}<p class="more more--l"><a class="link-arrow" href="${c.id === 'stalai' ? 'stalo-konfiguratorius.html' : `baldai/${c.id}.html`}">${c.id === 'stalai' ? 'Atidaryti stalo konfigūratorių' : 'Plačiau apie šiuos baldus'} </a></p></section>`).join('')}</div>
 <section class="section section--alt mt" id="veiksniai"><div class="wrap">${h('', 'Nuo ko priklauso kaina')}${facts(FACTORS)}</div></section>` }));
 pages.push(page({
   path: 'procesas.html', title: 'Baldų užsakymo eiga | Ąžuolo Baldai', desc: 'Konsultacija, matavimas, projektavimas, gamyba ir montavimas. Ką paruošti konsultacijai.',
   body: r => `${ph('', 'Užsakymo eiga', 'Nuo konsultacijos iki sumontuotų baldų.')}
-<section class="process process--r"><div class="wrap process__in"><div class="process__img">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(max-width: 900px) 92vw, 42vw', lazy: false, high: true, pos: '60% 50%' })}<p class="illus illus--d">Nuotrauka iliustracinė, ne iš mūsų dirbtuvės.</p></div><ol class="steps">${STEPS.map(([t, d], i) => `<li class="step"><span class="step__n" aria-hidden="true">${i + 1}</span><div><h2>${t}</h2><p>${d}</p></div></li>`).join('')}</ol></div></section>
-<section class="section"><div class="wrap">${h('', 'Ką paruošti konsultacijai')}${facts(PREPARE)}</div></section>` }));
+<div class="wrap">${stepsHTML('h2')}</div>
+<section class="section"><div class="wrap prep"><figure class="prep__i">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(max-width: 900px) 92vw, 40vw', lazy: false, pos: '70% 50%' })}<figcaption class="illus">Nuotrauka iliustracinė, ne iš mūsų dirbtuvės.</figcaption></figure><div><h2 class="h2">Ką paruošti konsultacijai</h2><ul class="prep__l">${PREPARE.map(([t, d], i) => `<li>${line(PREP_I[i])}<div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul></div></div></section>` }));
 pages.push(page({
   path: 'prieziura.html', title: 'Medinių baldų priežiūra: alyva ir lakas | Ąžuolo Baldai', desc: 'Kaip valyti ir atnaujinti alyvuotus bei lakuotus medinius baldus, kokios drėgmės reikia medienai ir ko vengti.',
   body: r => `${ph('', 'Baldų priežiūra', 'Alyvuotus ir lakuotus baldus reikia prižiūrėti skirtingai. Jei nežinote, kuo baldas padengtas, pasiteiraukite gamintojo.')}
-<div class="wrap care">${['alyva', 'lakas'].map(k => `<section><h2 class="h3">${k === 'alyva' ? 'Alyvuota mediena' : 'Lakuota mediena'}</h2><ul class="ticks">${CARE[k].map(x => `<li>${ico('check')}<span>${x}</span></li>`).join('')}</ul></section>`).join('')}</div>
+<div class="wrap care">${['alyva', 'lakas'].map(k => `<section><h2 class="h3">${k === 'alyva' ? 'Alyvuota mediena' : 'Lakuota mediena'}</h2><ul class="dash">${CARE[k].map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>
 <section class="section section--alt mt"><div class="wrap">${h('', 'Bendri patarimai')}${facts(CARE.bendra)}</div></section>` }));
 
 /* ---------- Mano projektas ir užklausa ---------- */

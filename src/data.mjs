@@ -12,6 +12,7 @@ export const SITE = {
 
 export const CATEGORIES = [
   {
+    home: ['virtuve-a1', 'Virtuvė su šviesiais medžio rašto fasadais ir sala, apšviestas cokolis', '50% 62%'],
     id: 'virtuves', nav: 'Virtuvės', title: 'Virtuvės baldai pagal užsakymą', one: 'Virtuvė', seo: 'Virtuvės baldai pagal užsakymą',
     hero: 'virtuve-b1', pos: '50% 55%',
     lead: 'Projektuojame ir gaminame visas virtuves, atskirus fasadus, stalviršius ir salas. Išplanavimą deriname prie patalpos ir buitinės technikos.',
@@ -32,6 +33,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    home: ['spinta-b1', 'Spinta per visą sieną: medžio rašto durys, dvi veidrodinės dalys ir stalčiai', '55% 50%'],
     id: 'spintos', nav: 'Spintos ir drabužinės', title: 'Spintos ir drabužinės pagal užsakymą', one: 'Spinta', seo: 'Spintos ir drabužinės pagal užsakymą',
     hero: 'spinta-a1', pos: '60% 55%',
     lead: 'Gaminame įmontuojamas spintas, drabužines ir prieškambario baldus nišoms, palėpėms ir nestandartinio aukščio patalpoms.',
@@ -51,6 +53,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    home: ['stalas-b1', 'Valgomojo stalas šviesiu stalviršiu ir medinėmis kojomis, aplink pilkos kėdės', '50% 45%'],
     id: 'stalai', nav: 'Stalai', title: 'Stalai pagal užsakymą', one: 'Stalas', seo: 'Stalai pagal užsakymą',
     hero: 'stalas-a1', pos: '40% 60%',
     lead: 'Gaminame valgomojo, rašomuosius ir kavos stalus. Matmenis ir formą pritaikome patalpai ir žmonių skaičiui.',
@@ -72,6 +75,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    home: ['lentyna-a1', 'Į sieną įmontuota arkinė lentyna su medine nugarėle', '50% 40%'],
     id: 'lentynos', nav: 'Svetainės baldai', title: 'Svetainės baldai pagal užsakymą', one: 'Svetainės baldai', seo: 'Svetainės baldai pagal užsakymą',
     hero: 'lentyna-a1', pos: '50% 45%',
     lead: 'Gaminame lentynas, TV baldus, komodas ir indaujas pagal jūsų svetainės matmenis.',
@@ -90,6 +94,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    home: ['lova-a1', 'Medinė lova ir apvali naktinė spintelė šviesiame miegamajame', '45% 60%'],
     id: 'lovos', nav: 'Miegamojo baldai', title: 'Miegamojo baldai pagal užsakymą', one: 'Miegamojo baldai', seo: 'Miegamojo baldai pagal užsakymą',
     hero: 'lova-a1', pos: '50% 60%',
     lead: 'Gaminame lovas, naktines spinteles ir komodas iš tos pačios medienos.',
