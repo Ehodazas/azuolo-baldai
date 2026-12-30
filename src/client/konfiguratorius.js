@@ -33,11 +33,12 @@ const room = () => {
   el.textContent = r.fit === 'gerai' ? `${left} Vietos užteks atsisėsti ir praeiti už sėdinčiojo.` : r.fit === 'ankšta' ? `${left} Atsisėsti vietos užteks, bet praeiti už sėdinčiojo bus ankšta.` : r.fit === 'per mažai' ? `${left} Vietos per mažai. Rinkitės mažesnį stalą arba vieną jo pusę statykite prie sienos.` : 'Šis stalas į tokį kambarį netelpa. Rinkitės mažesnį stalą.';
 };
 let live;
+let soft = false; // kaina švelniai pasikeičia tik paspaudus, tempiant slankiklį – iškart
 const state = () => {
   room();
   const p = T.priceParts(cfg), n = T.seats(cfg), code = T.encode(cfg);
   $('[data-l-out]').textContent = `${cfg.l} cm`; len.setAttribute('aria-valuetext', `${cfg.l} centimetrų`);
-  $('[data-price]').textContent = T.eur(p.total); $('[data-seats]').textContent = `Vietų skaičius: apie ${n}`;
+  const pr = $('[data-price]'), txt = T.eur(p.total); if (pr.textContent !== txt) { pr.textContent = txt; if (soft && !calm()) pr.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); } $('[data-seats]').textContent = `Vietų skaičius: apie ${n}`;
   const rows = [[`Stalviršio ruošinys, ${T.WOOD[cfg.wood].name.toLowerCase()}, ${p.area.toFixed(2).replace('.', ',')}\u00a0m²`, p.top], ['Kojos, pagrindas ir surinkimas', p.base]];
   if (p.legs) rows.push(['Priedas už metalines kojas', p.legs]); if (p.finish) rows.push(['Priedas už laką', p.finish]);
   $('[data-parts]').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${T.eur(Math.round(b))}</dd></div>`).join('') + `<div><dt>Iš viso (suapvalinta)</dt><dd>${T.eur(p.total)}</dd></div>`;
@@ -52,7 +53,7 @@ form.addEventListener('input', e => {
   const v = n => form.elements[n].value; const was = cfg.shape;
   const next = { wood: v('wood'), shape: v('shape'), legs: v('legs'), finish: v('finish'), edge: v('edge'), l: +len.value, w: +v('w') };
   if (was !== next.shape && next.shape === 'apvalus') { lastRect = cfg.l; next.l = 120; } else if (was === 'apvalus' && next.shape !== 'apvalus') next.l = lastRect;
-  cfg = T.normalize(next); if (was !== cfg.shape) fill(); state(); draw(e.target === len);
+  cfg = T.normalize(next); if (was !== cfg.shape) fill(); soft = e.target !== len; state(); soft = false; draw(e.target === len);
 });
 $$('[data-step]').forEach(b => b.addEventListener('click', () => { len.value = cfg.l + +b.dataset.step; len.dispatchEvent(new Event('input', { bubbles: true })); }));
 form.addEventListener('submit', e => e.preventDefault());

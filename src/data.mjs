@@ -12,6 +12,7 @@ export const SITE = {
 
 export const CATEGORIES = [
   {
+    top: ['virtuve-a2', 'Virtuvė su medžio rašto apatinėmis spintelėmis po plačiu langu', '50% 70%'],
     home: ['virtuve-a1', 'Virtuvė su šviesiais medžio rašto fasadais ir sala, apšviestas cokolis', '50% 62%'],
     id: 'virtuves', nav: 'Virtuvės', title: 'Virtuvės baldai pagal užsakymą', one: 'Virtuvė', seo: 'Virtuvės baldai pagal užsakymą',
     hero: 'virtuve-b1', pos: '50% 55%',
@@ -33,6 +34,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    top: ['spinta-b1', 'Spinta per visą sieną: medžio rašto durys, dvi veidrodinės dalys ir stalčiai', '50% 50%'],
     home: ['spinta-b1', 'Spinta per visą sieną: medžio rašto durys, dvi veidrodinės dalys ir stalčiai', '55% 50%'],
     id: 'spintos', nav: 'Spintos ir drabužinės', title: 'Spintos ir drabužinės pagal užsakymą', one: 'Spinta', seo: 'Spintos ir drabužinės pagal užsakymą',
     hero: 'spinta-a1', pos: '60% 55%',
@@ -53,6 +55,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    top: ['detale-stalvirsis', 'Ąžuolo stalviršis iš arti, ant jo lėkštės ir kriaušės', '50% 60%'],
     home: ['stalas-b1', 'Valgomojo stalas šviesiu stalviršiu ir medinėmis kojomis, aplink pilkos kėdės', '50% 45%'],
     id: 'stalai', nav: 'Stalai', title: 'Stalai pagal užsakymą', one: 'Stalas', seo: 'Stalai pagal užsakymą',
     hero: 'stalas-a1', pos: '40% 60%',
@@ -94,6 +97,7 @@ export const CATEGORIES = [
     ],
   },
   {
+    top: ['lova-b1', 'Miegamasis su žema medine lova ir medžio apdailos siena', '50% 60%'],
     home: ['lova-a1', 'Medinė lova ir apvali naktinė spintelė šviesiame miegamajame', '45% 60%'],
     id: 'lovos', nav: 'Miegamojo baldai', title: 'Miegamojo baldai pagal užsakymą', one: 'Miegamojo baldai', seo: 'Miegamojo baldai pagal užsakymą',
     hero: 'lova-a1', pos: '50% 60%',

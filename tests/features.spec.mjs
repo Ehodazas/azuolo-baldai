@@ -21,7 +21,7 @@ test.describe('navigacija @navigation', () => {
 
 test.describe('pradžia @home', () => {
   test('stalo skaičiuoklė: kaina, vietos ir nuoroda su pasirinkimu', async ({ page }) => {
-    await page.goto('./'); await page.locator('#skaiciuokle').scrollIntoViewIfNeeded(); await expect(page.locator('[data-calc] [data-price]')).toHaveText('1 350 €'); await range(page, '#calc-l', 240); expect(await page.locator('#tc').count(), 'iškarpos id turi būti vienintelis').toBe(1); await pick(page, 'wood', 'uosis'); await expect(page.locator('[data-calc] [data-price]')).toHaveText('1 480 €'); await expect(page.locator('[data-calc] [data-seats]')).toContainText('8'); await expect(page.locator('[data-calc] [data-plan]')).toContainText('240 cm');
+    await page.goto('./'); await page.locator('#skaiciuokle').scrollIntoViewIfNeeded(); await expect(page.locator('[data-calc] [data-price]')).toHaveText('1 350 €'); await range(page, '#calc-l', 240); expect(await page.locator('#tv').count(), 'iškarpos id turi būti vienintelis').toBe(1); await pick(page, 'wood', 'uosis'); await expect(page.locator('[data-calc] [data-price]')).toHaveText('1 480 €'); await expect(page.locator('[data-calc] [data-seats]')).toContainText('8'); await expect(page.locator('[data-calc] [data-plan]')).toContainText('240 cm');
     await page.locator('[data-calc-link]').click(); await expect(page.getByTestId('price')).toHaveText('1 480 €'); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked();
   });
   test('greita kortelė perduoda baldą ir matmenis į užklausą', async ({ page }) => { await page.goto('./'); await page.locator('#q-type').selectOption('spintos'); await page.locator('#q-size').fill('Niša 240 × 265 cm'); await page.getByRole('button', { name: 'Tęsti', exact: true }).click(); await expect(page).toHaveURL(/uzklausa\.html/); await expect(page.locator('[name="tipai[]"][value="spintos"]')).toBeChecked(); await expect(page.locator('#matmenys')).toHaveValue('Niša 240 × 265 cm'); });
@@ -47,17 +47,18 @@ test.describe('nuotraukos ir projektai @gallery', () => {
   test('iš galerijos į projektą ir į užklausą su kontekstu', async ({ page }) => { await page.goto('projektai.html'); await page.getByRole('link', { name: 'Atvira drabužinė' }).click(); await expect(page.locator('h1')).toHaveText('Atvira drabužinė'); await page.getByRole('link', { name: 'Teirautis dėl panašaus baldo' }).click(); await expect(page.getByTestId('summary')).toContainText('Atvira drabužinė'); await expect(page.locator('[name="tipai[]"][value="spintos"]')).toBeChecked(); });
 });
 
-test.describe('mediena @wood', () => {
-  test('palyginimas, išsaugojimas ir perkėlimas į konfigūratorių', async ({ page }) => {
-    await page.goto('mediena.html'); await pick(page, 'w-a', 'uosis'); const a = page.locator('[data-sm="a"]'); await expect(a.locator('picture.on img')).toHaveAttribute('data-w', 'uosis'); await expect(a.locator('dl')).toContainText('tampri');
-    await a.locator('[data-add]').click(); expect(await saved(page)).toEqual(['mediena:uosis']); await pick(page, 'w-a', 'berzas'); await expect(a.locator('[data-label]')).toHaveText('Išsaugoti');
-    await pick(page, 'w-a', 'uosis'); await expect(a.locator('[data-label]')).toHaveText('Išsaugota'); await a.getByRole('link', { name: 'Pasirinkti stalui' }).click(); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked();
+test.describe('medžiagos @wood', () => {
+  test('biblioteka: didinimas, išsaugojimas, perkėlimas į konfigūratorių', async ({ page }) => {
+    await page.goto('mediena.html'); await expect(page.locator('.lib__a')).toHaveCount(4); const a = page.locator('#uosis'); await expect(a).toContainText('tampri');
+    await a.locator('[data-zoom]').click(); await expect(page.locator('.lb p')).toContainText('2 iš 4'); await page.keyboard.press('Escape'); await expect(a.locator('[data-zoom]')).toBeFocused();
+    await a.locator('[data-add]').click(); expect(await saved(page)).toEqual(['mediena:uosis']); await expect(a.locator('[data-add]')).toHaveAttribute('aria-pressed', 'true');
+    await a.getByRole('link', { name: 'Pasirinkti stalui' }).click(); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked();
   });
 });
 
 test.describe('konfigūratorius @calculator', () => {
   test('kaina, dalys, brėžinys ir forma', async ({ page }) => {
-    await page.goto('stalo-konfiguratorius.html'); const p = page.getByTestId('price'); await expect(p).toHaveText('1 350 €'); await pick(page, 'wood', 'riesutmedis'); await expect(p).toHaveText('1 790 €'); await pick(page, 'legs', 'metalines'); await pick(page, 'finish', 'lakas'); await expect(p).toHaveText('2 040 €'); await expect(page.locator('[data-parts]')).toContainText('Priedas už metalines kojas');
+    await page.goto('stalo-konfiguratorius.html'); const p = page.getByTestId('price'); await expect(p).toHaveText('1 350 €'); await pick(page, 'wood', 'riesutmedis'); await expect(p).toHaveText('1 790 €'); await pick(page, 'legs', 'metalines'); await page.locator('[data-more] summary').click(); await pick(page, 'finish', 'lakas'); await expect(p).toHaveText('2 040 €'); await expect(page.locator('[data-parts]')).toContainText('Priedas už metalines kojas');
     await range(page, '#c-l', 240); await pick(page, 'w', '100'); await expect(p).toHaveText('2 720 €'); await expect(page.locator('[data-seats]')).toContainText('8'); await expect(page.locator('[data-plan]')).toContainText('240 cm');
     await pick(page, 'edge', 'apvali'); await expect(p).toHaveText('2 720 €'); await pick(page, 'shape', 'apvalus'); await expect(page.locator('[data-l-name]')).toHaveText('Skersmuo'); await expect(page.locator('[data-w-row]')).toBeHidden(); await expect(page.locator('#c-l')).toHaveValue('120');
     await pick(page, 'shape', 'ovalus'); await expect(page.locator('#c-l')).toHaveValue('240'); await expect(page.locator('[data-blank]')).toBeVisible(); await pick(page, 'shape', 'staciakampis'); await expect(page.locator('[data-blank]')).toBeHidden(); await expect(page.locator('.cfg .note').first()).toContainText('Pavyzdinės kainos');
@@ -68,7 +69,9 @@ test.describe('konfigūratorius @calculator', () => {
     await page.reload(); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked(); await expect(page.getByTestId('cfg-save')).toHaveText('Išsaugota'); await pick(page, 'legs', 'metalines'); await expect(page.getByTestId('cfg-save')).toHaveText('Išsaugoti pakeitimus'); await page.getByTestId('cfg-save').click(); expect(await saved(page)).toEqual(['stalas:uosis.staciakampis.200x90.metalines.alyva.tiesi']);
     await page.goto('uzklausa.html'); await expect(page.getByTestId('summary')).toContainText('metalinės kojos'); await expect(page.getByTestId('summary')).toContainText('pavyzdinė kaina 1 460 €');
   });
-  test('kambario patikra reaguoja į stalo dydį', async ({ page }) => { await page.goto('stalo-konfiguratorius.html'); const f = page.getByTestId('fit'); await page.locator('#k-l').fill('420'); await page.locator('#k-w').fill('320'); await expect(f).toContainText('Vietos užteks'); await range(page, '#c-l', 280); await expect(f).toContainText('per mažai'); await page.locator('#k-w').fill('abc'); await expect(f).toContainText('centimetrais'); });
+  test('tikslus ilgio keitimas mygtukais ir ribos', async ({ page }) => { await page.goto('stalo-konfiguratorius.html'); const plus = page.locator('[data-step="5"]'), minus = page.locator('[data-step="-5"]'); await plus.click(); await expect(page.locator('[data-l-out]')).toHaveText('185 cm'); await expect(page.locator('[data-view]')).toContainText('185 cm'); await range(page, '#c-l', 120); await expect(minus).toBeDisabled(); await range(page, '#c-l', 300); await expect(plus).toBeDisabled(); });
+  test('sutartos kainos nepakito: 1 350, 1 790 ir 1 630 €', async ({ page }) => { for (const [h, e] of [['azuolas.staciakampis.180x90', '1 350 €'], ['riesutmedis.staciakampis.180x90', '1 790 €'], ['riesutmedis.apvalus.120x120', '1 630 €']]) { await page.goto('about:blank'); await page.goto(`stalo-konfiguratorius.html#${h}.medines.alyva.tiesi`); await expect(page.getByTestId('price')).toHaveText(e); } });
+  test('kambario patikra reaguoja į stalo dydį', async ({ page }) => { await page.goto('stalo-konfiguratorius.html'); const f = page.getByTestId('fit'); await page.locator('[data-room] summary').click(); await page.locator('#k-l').fill('420'); await page.locator('#k-w').fill('320'); await expect(f).toContainText('Vietos užteks'); await range(page, '#c-l', 280); await expect(f).toContainText('per mažai'); await page.locator('#k-w').fill('abc'); await expect(f).toContainText('centimetrais'); });
   test('sugadinta nuoroda atveria numatytąjį stalą', async ({ page }) => { await page.goto('stalo-konfiguratorius.html#zzz.<img>'); await expect(page.getByTestId('price')).toHaveText('1 350 €'); });
 });
 
@@ -107,18 +110,19 @@ test.describe('užklausa @contact-form', () => {
 
 test.describe('ramesnis judesys @reduced-motion', () => {
   test('viskas matoma ir veikia be animacijų', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('./'); await expect(page.locator('.rv')).toHaveCount(0); await expect(page.locator('#duk .faq__list')).toHaveCSS('opacity', '1'); const long = await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().duration > 50).length); expect(long).toBe(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('./'); await expect(page.locator('#duk .faq__list')).toHaveCSS('opacity', '1'); await expect(page.locator('.hero__bg img')).toHaveCSS('transform', 'none'); const long = await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().duration > 50).length); expect(long).toBe(0);
     await page.goto('stalo-konfiguratorius.html'); await pick(page, 'shape', 'ovalus'); expect(await page.locator('[data-plan] .top-l').getAttribute('rx')).toBe('90');
   });
 });
 
-test.describe('skilčių atsiradimas @motion', () => {
-  test('nuslinkus viskas matoma', async ({ page }) => { await page.goto('./'); const n = await page.locator('.rv').count(); expect(n).toBeGreaterThan(3); await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .6) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } }); await expect(page.locator('.rv:not(.in)')).toHaveCount(0); });
+test.describe('judesys @motion', () => {
+  test('turinys matomas iškart, slenkant niekas nepaslepiama', async ({ page }) => { await page.goto('./'); await expect(page.locator('h1')).toHaveCSS('opacity', '1'); const hidden = await page.evaluate(async () => { const bad = []; for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .7) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); document.querySelectorAll('main h2, main h3, main p, main img').forEach(e => { let o = 1; for (let n = e; n && n !== document.body; n = n.parentElement) o *= +getComputedStyle(n).opacity; if (o < .99) bad.push(e.className || e.tagName); }); } return bad; }); expect(hidden).toEqual([]); });
+  test('antraštė nuslinkus nepermatoma', async ({ page }) => { await page.goto('./'); await page.evaluate(() => scrollTo(0, 1200)); await expect(page.locator('[data-header]')).toHaveClass(/is-on/); await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-header]'), '::before').opacity)).toBe('1'); });
 });
 
 test.describe('pločiai @layout', () => {
   const P = ['', 'projektai.html', 'mediena.html', 'stalo-konfiguratorius.html', 'uzklausa.html', 'baldai/stalai.html', 'projektai/istraukiamas-stalas.html', 'mano-projektas.html', 'kainos.html', 'privatumas.html'];
-  for (const w of [320, 375, 390, 768, 1024, 1170, 1440, 1920]) test(`${w} px: niekas neišlenda, antraštė vienoje eilutėje`, async ({ page }, i) => {
+  for (const w of [320, 390, 768, 1024, 1170, 1366, 1440, 1920]) test(`${w} px: niekas neišlenda, antraštė vienoje eilutėje`, async ({ page }, i) => {
     test.skip(i.project.name !== 'desktop', 'pločiai tikrinami vieną kartą'); await seed(page, ['stalas:azuolas.uzapvalintas.240x100.metalines.lakas.nuozulni', 'baldas:stalai']); await page.setViewportSize({ width: w, height: w < 700 ? 780 : 900 });
     for (const p of P) { await page.goto(p || './'); const r = await page.evaluate(() => { const h = document.querySelector('.nav'); const wrapped = [...h.querySelectorAll('a,button')].filter(e => e.offsetParent && e.getBoundingClientRect().height > 60).length; const over = [...h.children].filter(e => e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1).length; return [document.documentElement.scrollWidth - document.documentElement.clientWidth, wrapped, over]; }); expect(r, `${p || 'pradžia'} ${w}`).toEqual([0, 0, 0]); }
   });
