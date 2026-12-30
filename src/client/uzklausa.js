@@ -23,10 +23,10 @@ $('[data-types]').addEventListener('change', subs); subs();
 if (q.get('matmenys')) $('#matmenys').value = q.get('matmenys').slice(0, 200);
 
 /* ---- Santrauka ---- */
-const off = new Set();
+const off = new Set(); const older = q.get('vietoj') ? 'stalas:' + q.get('vietoj') : ''; if (older && older !== extra) off.add(older);
 const keys = () => [...new Set([...(extra ? [extra] : []), ...store.items()])];
 const line = k => { const i = info(k); const kind = { stalas: 'Konfigūracija', baldas: 'Baldas', projektas: 'Patiko projektas', mediena: 'Mediena' }[i.t]; return `${kind}: ${i.t === 'stalas' ? i.detail : `${i.title}${i.t === 'mediena' ? (i.fin ? `, ${i.detail.toLowerCase()}` : '') : ''}`}${i.price ? ` (pavyzdinė kaina ${T.eur(i.price)})` : ''}`; };
-const summary = () => { const l = keys(); box.innerHTML = l.length ? `<div class="sum-b"><h2>Prie užklausos pridėta</h2><ul>${l.map(k => `<li><label class="check"><input type="checkbox" data-k="${esc(k)}"${off.has(k) ? '' : ' checked'}><span>${esc(line(k))}</span></label></li>`).join('')}</ul></div>` : ''; };
+const summary = () => { const l = keys(); box.innerHTML = l.length ? `<div class="sum-b"><h2>Prie užklausos pridėta</h2><ul>${l.map(k => `<li><label class="check"><input type="checkbox" data-k="${esc(k)}"${off.has(k) ? '' : ' checked'}><span>${esc(line(k))}${k === older && k !== extra ? ' – ankstesnis variantas' : ''}</span></label></li>`).join('')}</ul></div>` : ''; };
 box.addEventListener('change', e => { const k = e.target.dataset.k; if (k) e.target.checked ? off.delete(k) : off.add(k); });
 document.addEventListener('ab:projektas', summary); summary();
 const sent = () => keys().filter(k => !off.has(k)); const chosen = () => sent().map(line);

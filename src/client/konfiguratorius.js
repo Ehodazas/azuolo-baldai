@@ -27,7 +27,7 @@ const fill = () => {
 const room = () => {
   const a = $('#k-l').value.trim(), b = $('#k-w').value.trim(), el = $('[data-fit]'); const r = T.clearance(cfg, a, b);
   if (!a || !b) { el.textContent = ''; el.dataset.fit = ''; return; }
-  if (!r) { el.textContent = 'Įrašykite matmenis centimetrais, pvz., 420 ir 310.'; el.dataset.fit = ''; return; }
+  if (!r) { el.textContent = 'Įrašykite kambario matmenis centimetrais, nuo 100 iki 2000.'; el.dataset.fit = ''; return; }
   const left = `Aplink stalą liks ${r.sides} cm iš šonų ir ${r.ends} cm iš galų.`;
   el.dataset.fit = r.fit;
   el.textContent = r.fit === 'gerai' ? `${left} Vietos užteks atsisėsti ir praeiti už sėdinčiojo.` : r.fit === 'ankšta' ? `${left} Atsisėsti vietos užteks, bet praeiti už sėdinčiojo bus ankšta.` : r.fit === 'per mažai' ? `${left} Vietos per mažai. Rinkitės mažesnį stalą arba vieną jo pusę statykite prie sienos.` : 'Šis stalas į tokį kambarį netelpa. Rinkitės mažesnį stalą.';
@@ -44,7 +44,7 @@ const state = () => {
   $('[data-parts]').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${T.eur(Math.round(b))}</dd></div>`).join('') + `<div><dt>Iš viso (suapvalinta)</dt><dd>${T.eur(p.total)}</dd></div>`;
   $('[data-more-t]').textContent = `${T.FINISH[cfg.finish].name}, ${T.EDGE[cfg.edge].name.toLowerCase()}`; const R = cfg.shape === 'apvalus' ? T.DIA : T.LEN; $$('[data-step]').forEach(b => { b.disabled = +b.dataset.step < 0 ? cfg.l <= R.min : cfg.l >= R.max; });
   $('[data-blank]').hidden = cfg.shape !== 'apvalus' && cfg.shape !== 'ovalus';
-  $('[data-cfg-ask]').href = `uzklausa.html?stalas=${code}`; history.replaceState(null, '', '#' + code);
+  $('[data-long]').hidden = cfg.l < 240; $('[data-cfg-ask]').href = `uzklausa.html?stalas=${code}${editing && store.has(editing) && editing !== 'stalas:' + code ? `&vietoj=${editing.slice(7)}` : ''}`; history.replaceState(null, '', '#' + code);
   const key = 'stalas:' + code, b = $('[data-cfg-save]'); b.textContent = store.has(key) ? 'Išsaugota' : editing && store.has(editing) ? 'Išsaugoti pakeitimus' : 'Išsaugoti';
   clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Vietų skaičius: apie ${n}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
 };

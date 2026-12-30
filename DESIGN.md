@@ -116,6 +116,8 @@ Atskaitos taškas: žyma `v1-dizainas-8.3`. Problemų registras ir sprendimai:
 
 Nuotraukos: penkioms grupėms parinkti nauji Unsplash kadrai (`src/photos/SALTINIAI.txt`), nebesikartojantys projektų kortelėse; lovos projektas gavo antrą tikrą tos pačios lovos kadrą. Beržo, uosio ir riešutmedžio pavyzdžiai nekeisti.
 
+**Antras nepriklausomas auditas (qa-reviewer): 7,6/10, 1 blokuojanti klaida.** Pataisyta: projektų kortelės pasiekiamos klaviatūra (`display:contents` nuoroda buvo nefokusuojama; pridėtas testas), stalų nuotrauka, dvi to paties stalo versijos užklausoje, uosio pavyzdys (Poly Haven, CC0), tamsios virtuvės kadras, „Atgal“ ir filtrai, 320×568 ir 1366×650 konfigūratorius, skirtukai planšetėje, pastaba stalams nuo 240 cm, 14 kalbos pataisų. Neperimta: galininkas kategorijose (savininko sprendimas), eigos ikonėlės (savininko prašymas). Lieka: beržo pavyzdys oranžinis (patikimo laisvo šaltinio nerasta).
+
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
 |---|---|---|

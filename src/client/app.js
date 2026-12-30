@@ -82,7 +82,7 @@ if (menu) {
 }
 
 /** Kojų ir briaunų tonas, artimas medienos nuotraukai. */
-export const TONE = { azuolas: '#b08a5e', uosis: '#d8ae70', riesutmedis: '#6b4029', berzas: '#d6a46f' };
+export const TONE = { azuolas: '#b08a5e', uosis: '#b89c7c', riesutmedis: '#6b4029', berzas: '#d6a46f' };
 /** Stalviršis iš 15 cm pločio lamelių: kiekviena rodo kitą tos pačios medienos nuotraukos vietą. */
 export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.webp" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".16" stroke-width=".4"/>`).join('')}</g>`;
 const calc = $('[data-calc]');
@@ -115,16 +115,16 @@ if (flt) {
   const set = (f, push) => {
     const apply = () => { let n = 0; gal.classList.toggle('pgrid--m', !f); gal.classList.toggle('pgrid--u', !!f); cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) c.dataset.i = ++n; }); gal.dataset.n = n; $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-    if (push) history.replaceState(null, '', f ? `#${f}` : location.pathname);
+    if (push) history.pushState(null, '', f ? `#${f}` : location.pathname);
     if (push && document.startViewTransition && !calm()) document.startViewTransition(apply); else apply();
   };
   flt.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) set(b.dataset.f, true); });
   const from = () => { const h = location.hash.slice(1); if (btns.some(b => b.dataset.f === h)) set(h, false); };
-  from(); document.documentElement.classList.remove('wait'); addEventListener('hashchange', from);
+  from(); document.documentElement.classList.remove('wait'); addEventListener('popstate', from);
 }
 
 /* ---------- Perėjimas iš galerijos į projektą ---------- */
-document.addEventListener('click', e => { const a = e.target.closest('[data-vt]'); if (!a || calm()) return; const i = $('.pcard__img, .nx__i', a); if (i) i.style.viewTransitionName = 'cover'; });
+document.addEventListener('click', e => { const a = e.target.closest('[data-vt]'); if (!a || calm()) return; const i = $('.pcard__img, .nx__i', a.closest('.pcard') || a); if (i) i.style.viewTransitionName = 'cover'; });
 if ($('[data-cover]')) $('[data-cover]').style.viewTransitionName = 'cover';
 addEventListener('pagehide', () => setTimeout(() => $$('.pcard__img, .nx__i').forEach(i => { i.style.viewTransitionName = ''; }), 0));
 
