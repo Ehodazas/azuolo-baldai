@@ -410,3 +410,30 @@ Konkurentų pavyzdžiai (13 pastaba) naudojami kiekviename etape. „Jardan“ i
 | Lankytojų statistika | nėra (reikėtų sutikimo sprendimo) |
 
 Balai yra mano vertinimas, ne matavimas.
+
+---
+
+## 6. Įgyvendinta 2026-12-30 (šaka `v1-tekstai`)
+Pagal jūsų pastabas skiriasi nuo 1–3 dalių: hero antraštė „Baldai pagal individualų užsakymą“, „Dažniausi klausimai“, „Projektų pavyzdžiai“, visur „Pavyzdinės kainos“. Grupė lieka „Stalai“ (ne „Stalai ir kėdės“): atskiro kėdžių projekto neturime, kėdės lieka tik užsakymo ir kainų sąrašuose, kaip ir anksčiau. „Vonios baldai“ nepridėti. Mygtukas prie medienos – „Pasirinkti stalui“ (ilgesnis netilpo 320 px ekrane). Kursyvo antraštėse nebeliko.
+
+### Pataisyti techniniai teiginiai
+| Buvo | Dabar | Pagrindas |
+|---|---|---|
+| Atitraukti kėdę ir praeiti pakanka 80–90 cm | Atsisėsti – 80 cm, praeiti už sėdinčiojo – apie 110 cm (taip skaičiuoja ir konfigūratorius) | NKBA gairės: 32 ir 44 coliai. Antriniuose šaltiniuose randama ir 36 colių |
+| Iki virtuvės salos – bent 100 cm | Apie 105–120 cm | NKBA: 42 coliai vienam virėjui, 48 – keliems |
+| Metras knygų sveria 20–30 kg, atrama nuo 80–90 cm | 30–40 kg, 18 mm LMDP gali įlinkti jau nuo 65–70 cm | „Fine Woodworking“, „WoodBin Sagulator“: 20–25 svarų pėdai (iki 40); 3/4 colio drožlių plokštei – apie 66 cm |
+| Stalo aukštis 74–76 cm | 72–76 cm | Gamintojai nurodo 71–76 cm |
+| Stumdomoms durims pridėkite apie 10 cm | Visas gylis paprastai 65–70 cm | Bėgiai užima 5–10 cm |
+| Alyva atnaujinama kartą ar du per metus | Pagal alyvos gamintojo nurodymus | Šaltiniuose – nuo 3–4 kartų per metus iki vieno karto |
+| Lakas priešpriešinamas alyvai kaip nematinis | Lakas gali būti matinis arba blizgus | Skiriasi apsauga, ne blizgesys |
+| Uosis pagelsta greičiau nei ąžuolas | Kaip ir kita mediena, keičia atspalvį | Palyginimui šaltinio neradau |
+| Taninai ir geležis – „lieka dėmė“ | „Gali atsirasti tamsių dėmių“ | JAV miškų tarnyba (USDA) |
+| Lašo testas apdailai atpažinti | Pašalinta | Nepatikimas: gerai alyvuotas paviršius vandenį taip pat atstumia |
+
+Pridėtas saugos įspėjimas: alyva suvilgytos šluostės gali savaime užsidegti.
+
+### Šaltiniu nepatvirtinta
+- Virtuvės stalviršio aukštis „apie 90 cm“ ir LMDP savybės: įprasta praktika, atskiro šaltinio neradau. Teiginys apie 45–55 cm lovos aukštį pašalintas.
+- Projektų konstrukcijos aprašymai yra galimi sprendimai. Juos turi peržiūrėti stalius.
+- Kainos, stalo formulė (ruošinio plotas) ir paslaugos: tvirtina verslas.
+- PHP siuntimas tikrame serveryje nebandytas (pridėtas laukas „Kada reikia baldų?“).

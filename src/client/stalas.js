@@ -10,12 +10,12 @@ export const WOOD = {
   riesutmedis: { name: 'Riešutmedis', k: 1.45 }, berzas: { name: 'Beržas', k: 0.7 },
 };
 export const SHAPE = {
-  staciakampis: { name: 'Stačiakampis' }, uzapvalintas: { name: 'Užapvalintais kampais' },
+  staciakampis: { name: 'Stačiakampis' }, uzapvalintas: { name: 'Apvalintais kampais' },
   ovalus: { name: 'Ovalus' }, apvalus: { name: 'Apvalus' },
 };
-export const LEGS = { medines: { name: 'Medinės kojos' }, metalines: { name: 'Metaliniai rėmai' } };
+export const LEGS = { medines: { name: 'Medinės kojos' }, metalines: { name: 'Metalinės kojos' } };
 export const FINISH = { alyva: { name: 'Alyva' }, lakas: { name: 'Lakas' } };
-export const EDGE = { tiesi: { name: 'Tiesi briauna' }, nuozulni: { name: 'Nuožulni briauna' }, apvali: { name: 'Užapvalinta briauna' } };
+export const EDGE = { tiesi: { name: 'Tiesi briauna' }, nuozulni: { name: 'Nusklembta briauna' }, apvali: { name: 'Apvalinta briauna' } };
 export const WIDTHS = [80, 90, 100];
 export const LEN = { min: 120, max: 300, step: 5 };
 export const DIA = { min: 90, max: 150, step: 5 };
@@ -55,12 +55,12 @@ export function seats(cfg) {
 }
 
 /** Ar stalas telpa kambaryje: laisvas tarpas (cm) nuo stalo krašto iki sienos, stalui stovint viduryje.
- *  90 cm patogu atitraukti kėdę ir praeiti, 70 cm užtenka tik atsisėsti. */
+ *  Nuo 110 cm patogu praeiti už sėdinčiojo, nuo 80 cm užtenka vietos atsisėsti (NKBA planavimo gairės: 44 ir 32 coliai). */
 export function clearance(cfg, roomL, roomW) {
   const c = normalize(cfg); const a = Number(roomL), b = Number(roomW);
   if (!(a >= 100 && a <= 2000 && b >= 100 && b <= 2000)) return null;
   const long = Math.max(a, b), short = Math.min(a, b); const ends = Math.floor((long - c.l) / 2), sides = Math.floor((short - c.w) / 2); const m = Math.min(ends, sides);
-  return { ends, sides, fit: m >= 90 ? 'gerai' : m >= 70 ? 'ankšta' : m >= 0 ? 'per mažai' : 'netelpa' };
+  return { ends, sides, fit: m >= 110 ? 'gerai' : m >= 80 ? 'ankšta' : m >= 0 ? 'per mažai' : 'netelpa' };
 }
 
 export const encode = cfg => { const c = normalize(cfg); return [c.wood, c.shape, `${c.l}x${c.w}`, c.legs, c.finish, c.edge].join('.'); };

@@ -7,12 +7,12 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const plural = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? few : many);
 export { DATA, T };
-/* ---------- „Mano projektas“ (tik šioje naršyklėje) ---------- */
+/* ---------- Išsaugoti pasirinkimai (tik šioje naršyklėje) ---------- */
 const KEY = 'ab1-projektas'; const MAX = 60;
 const valid = k => {
 if (typeof k !== 'string') return false; const i = k.indexOf(':'); const t = k.slice(0, i), id = k.slice(i + 1);
 if (t === 'stalas') return !!T.decode(id);
-if (t === 'mediena') { const [w, f] = id.split('-'); return !!DATA.mediena[w] && !!DATA.apdaila[f]; }
+if (t === 'mediena') { const [w, f] = id.split('-'); return !!DATA.mediena[w] && (f === undefined || !!DATA.apdaila[f]); }
 return (t === 'baldas' || t === 'projektas') && Object.prototype.hasOwnProperty.call(DATA[t], id);
 };
 let memory = [];
@@ -32,15 +32,14 @@ clear() { const old = [...memory]; write([]); return old; }, restore(l) { write(
 export function info(key) {
 const i = key.indexOf(':'), t = key.slice(0, i), id = key.slice(i + 1);
 if (t === 'stalas') { const c = T.decode(id); return { t, id, title: `Stalas ${T.size(c)}`, detail: T.describe(c), price: T.price(c), url: `stalo-konfiguratorius.html#${id}`, cfg: c }; }
-if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, detail: `Apdaila: ${DATA.apdaila[f].toLowerCase()}`, img: DATA.mediena[w].i, url: `mediena.html#${id}` }; }
+if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, fin: !!f, detail: f ? `Apdaila: ${DATA.apdaila[f].toLowerCase()}` : DATA.mediena[w].look, img: DATA.mediena[w].i, url: `mediena.html#${id}` }; }
 const d = DATA[t][id]; return { t, id, title: d.t, detail: d.d, img: d.i, url: d.u };
 }
 export const thumb = i => `${ROOT}img/${i}-480.webp`;
 function sync() {
 const n = memory.length;
 $$('[data-count]').forEach(e => { e.textContent = n; e.classList.toggle('has', n > 0); });
-const w = $('[data-count-w]'); if (w) w.textContent = ` ${plural(n, 'elementas', 'elementai', 'elementų')}`;
-$$('[data-add]').forEach(b => { const on = memory.includes(b.dataset.add); b.setAttribute('aria-pressed', on); const l = $('[data-label]', b); if (l) l.textContent = on ? 'Įsiminta' : 'Įsiminti'; });
+$$('[data-add]').forEach(b => { const on = memory.includes(b.dataset.add); b.setAttribute('aria-pressed', on); const l = $('[data-label]', b); if (l) l.textContent = on ? 'Išsaugota' : 'Išsaugoti'; });
 document.dispatchEvent(new CustomEvent('ab:projektas'));
 }
 let tt;
@@ -54,7 +53,7 @@ el.onpointerenter = hold; el.onpointerleave = go; const u = $('button, a', el); 
 }
 export function toggle(key) {
 if (store.has(key)) { const i = store.remove(key); toast(`Pašalinta: ${info(key).title}`, { undo: () => store.insert(key, i) }); }
-else if (store.add(key)) toast(`Įsiminta: ${info(key).title}`, { link: true });
+else if (store.add(key)) toast(`Išsaugota: ${info(key).title}`, { link: true });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) toggle(b.dataset.add); });
 addEventListener('storage', e => { if (e.key === KEY) { read(); sync(); } });
@@ -80,7 +79,7 @@ const draw = () => {
 const c = T.normalize({ ...T.DEFAULT, wood: $('input[name="wood"]:checked', calc).value, l: +input.value }), n = T.seats(c);
 svg.innerHTML = T.planSVG(c, null, { img: topImage(c.wood) }) + `<g class="dim">${T.dimsSVG(c)}</g>`;
 $('[data-len]', calc).textContent = `${c.l} cm`; input.setAttribute('aria-valuetext', `${c.l} centimetrų`); $('[data-price]', calc).textContent = T.eur(T.price(c));
-$('[data-seats]', calc).textContent = `Telpa apie ${n} ${plural(n, 'žmogų', 'žmones', 'žmonių')}`; $('[data-calc-link]', calc).href = `stalo-konfiguratorius.html#${T.encode(c)}`;
+$('[data-seats]', calc).textContent = `Vietų skaičius: apie ${n}`; $('[data-calc-link]', calc).href = `stalo-konfiguratorius.html#${T.encode(c)}`;
 };
 calc.addEventListener('input', draw); near(calc, draw);
 }

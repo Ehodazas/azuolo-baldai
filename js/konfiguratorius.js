@@ -1,4 +1,4 @@
-import { $, $$, T, store, toast, topImage, calm, plural } from './app.js';
+import { $, $$, T, store, toast, topImage, calm } from './app.js';
 const root = $('[data-cfg]'), form = $('.cfg__f', root), plan = $('[data-plan]', root), side = $('[data-side]', root), len = $('#c-l');
 const TONE = { azuolas: '#b98a55', uosis: '#d3b283', riesutmedis: '#6d4630', berzas: '#d9bd94' };
 let cfg = T.decode(location.hash.slice(1)) || { ...T.DEFAULT };
@@ -25,22 +25,23 @@ const room = () => {
 const a = $('#k-l').value.trim(), b = $('#k-w').value.trim(), el = $('[data-fit]'); const r = T.clearance(cfg, a, b);
 if (!a || !b) { el.textContent = ''; el.dataset.fit = ''; return; }
 if (!r) { el.textContent = 'Įrašykite matmenis centimetrais, pvz., 420 ir 310.'; el.dataset.fit = ''; return; }
-const left = `Aplink stalą lieka po ${r.sides} cm iš šonų ir po ${r.ends} cm iš galų.`;
+const left = `Aplink stalą liks ${r.sides} cm iš šonų ir ${r.ends} cm iš galų.`;
 el.dataset.fit = r.fit;
-el.textContent = r.fit === 'gerai' ? `${left} Užteks atitraukti kėdę ir praeiti.` : r.fit === 'ankšta' ? `${left} Atsisėsti pavyks, bet praeiti už sėdinčiojo bus ankšta.` : r.fit === 'per mažai' ? `${left} To per mažai. Rinkitės trumpesnį ar siauresnį stalą arba vieną pusę statykite prie sienos.` : 'Šis stalas į tokį kambarį netelpa. Rinkitės mažesnį.';
+el.textContent = r.fit === 'gerai' ? `${left} Vietos užteks atsisėsti ir praeiti už sėdinčiojo.` : r.fit === 'ankšta' ? `${left} Atsisėsti vietos užteks, bet praeiti už sėdinčiojo bus ankšta.` : r.fit === 'per mažai' ? `${left} Vietos per mažai. Rinkitės mažesnį stalą arba vieną jo pusę statykite prie sienos.` : 'Šis stalas į tokį kambarį netelpa. Rinkitės mažesnį stalą.';
 };
 let live;
 const state = () => {
 room();
 const p = T.priceParts(cfg), n = T.seats(cfg), code = T.encode(cfg);
 $('[data-l-out]').textContent = `${cfg.l} cm`; len.setAttribute('aria-valuetext', `${cfg.l} centimetrų`);
-$('[data-price]').textContent = T.eur(p.total); $('[data-seats]').textContent = `Telpa apie ${n} ${plural(n, 'žmogų', 'žmones', 'žmonių')}`;
-const rows = [[`Stalviršis, ${T.WOOD[cfg.wood].name.toLowerCase()}, ${p.area.toFixed(2).replace('.', ',')} m²`, p.top], ['Rėmas ir surinkimas', p.base]];
-if (p.legs) rows.push(['Metaliniai rėmai', p.legs]); if (p.finish) rows.push(['Lakas', p.finish]);
-$('[data-parts]').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${T.eur(Math.round(b))}</dd></div>`).join('') + `<div><dt>Iš viso, suapvalinta</dt><dd>${T.eur(p.total)}</dd></div>`;
+$('[data-price]').textContent = T.eur(p.total); $('[data-seats]').textContent = `Vietų skaičius: apie ${n}`;
+const rows = [[`Stalviršio ruošinys, ${T.WOOD[cfg.wood].name.toLowerCase()}, ${p.area.toFixed(2).replace('.', ',')}\u00a0m²`, p.top], ['Kojos, pagrindas ir surinkimas', p.base]];
+if (p.legs) rows.push(['Priedas už metalines kojas', p.legs]); if (p.finish) rows.push(['Priedas už laką', p.finish]);
+$('[data-parts]').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${T.eur(Math.round(b))}</dd></div>`).join('') + `<div><dt>Iš viso (suapvalinta)</dt><dd>${T.eur(p.total)}</dd></div>`;
+$('[data-blank]').hidden = cfg.shape !== 'apvalus' && cfg.shape !== 'ovalus';
 $('[data-cfg-ask]').href = `uzklausa.html?stalas=${code}`; history.replaceState(null, '', '#' + code);
-const key = 'stalas:' + code, b = $('[data-cfg-save]'); b.textContent = store.has(key) ? 'Įsiminta' : editing && store.has(editing) ? 'Išsaugoti pakeitimus' : 'Į mano projektą';
-clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Telpa apie ${n}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
+const key = 'stalas:' + code, b = $('[data-cfg-save]'); b.textContent = store.has(key) ? 'Išsaugota' : editing && store.has(editing) ? 'Išsaugoti pakeitimus' : 'Išsaugoti';
+clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Vietų skaičius: apie ${n}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
 };
 form.addEventListener('input', e => {
 if (e.target.id === 'k-l' || e.target.id === 'k-w') { room(); return; }
@@ -51,8 +52,8 @@ cfg = T.normalize(next); if (was !== cfg.shape) fill(); state(); draw(e.target =
 });
 form.addEventListener('submit', e => e.preventDefault());
 $('[data-cfg-save]').addEventListener('click', () => {
-const key = 'stalas:' + T.encode(cfg); if (store.has(key)) { toast('Ši konfigūracija jau įsiminta', { link: true }); return; }
-if (editing && store.has(editing)) store.replace(editing, key); else store.add(key); editing = key; state(); toast('Stalas įtrauktas į „Mano projektą“', { link: true });
+const key = 'stalas:' + T.encode(cfg); if (store.has(key)) { toast('Šis stalas jau išsaugotas', { link: true }); return; }
+if (editing && store.has(editing)) store.replace(editing, key); else store.add(key); editing = key; state(); toast('Stalas išsaugotas', { link: true });
 });
 $('[data-cfg-reset]').addEventListener('click', () => { cfg = { ...T.DEFAULT }; editing = null; fill(); state(); draw(); });
 addEventListener('hashchange', () => { const c = T.decode(location.hash.slice(1)); if (c && T.encode(c) !== T.encode(cfg)) { cfg = c; fill(); state(); draw(); } });

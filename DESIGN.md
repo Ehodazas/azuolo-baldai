@@ -108,6 +108,8 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 - [ ] Tikri kontaktai, kainos, nuotraukos; PHP serveris; tikras telefonas – neatlikta.
 
 ## Decisions log
+- 2026-12-30 – tekstų etapas (`v1-tekstai`, pagal `TEKSTU-AUDITAS.md`): H1 „Baldai pagal individualų užsakymą“, meniu 5 punktai, konfigūratorius po „Baldai“, „Mano projektas“ → „Išsaugoti pasirinkimai“, be kursyvo antraštėse, greita užklausa kontaktuose, techniniai teiginiai patikrinti.
+- 2026-12-30 – konfigūratoriaus kambario ribos 90/70 → 110/80 cm; kainos formulė nekeista.
 - 2026-12-30 – H1 „Baldai iš ąžuolo…“ → „Mediniai baldai, kurie lieka kartoms“: nuotraukoje tamsesnė mediena, siūlomos kelios rūšys.
 - 2026-12-30 – greita forma su telefonu pakeista kortele, kuri perduoda baldą ir matmenis į pilną užklausą: be serverio skambučio žadėti negalima.
 - 2026-12-30 – puslapius generuoja `build.mjs` (kaip V3): 25 puslapiai su viena antrašte ir vienu turinio šaltiniu.
