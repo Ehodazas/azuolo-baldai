@@ -31,7 +31,7 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 | Antraštė | Patobulinti | Paieška, paskyra ir krepšelis → vienas „Mano projektas“. Išlieka forma ir stilius |
 | Pradžia (hero) | Patobulinti | Nuotraukoje stalas baltas, nors žadamas ąžuolas. Nauja nuotrauka, vienas sakinys vietoj 3 nepatvirtintų pažadų; pašalinami 4,9/5 ir slinkties ženklas |
 | Sutikimo langas | Pašalinti | Uždengia abu CTA. Svetainė slapukų neturi, žemėlapis įkeliamas tik paspaudus |
-| Greita užklausa | Išsaugoti | Stipri V1 detalė. Pažadas „per 1 darbo dieną“ keičiamas neutraliu tekstu |
+| Greita užklausa | Pašalinta (`v1-poraste`) | Pakeista kvietimu į pilną užklausą |
 | Apie mus | Sutrumpinti | „Ne tik gaminame – kuriame namus“ yra šabloninė frazė; 1 240, 17 ir 98 % išgalvoti. Lieka darbo principas ir dirbtuvės nuotrauka |
 | Paslaugos (6 kortelės) | Patobulinti | Medį rodančios V3 nuotraukos; kortelė veda į kategoriją, ne į kainas |
 | Privalumų juosta | Pašalinti | Garantija, nemokamas matavimas ir fiksuota kaina nepatvirtinti |
@@ -179,7 +179,7 @@ Svetainėje jau aiškiai pateikta: gamybos specifika, kompetencijos, eiga, medž
 | Feature | Behaviour | Test tag |
 |---|---|---|
 | Navigacija | „Baldai“ sąrašas, meniu telefone, seni adresai nukreipiami | @navigation |
-| Pradžia | Stalo skaičiuoklė ir greita kortelė perduoda pasirinkimus | @home |
+| Pradžia | Stalo skaičiuoklė perduoda pasirinkimus; pabaigos kvietimas veda į užklausą | @home |
 | Apie mus | Rodikliai su pavyzdinių duomenų žyma, nuorodos, judesys | @about |
 | Projektai | Filtrai adrese, nuotraukų langas, 9 puslapiai | @filters, @gallery |
 | Medžiagos | 4 rūšių biblioteka: didinimas, išsaugojimas, perkėlimas į konfigūratorių | @wood |
@@ -193,6 +193,8 @@ Svetainėje jau aiškiai pateikta: gamybos specifika, kompetencijos, eiga, medž
 - [ ] Tikri kontaktai, kainos, nuotraukos; PHP serveris; tikras telefonas – neatlikta.
 
 ## Decisions log
+- 2026-12-30 – pabaiga ir poraštė (`v1-poraste`, savininko prašymu): tamsi kontaktų sekcija ir greita kortelė pakeistos šviesiu kvietimu; DUK perkelti į `procesas.html#duk`; „Kontaktai“ meniu veda į to paties puslapio poraštę. Peržiūrėtos poraštės (2026-12-30, naršyklėje): „Evolution Furniture“ – maža tamsi juosta po šviesia sekcija; „Estuba“ – kontaktai šalia rekvizitų; „Jardan“ – sugrupuotos nuorodos, bet telefone 1 906 px (vengtina). Pritaikyti tik principai. Aukštis: kompiuteryje 507 → 355 px, telefone 943 → 650 px (pradžios 702 → 650, nes ten kontaktų anksčiau nebuvo). Judesys: tekstas ir mygtukai pakyla 22 px įslinkus (CSS `view()`), be judesio – matomi iškart.
+
 - 2026-12-30 – hero kryptis ir nuotrauka išlaikyta; tekstas pakeltas ant sienos, kad matytųsi stalas, aukštis iki 820 px. Paletė ir šriftai nekeisti, todėl atskiro eskizo nereikėjo.
 - 2026-12-30 – kainos formulė nekeista; testuojamos 1 350, 1 790 ir 1 630 € reikšmės.
 - 2026-12-30 – tekstų etapas (`v1-tekstai`, pagal `TEKSTU-AUDITAS.md`): H1 „Baldai pagal individualų užsakymą“, meniu 5 punktai, konfigūratorius po „Baldai“, „Mano projektas“ → „Išsaugoti pasirinkimai“, be kursyvo antraštėse, greita užklausa kontaktuose, techniniai teiginiai patikrinti.

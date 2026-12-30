@@ -25,6 +25,7 @@ test.describe('navigacija @navigation', () => {
     }
     await page.locator('.footer').getByRole('link', { name: 'Dažniausi klausimai' }).click(); await expect(page).toHaveURL(/procesas\.html#duk$/); await expect(page.locator('#duk h2')).toBeInViewport(); await expect(page.locator('#duk dt')).toHaveCount(3);
   });
+  test('sena klausimų nuoroda nukreipia į užsakymo eigą', async ({ page }) => { await page.goto('index.html#duk'); await expect(page).toHaveURL(/procesas\.html#duk$/); });
   test('seni V1 adresai nuveda į naujus puslapius', async ({ page }) => { for (const [from, to] of [['index.html#kainos', /kainos\.html/], ['index.html#u-spinta', /uzklausa\.html/], ['index.html#skaiciuokle', /stalo-konfiguratorius/], ['projektas.html#sviesi-virtuve', /projektai\.html/], ['informacija.html#prieziura', /prieziura\.html/]]) { await page.goto('about:blank'); await page.goto(from).catch(() => {}); await expect(page).toHaveURL(to); } });
   test('praleidimo nuoroda pirma', async ({ page }, i) => { test.skip(i.project.name === 'webkit', 'iOS Tab klavišas pagal nutylėjimą neina per nuorodas'); await page.goto('./'); await page.keyboard.press('Tab'); await expect(page.locator('.skip')).toBeFocused(); });
 });

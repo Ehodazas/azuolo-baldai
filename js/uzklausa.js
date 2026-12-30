@@ -1,5 +1,5 @@
-import CFG from '../config.js?v=myamw6v6';
-import { $, $$, DATA, T, store, info, esc } from './app.js?v=myamw6v6';
+import CFG from '../config.js?v=myan3hee';
+import { $, $$, DATA, T, store, info, esc } from './app.js?v=myan3hee';
 const form = $('[data-form]'), res = $('[data-result]'), box = $('[data-summary]'), sub = $('[data-sub]'); const t0 = Date.now(); const q = new URLSearchParams(location.search);
 const MB = 1048576, LIM = { n: 5, each: 10, all: 20 };
 const live = /^(https:\/\/|api\/)/.test(CFG.formEndpoint || ''); $('[data-demo]').hidden = live;

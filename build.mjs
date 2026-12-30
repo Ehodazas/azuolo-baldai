@@ -106,9 +106,9 @@ ${band ? `<section class="cta"><div class="wrap cta__in"><div><h2 class="h3">${b
 <footer class="footer" id="meniu-apacioje"><div class="wrap">
   <div class="footer__top">
     <div class="footer__brand"><span class="logo logo--light">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></span><p>Individualių baldų projektavimas ir gamyba.</p></div>
-    <div class="footer__col"><h2>Baldai</h2>${cats.map(c => `<a href="${c.u}">${c.nav}</a>`).join('')}<a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a></div>
-    <div class="footer__col"><h2>Informacija</h2><a href="${r}apie.html">Apie mus</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}procesas.html#duk">Dažniausi klausimai</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
     <div class="footer__col footer__c" id="kontaktai"><h2>Kontaktai</h2><a href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a><a href="mailto:${SITE.email}">${ico('mail')}${SITE.email}</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaunas" target="_blank" rel="noopener">${ico('pin')}${SITE.address}<span class="vh"> („Google Maps“, naujame lange)</span></a><span>${ico('clock')}${SITE.hours}</span></div>
+    <div class="footer__col"><h2>Baldai</h2>${cats.map(c => `<a href="${c.u}">${c.nav}</a>`).join('')}<a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a></div>
+    <div class="footer__col"><h2>Informacija</h2><a href="${r}apie.html">Apie mus</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}procesas.html#duk">Dažniausi klausimai</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
   </div>
   <div class="footer__bottom"><p><strong>Demonstracinė svetainė.</strong> Įmonė, skaičiai, kontaktai ir kainos pavyzdiniai, nuotraukos iliustracinės.</p><a href="${r}privatumas.html">Privatumo politika</a></div>
 </div></footer>
@@ -133,7 +133,7 @@ const pages = [];
 const hm = IMG['hero-valgomasis'];
 pages.push(page({
   path: 'index.html', cls: 'home', band: false, title: 'Baldai pagal individualų užsakymą Kaune | Ąžuolo Baldai', desc: 'Projektuojame ir gaminame virtuves, spintas, stalus ir kitus nestandartinius baldus. Projektų pavyzdžiai ir stalo konfigūratorius.',
-  head: `<script>(function(m,h){h=location.hash.slice(1);if(m[h])location.replace(m[h]);else if(h.indexOf('f-')===0)location.replace('projektai.html');else if(h.indexOf('u-')===0)location.replace('uzklausa.html')})({darbai:'projektai.html',kainos:'kainos.html',skaiciuokle:'stalo-konfiguratorius.html',pavyzdziai:'mediena.html'})</script>
+  head: `<script>(function(m,h){h=location.hash.slice(1);if(m[h])location.replace(m[h]);else if(h.indexOf('f-')===0)location.replace('projektai.html');else if(h.indexOf('u-')===0)location.replace('uzklausa.html')})({darbai:'projektai.html',kainos:'kainos.html',skaiciuokle:'stalo-konfiguratorius.html',pavyzdziai:'mediena.html',duk:'procesas.html#duk'})</script>
 <link rel="preload" as="image" type="image/avif" imagesrcset="${hm.ws.map(w => `img/hero-valgomasis-${w}.avif ${w}w`).join(', ')}" imagesizes="100vw" fetchpriority="high">\n`,
   body: r => `
 <section class="hero"><div class="hero__bg">${pic(r, 'hero-valgomasis', 'Valgomasis žalsvomis sienomis: medinis stalas, kėdės ir medinė komoda', { sizes: '100vw', lazy: false, high: true })}</div>
@@ -166,7 +166,7 @@ pages.push(page({
 
 <section class="section section--line" id="procesas"><div class="wrap">${h('', 'Užsakymo eiga', '<a class="link-arrow" href="procesas.html">Kaip pasiruošti konsultacijai</a>')}${stepsHTML('h3')}</div></section>
 
-<section class="cta cta--h"><div class="wrap cta__in"><div><h2 class="h2">Planuojate užsakyti baldus?</h2><p>Aprašykite, kokių baldų norite, ir pridėkite nuotraukų arba apytikslius matmenis. Jei patogiau, paskambinkite.</p></div><div class="acts"><a class="btn" href="uzklausa.html">Gauti pasiūlymą</a><a class="lnk" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a></div></div></section>` }));
+<section class="cta cta--h"><div class="wrap cta__in"><div><h2 class="h2">Planuojate užsakyti baldus?</h2><p>Aprašykite, kokių baldų norite, ir pridėkite nuotrauką arba apytikslius matmenis. Jei patogiau, paskambinkite.</p></div><div class="acts"><a class="btn" href="uzklausa.html">Gauti pasiūlymą</a><a class="lnk" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a></div></div></section>` }));
 
 /* ---------- Baldų grupės ---------- */
 for (const c of CATEGORIES) {
