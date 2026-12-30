@@ -136,7 +136,7 @@ pages.push(page({
 </section>
 
 <section class="section" id="paslaugos"><div class="wrap">${h('', 'Ką gaminame', 'Baldus pritaikome nišoms, nuožulnioms luboms ir kitoms vietoms, kurioms netinka standartiniai matmenys.')}
-  <div class="cat">${CATEGORIES.map((c, i) => { const [n, alt, pos] = c.home; return `<a href="baldai/${c.id}.html" class="cat__a cat__a--${i + 1}"><span class="cat__i">${pic(r, n, alt, { sizes: i < 2 ? '(max-width: 700px) 92vw, 55vw' : '(max-width: 700px) 46vw, 38vw', pos })}</span><span class="cat__t"><h3>${c.nav}</h3>${ico('arrow')}</span><span class="cat__d">${esc(c.types.slice(0, 3).map((t, k) => (k ? lc(t[1]) : t[1])).join(', '))}</span></a>`; }).join('')}</div>
+  <div class="cat">${CATEGORIES.map((c, i) => { const [n, alt, pos] = c.home; return `<a href="baldai/${c.id}.html" class="cat__a cat__a--${i + 1}"><span class="cat__i">${pic(r, n, alt, { sizes: i < 2 ? '(max-width: 700px) 92vw, 55vw' : '(max-width: 700px) 46vw, 38vw', pos })}</span><div class="cat__t"><h3>${c.nav}</h3>${ico('arrow')}</div><span class="cat__d">${esc(c.types.slice(0, 3).map((t, k) => (k ? lc(t[1]) : t[1])).join(', '))}</span></a>`; }).join('')}</div>
 </div></section>
 
 <section class="section section--t" id="darbai"><div class="wrap">${h('', 'Projektų pavyzdžiai', '<a class="link-arrow" href="projektai.html">Visi projektai</a>')}
@@ -258,14 +258,15 @@ pages.push(page({
   path: 'uzklausa.html', band: false, title: 'Gauti pasiūlymą | Ąžuolo Baldai', desc: 'Nurodykite, kokių baldų reikia, ir pridėkite nuotrauką, eskizą ar brėžinį. Pradžiai pakanka apytikslių matmenų.', scripts: ['uzklausa.js'],
   body: r => `<div class="wrap uz"><div class="uz__s"><h1 class="h1">Gaukite pasiūlymą</h1><p class="lead">Įrašykite vardą ir telefoną arba el. paštą. Kiti laukai neprivalomi, bet padės tiksliau įvertinti kainą.</p><div data-summary data-testid="summary"></div><p class="alt">Taip pat galite paskambinti: <a href="tel:${SITE.phoneHref}">${SITE.phone}</a></p></div>
 <form class="form" novalidate data-form data-testid="contact-form"><p class="demo-n" data-demo><strong>Demonstracinė forma.</strong> Užklausos niekam nesiunčiamos.</p>
+  <div class="form__grid">
+  ${fld('vardas', 'Vardas', '<input id="vardas" name="vardas" autocomplete="name" maxlength="100" required>', '', 'field--full')}
+  ${fld('telefonas', 'Telefono numeris', '<input id="telefonas" name="telefonas" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" aria-describedby="kont-h">')}${fld('pastas', 'El. paštas', '<input id="pastas" name="pastas" type="email" inputmode="email" autocomplete="email" maxlength="150" aria-describedby="kont-h">')}
+  <p class="hint field--full" id="kont-h">Nurodykite telefoną arba el. paštą.</p></div>
   <fieldset><legend>Kokių baldų reikia? <span class="muted">(galima pasirinkti kelis)</span></legend><div class="seg" data-types>${CATEGORIES.map(c => `<label><input type="checkbox" name="tipai[]" value="${c.id}"><span>${c.nav}</span></label>`).join('')}<label><input type="checkbox" name="tipai[]" value="kita"><span>Kita</span></label></div><div class="seg seg--sub" data-sub hidden></div></fieldset>
   <div class="form__grid">${fld('matmenys', `Apytiksliai matmenys ${opt}`, '<input id="matmenys" name="matmenys" maxlength="200" placeholder="Pvz., niša 240 × 265 cm">')}${fld('biudzetas', `Biudžetas ${opt}`, '<select id="biudzetas" name="biudzetas"><option value="">Dar nežinau</option><option value="iki-1000">Iki 1 000 €</option><option value="1000-3000">1 000–3 000 €</option><option value="3000-7000">3 000–7 000 €</option><option value="virs-7000">Daugiau nei 7 000 €</option></select>')}
   ${fld('zinute', `Papildoma informacija ${opt}`, '<textarea id="zinute" name="zinute" rows="4" maxlength="3000"></textarea>', '', 'field--full')}
   ${fld('failai', `Nuotraukos, eskizai ar brėžiniai ${opt}`, `<div class="upload"><input id="failai" name="failai[]" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="failai-h">${ico('upload')}<span aria-hidden="true">Pasirinkti failus</span></div><ul class="fl" data-files></ul>`, 'JPG, PNG arba PDF. Iki 5 failų, kiekvienas iki 10 MB', 'field--full')}
-  ${fld('laikas', `Kada reikia baldų? ${opt}`, '<input id="laikas" name="laikas" maxlength="100" placeholder="Pvz., iki rugsėjo">', '', 'field--full')}
-  ${fld('vardas', 'Vardas', '<input id="vardas" name="vardas" autocomplete="name" maxlength="100" required>', '', 'field--full')}
-  ${fld('telefonas', 'Telefono numeris', '<input id="telefonas" name="telefonas" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" aria-describedby="kont-h">')}${fld('pastas', 'El. paštas', '<input id="pastas" name="pastas" type="email" inputmode="email" autocomplete="email" maxlength="150" aria-describedby="kont-h">')}
-  <p class="hint field--full" id="kont-h">Nurodykite telefoną arba el. paštą.</p></div>
+  ${fld('laikas', `Kada reikia baldų? ${opt}`, '<input id="laikas" name="laikas" maxlength="100" placeholder="Pvz., iki rugsėjo">', '', 'field--full')}</div>
   <div class="hp" aria-hidden="true"><label for="website">Svetainė</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="field" data-f="sutikimas"><label class="check"><input type="checkbox" id="sutikimas" name="sutikimas" value="1" data-testid="consent" required><span>Sutinku, kad mano duomenys būtų naudojami atsakyti į šią užklausą. <a href="privatumas.html">Privatumo politika</a></span></label><p class="err" id="sutikimas-e" data-testid="form-error" hidden></p></div>
   <button class="btn btn--block" type="submit">Siųsti užklausą</button><div class="res" data-result role="alert" tabindex="-1" hidden></div></form></div>` }));

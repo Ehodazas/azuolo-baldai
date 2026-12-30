@@ -13,7 +13,7 @@ export const SITE = {
 export const CATEGORIES = [
   {
     top: ['virtuve-a2', 'Virtuvė su medžio rašto apatinėmis spintelėmis po plačiu langu', '50% 70%'],
-    home: ['virtuve-a1', 'Virtuvė su šviesiais medžio rašto fasadais ir sala, apšviestas cokolis', '50% 62%'],
+    home: ['virtuve-a2', 'Virtuvė su medžio rašto apatinėmis spintelėmis po plačiu langu', '50% 70%'],
     id: 'virtuves', nav: 'Virtuvės', title: 'Virtuvės baldai pagal užsakymą', one: 'Virtuvė', seo: 'Virtuvės baldai pagal užsakymą',
     hero: 'virtuve-b1', pos: '50% 55%',
     lead: 'Projektuojame ir gaminame visas virtuves, atskirus fasadus, stalviršius ir salas. Išplanavimą deriname prie patalpos ir buitinės technikos.',
@@ -55,8 +55,8 @@ export const CATEGORIES = [
     ],
   },
   {
-    top: ['detale-stalvirsis', 'Ąžuolo stalviršis iš arti, ant jo lėkštės ir kriaušės', '50% 60%'],
-    home: ['stalas-b1', 'Valgomojo stalas šviesiu stalviršiu ir medinėmis kojomis, aplink pilkos kėdės', '50% 45%'],
+    top: ['stalas-b3', 'Valgomojo stalas su kėdėmis, šalia komoda ir atvira lentyna', '50% 58%'],
+    home: ['stalas-b3', 'Valgomojo stalas su kėdėmis, šalia komoda ir atvira lentyna', '50% 82%'],
     id: 'stalai', nav: 'Stalai', title: 'Stalai pagal užsakymą', one: 'Stalas', seo: 'Stalai pagal užsakymą',
     hero: 'stalas-a1', pos: '40% 60%',
     lead: 'Gaminame valgomojo, rašomuosius ir kavos stalus. Matmenis ir formą pritaikome patalpai ir žmonių skaičiui.',

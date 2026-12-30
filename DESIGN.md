@@ -100,6 +100,8 @@ Peržiūrėta 1366 px pločiu (tą pačią dieną). Room & Board (https://www.ro
 
 **Nuotraukos:** penkių per šiltų interjerų sotis sumažinta (`TONE`, `src/images.mjs`); medienos pavyzdžiai nekeisti.
 
+**Nepriklausomas auditas (qa-reviewer, 2026-12-30): 7,8/10, blokuojančių nėra.** Pataisyta: konfigūratorius mažame nešiojamajame ir telefone, stalų puslapio nuotrauka, kontaktai formos pradžioje, kategorijų nuotraukos nebesikartoja su projektų kortelėmis (išskyrus lentyną ir lovą – kitų nuotraukų nėra), brėžinio užrašai telefone, skirtukų kraštas, 44 px plotai, HTML struktūra, nebenaudojamas CSS. Atmesta: metalinis rėmas iš šono matomas kaip linija – brėžinys teisingas. Lieka: medienos pavyzdžių spalva (reikia tikrų pavyzdžių), ilgo stalo sutvirtinimas (tvirtina gamintojas).
+
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
 |---|---|---|
