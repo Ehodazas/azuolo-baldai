@@ -173,3 +173,4 @@ legend output,.rng output{font-family:var(--serif);font-size:1.25rem;color:var(-
 .section:not(.section--alt)+.band-w{padding-top:0}.cfgp main{padding-bottom:88px}.pcard h3,.nx strong{text-wrap:balance}
 .boards .bd,.boards article:nth-child(n+4) .bd{height:120px}
 code{font:inherit;font-weight:600}output{font-weight:400}
+.lnk{padding-block:0}.contact__list a{min-height:44px}.alt a{display:inline-flex;align-items:center;min-height:44px}.crumb a{min-width:44px}.range-scale{font-size:.875rem}.seg small{font-size:.875rem}

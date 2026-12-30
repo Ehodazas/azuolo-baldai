@@ -52,8 +52,8 @@
   },
   "preview": {
     "build": "npm run build",
-    "serve": "node scripts/serve.mjs . 4173",
-    "url": "http://127.0.0.1:4173"
+    "serve": "node scripts/serve.mjs . 4181",
+    "url": "http://127.0.0.1:4181"
   },
   "lighthouseMin": {
     "performance": 90,

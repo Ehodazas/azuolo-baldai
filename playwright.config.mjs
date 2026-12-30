@@ -20,7 +20,7 @@ export default defineConfig({
   projects: [
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
-    ...(process.env.WEBKIT ? [{ name: 'webkit', use: { ...devices['iPhone 14'] } }] : []),
+    { name: 'webkit', use: { ...devices['iPhone 14'] } },
   ],
   webServer: process.env.BASE_URL ? undefined : { command: 'npm run dev', url: baseURL, reuseExistingServer: true, timeout: 60_000 },
 });
