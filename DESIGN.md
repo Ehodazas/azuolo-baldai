@@ -118,6 +118,33 @@ Nuotraukos: penkioms grupėms parinkti nauji Unsplash kadrai (`src/photos/SALTIN
 
 **Antras nepriklausomas auditas (qa-reviewer): 7,6/10, 1 blokuojanti klaida.** Pataisyta: projektų kortelės pasiekiamos klaviatūra (`display:contents` nuoroda buvo nefokusuojama; pridėtas testas), stalų nuotrauka, dvi to paties stalo versijos užklausoje, uosio pavyzdys (Poly Haven, CC0), tamsios virtuvės kadras, „Atgal“ ir filtrai, 320×568 ir 1366×650 konfigūratorius, skirtukai planšetėje, pastaba stalams nuo 240 cm, 14 kalbos pataisų. Neperimta: galininkas kategorijose (savininko sprendimas), eigos ikonėlės (savininko prašymas). Lieka: beržo pavyzdys oranžinis (patikimo laisvo šaltinio nerasta).
 
+## „Apie mus“ etapas 2026-12-30 (šaka `v1-apie`, žyma `v1-pries-apie`)
+Peržiūrėta naršyklėje 1366 px pločiu (tekstas, antraščių dydžiai, vaizdas). Telefono pločiu konkurentai neperžiūrėti.
+| Svetainė | Matyta | Sprendimas pas mus |
+|---|---|---|
+| Estuba | 174 ž. (su poraštės duomenimis), H1 48 px, medžiagų sąrašas, abstraktūs sakiniai; pirmas ekranas kraunantis tuščias | Konkretūs veiksmažodžiai; turinys matomas iškart |
+| Woodiamo | 323 ž., „Mūsų istorija“, „Mūsų vertybės“, tekstas ir nuotrauka greta | Tekstas greta nuotraukos; istorijos nekuriame, nes duomenų nėra |
+| Taubaldis | ~357 ž. su meniu, veikla, medžiagos, 18 mėn. garantija | Pirmas sakinys pasako veiklą; garantija – klausimas būsimam klientui |
+| Sapelli | 109 ž., „Gaminame baldus namams, biurams ir parduotuvėms“ | „Kam gaminame baldus“ su naudininku |
+| deVOL | 170 ž., 1351×500 dirbančio staliaus nuotrauka, H1 24 px | Didelė gamybos nuotrauka iškart po antrašte |
+| Curtis | 688 ž., penkių rodiklių juosta tamsiame bloke | Keturi rodikliai šviesioje eilutėje su linijomis |
+| Evolution (pradžia) | Eilutės su plona linija: pavadinimas kairėje, tekstas dešinėje; pasislinkusios nuotraukos | Gamybos kompetencijos eilutėmis, dvi persidengiančios nuotraukos |
+| D'Fine | 278 ž., daug reklaminių būdvardžių | Jų vengiame |
+
+Rodikliai ir komandos aprašymas – `ABOUT` faile `src/data.mjs`. Laukas `demo: true` pats rodo pastabą „Skaičiai pavyzdiniai“; įrašius tikrus duomenis ir ištrynus lauką pastaba dingsta.
+
+| Judesys | Kur | Kodėl |
+|---|---|---|
+| Atsivėrimas iš vidurio 1,1 s | Viršutinė nuotrauka | Vienintelis įkėlimo momentas; nuotrauka matoma nuo pradžios |
+| Skaičiavimas 0,4–1,1 s, vieną kartą | Rodikliai | Atkreipia dėmesį; HTML jau įrašyta galutinė reikšmė |
+| Atidengimas iš apačios | Staklių nuotrauka | Pagal slinktį |
+| Lėtas poslinkis | Maža nuotrauka | Gylis; tik nuotrauka, ne tekstas |
+| Brėžiamos linijos | Kompetencijos | Eiliškumas |
+| Atidengimas iš šono | Komandos ir pradžios nuotrauka | Kita kryptis nei gamyboje |
+| Nusipiešiančios ikonėlės | Klientų grupės | Smulkus akcentas |
+
+Atmesta: istorijos laiko juosta (nėra duomenų, būtų išgalvota); GSAP (viską atlieka CSS `animation-timeline`; kur nepalaikoma, turinys tiesiog matomas).
+
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
 |---|---|---|
@@ -137,6 +164,7 @@ Nuotraukos: penkioms grupėms parinkti nauji Unsplash kadrai (`src/photos/SALTIN
 |---|---|---|
 | Navigacija | „Baldai“ sąrašas, meniu telefone, seni adresai nukreipiami | @navigation |
 | Pradžia | Stalo skaičiuoklė ir greita kortelė perduoda pasirinkimus | @home |
+| Apie mus | Rodikliai su pavyzdinių duomenų žyma, nuorodos, judesys | @about |
 | Projektai | Filtrai adrese, nuotraukų langas, 9 puslapiai | @filters, @gallery |
 | Medžiagos | 4 rūšių biblioteka: didinimas, išsaugojimas, perkėlimas į konfigūratorių | @wood |
 | Konfigūratorius | 7 parametrai, kaina, vietos, kambario patikra | @calculator, unit |

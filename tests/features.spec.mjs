@@ -79,6 +79,16 @@ test.describe('konfigūratorius @calculator', () => {
   test('sugadinta nuoroda atveria numatytąjį stalą', async ({ page }) => { await page.goto('stalo-konfiguratorius.html#zzz.<img>'); await expect(page.getByTestId('price')).toHaveText('1 350 €'); });
 });
 
+test.describe('apie mus @about', () => {
+  test('meniu, rodikliai ir pavyzdinių duomenų žyma', async ({ page }, i) => {
+    await page.goto('./'); if (i.project.name === 'desktop') await page.locator('.nav__links').getByRole('link', { name: 'Apie mus' }).click(); else await page.getByRole('link', { name: 'Daugiau apie mus' }).click();
+    await expect(page).toHaveURL(/apie\.html/); await expect(page.locator('h1')).toHaveText('Apie mus'); await page.locator('.stats--l').scrollIntoViewIfNeeded(); await expect(page.locator('.stats--l dd')).toHaveText(['12+', '350+', '8', '5']); await expect(page.locator('.ap__s')).toContainText('Skaičiai pavyzdiniai'); await expect(page.locator('.ap__k')).toContainText('ne mūsų darbuotojai');
+    await page.locator('.cta').getByRole('link', { name: 'Gauti pasiūlymą' }).click(); await expect(page).toHaveURL(/uzklausa/);
+  });
+  test('be judesio skaičiai ir nuotraukos matomi iškart', async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('apie.html'); expect(await page.locator('.stats--l dd').allInnerTexts()).toEqual(['12+', '350+', '8', '5']); expect(await page.locator('main picture').evaluateAll(l => l.filter(p => getComputedStyle(p).clipPath !== 'none').length)).toBe(0); });
+  test('nuslinkus iki skilties nuotraukos visiškai atidengtos', async ({ page }) => { await page.goto('apie.html'); for (const s of ['.ap__p1', '.ap__ki']) { await page.locator(s).evaluate(e => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(150); expect(await page.locator(`${s} picture`).evaluate(p => { const c = getComputedStyle(p).clipPath; return c === 'none' || /^inset\((0(px|%)? ?)+\)$/.test(c); }), s).toBe(true); } });
+});
+
 test.describe('įkėlimo būsenos @loading', () => {
   const slowJs = page => page.route('**/js/*.js*', async r => { await new Promise(x => setTimeout(x, 700)); await r.continue(); });
   const watch = page => page.addInitScript(() => { window.__seen = []; const f = () => { document.querySelectorAll('[data-price],[data-my],.my-0,.pcard').forEach(e => { if (e.offsetParent && getComputedStyle(e).visibility === 'visible') { const t = e.matches('.pcard') ? 'kortelė:' + e.dataset.cat : e.innerText.trim(); if (!window.__seen.includes(t)) window.__seen.push(t); } }); requestAnimationFrame(f); }; f(); });
@@ -134,8 +144,8 @@ test.describe('judesys @motion', () => {
 });
 
 test.describe('pločiai @layout', () => {
-  const P = ['', 'projektai.html', 'mediena.html', 'stalo-konfiguratorius.html', 'uzklausa.html', 'baldai/stalai.html', 'projektai/istraukiamas-stalas.html', 'mano-projektas.html', 'kainos.html', 'privatumas.html'];
-  for (const w of [320, 390, 768, 1024, 1170, 1366, 1440, 1920]) test(`${w} px: niekas neišlenda, antraštė vienoje eilutėje`, async ({ page }, i) => {
+  const P = ['', 'apie.html', 'projektai.html', 'mediena.html', 'stalo-konfiguratorius.html', 'uzklausa.html', 'baldai/stalai.html', 'projektai/istraukiamas-stalas.html', 'mano-projektas.html', 'kainos.html', 'privatumas.html'];
+  for (const w of [320, 375, 390, 768, 1024, 1170, 1280, 1366, 1440, 1920]) test(`${w} px: niekas neišlenda, antraštė vienoje eilutėje`, async ({ page }, i) => {
     test.skip(i.project.name !== 'desktop', 'pločiai tikrinami vieną kartą'); await seed(page, ['stalas:azuolas.uzapvalintas.240x100.metalines.lakas.nuozulni', 'baldas:stalai']); await page.setViewportSize({ width: w, height: w < 700 ? 780 : 900 });
     for (const p of P) { await page.goto(p || './'); const r = await page.evaluate(() => { const h = document.querySelector('.nav'); const wrapped = [...h.querySelectorAll('a,button')].filter(e => e.offsetParent && e.getBoundingClientRect().height > 60).length; const over = [...h.children].filter(e => e.offsetParent && e.getBoundingClientRect().right > h.getBoundingClientRect().right + 1).length; return [document.documentElement.scrollWidth - document.documentElement.clientWidth, wrapped, over]; }); expect(r, `${p || 'pradžia'} ${w}`).toEqual([0, 0, 0]); }
   });

@@ -18,6 +18,7 @@
     "projektai/lova-azuolo-remu.html",
     "projektai/drabuzine.html",
     "projektai/stalas-ir-suolas.html",
+    "apie.html",
     "mediena.html",
     "stalo-konfiguratorius.html",
     "kainos.html",
@@ -30,6 +31,7 @@
   "requiredFeatures": [
     "@navigation",
     "@home",
+    "@about",
     "@filters",
     "@gallery",
     "@wood",

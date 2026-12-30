@@ -28,3 +28,6 @@ lova-a2 1688383454669-9f5cc5991778
 lova-c1 1780672823770-dc40e2181cdf
 mediena-azuolas Poly Haven oak_veneer_01 (CC0), https://polyhaven.com/a/oak_veneer_01
 mediena-uosis Poly Haven ash_veneer (CC0), https://polyhaven.com/a/ash_veneer
+dirbtuve-cechas 1619759247378-6a73e3ad45f1
+dirbtuve-slifavimas 1561297331-a9c00b9c2c44
+dirbtuve-frezavimas 1544164560-adac3045edb2

@@ -32,6 +32,28 @@
   ],
   "b": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoQABgAPxFysFAsJqSisAgBgCIJYgCdMoACQScIv9pEHwAA3yJA2Fmub+DePBBBIu5wJ2GnSwWXILNGdtC7vauMeRog1MUDMRMqs+zeSnoPpsKTwAzn9/3BTjOdPgFhaV0UbIAA"
  },
+ "dirbtuve-cechas": {
+  "w": 2000,
+  "h": 1333,
+  "ws": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "b": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsABABoJQBOgCKV+ARaCkhAAMl10kX3zDiZX1ggNjZODQ74Yo6d4t8AaiNgfw/bXYQrrvbAOULmskAAAA=="
+ },
+ "dirbtuve-frezavimas": {
+  "w": 1500,
+  "h": 2121,
+  "ws": [
+   480,
+   800,
+   1200,
+   1500
+  ],
+  "b": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABcAPxFysFAsJqSisAgBgCIJZQCw/f/gMPaD+rZ7+dW6kADK5x11wvb5Afs0vaS3hb6RZKBpZRpyNFaCfzrkUff+Y4UblRZNgKYmSLTNGb1zLinpfAQR+OZszKgODKpy9s+ln44S6ubda9dCRg5INEBmUuRPCgaws90u6viKESw9/FVeTLwAAAA="
+ },
  "dirbtuve-matavimas": {
   "w": 1800,
   "h": 1192,
@@ -43,6 +65,17 @@
   ],
   "b": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAsABABoJZACdADddpSYAAD+ayzZL0DIDfIp5nesvb+/VgpUWN/RD5qC2sGjQWrEs0Ll0/f3hpx47Q7STAqFkyBdXIvlqSBhmGv08qgAAA=="
  },
+ "dirbtuve-slifavimas": {
+  "w": 2000,
+  "h": 1333,
+  "ws": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "b": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsABABoJYwCdADH0bNpUQAA/s4FPFAid0Qf4dEXvpLmhXHu03AVKT/zzr9KxNPqmHu5WL3AQLIRW5NABAAA"
+ },
  "dirbtuve-zymejimas": {
   "w": 1800,
   "h": 1200,
@@ -52,7 +85,7 @@
    1200,
    1800
   ],
-  "b": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAsABABoJbACdACZerRXmoAA/t1bhjkbIIVMpT81S6gb25TFFxidVtsEp0ZqzwYo/47dLp6bjQDfivPtnnMnK12VGOP3sS5jMpHh3eYbmzyU0HwAAA=="
+  "b": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsABABoJZACdACZerRXmoAA/t1bhjkbIIVMpRINm6lmM7TMZv+ekQkYPKzvfJnnbl91IcWbGyK+ZyCq7HItDbxzTS2qCx0+GuIr63wbNrAA"
  },
  "drabuzine-a1": {
   "w": 1800,

@@ -38,7 +38,7 @@ const d = DATA[t][id]; return { t, id, title: d.t, detail: d.d, img: d.i, url: d
 export const thumb = i => `${ROOT}img/${i}-480.webp`;
 function sync() {
 const n = memory.length;
-$$('[data-count]').forEach(e => { e.textContent = n; e.classList.toggle('has', n > 0); });
+$$('.cnt').forEach(e => { e.textContent = n; e.classList.toggle('has', n > 0); });
 $$('[data-add]').forEach(b => { const on = memory.includes(b.dataset.add); b.setAttribute('aria-pressed', on); const l = $('[data-label]', b); if (l) l.textContent = on ? 'Išsaugota' : 'Išsaugoti'; });
 document.dispatchEvent(new CustomEvent('ab:projektas'));
 }
@@ -97,6 +97,16 @@ const b = $('.dd__btn', dd), m = $('.dd__menu', dd), items = $$('a', m); const o
 b.addEventListener('click', () => open(m.hidden)); b.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(true, items[0]); } });
 m.addEventListener('keydown', e => { const i = items.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); } });
 dd.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { open(false); b.focus(); } }); document.addEventListener('pointerdown', e => { if (!dd.contains(e.target)) open(false); }); dd.addEventListener('focusout', e => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) open(false); });
+}
+/* ---------- Įmonės skaičiai: priartėjus suskaičiuoja iki HTML jau įrašytos reikšmės ---------- */
+const nums = $$('.stats [data-count]');
+if (nums.length && !calm() && 'IntersectionObserver' in window) {
+const io = new IntersectionObserver(l => l.forEach(e => {
+if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target, to = +el.dataset.count, D = Math.min(1100, 420 + to * 2), t0 = performance.now();
+const tick = t => { const p = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); else el.textContent = to; };
+requestAnimationFrame(tick); setTimeout(() => { el.textContent = to; }, D + 400);
+}), { threshold: .6 });
+nums.forEach(n => io.observe(n));
 }
 /* ---------- Galerijos filtras ---------- */
 const flt = $('[data-filter]');

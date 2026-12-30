@@ -256,3 +256,32 @@ export const FAQ = [
   ['Nuo ko priklauso kaina?', 'Nuo baldo dydžio, medžiagų, furnitūros ir montavimo sudėtingumo. <a class="lnk" href="kainos.html">Pavyzdinės kainos</a>'],
   ['Ar reikia tikslių matmenų?', 'Pirmai konsultacijai pakanka apytikslių. Tiksliai išmatuojame prieš projektavimą.'],
 ];
+
+// „Apie mus“. Viskas, kas pažymėta demo: true, yra PAVYZDYS: pritaikant svetainę įmonei keiskite reikšmę ir ištrinkite „demo“.
+// Kol yra bent vienas demo rodiklis, svetainė pati rodo pastabą „Skaičiai pavyzdiniai“.
+export const ABOUT = {
+  lead: '„Ąžuolo Baldai“ – individualių baldų gamybos įmonė Kaune. Projektuojame, gaminame ir montuojame baldus pagal patalpos matmenis ir kliento poreikius.',
+  text: ['Gaminame virtuves, spintas ir drabužines, stalus, svetainės ir miegamojo baldus.', 'Individualiai gaminamas baldas išnaudoja nišą, palėpę ar kitą vietą, kuriai netinka standartiniai matmenys. Medžiagas, furnitūrą ir vidaus išdėstymą pasirenkate patys, o visus sprendimus suderiname prieš gamybą.'],
+  home: '„Ąžuolo Baldai“ – individualių baldų gamybos įmonė Kaune. Projektuojame, gaminame ir montuojame virtuves, spintas, stalus ir kitus baldus. Dirbame su privačiais klientais, interjero dizaineriais ir verslu. Matmenis, medžiagas ir furnitūrą suderiname prieš pradėdami gaminti.',
+  stats: [
+    { n: 12, plus: true, label: 'metų patirties', demo: true, home: true },
+    { n: 350, plus: true, label: 'įgyvendintų projektų', demo: true, home: true },
+    { n: 8, label: 'komandos nariai', demo: true, home: true },
+    { n: 5, label: 'baldų kategorijos' },
+  ],
+  work: [
+    ['Projektavimas', 'Pagal patalpos matmenis parengiame brėžinius ir suderiname juos su jumis.'],
+    ['Medžiagų parinkimas', 'Padedame išsirinkti medieną, plokštes ir furnitūrą pagal baldo paskirtį ir biudžetą.'],
+    ['Gamyba', 'Pjauname, frezuojame ir surenkame baldų dalis pagal patvirtintą projektą.'],
+    ['Apdaila', 'Šlifuojame paviršius ir padengiame juos alyva, laku arba dažais.'],
+    ['Pristatymas ir montavimas', 'Atvežame baldus, sumontuojame ir sureguliuojame duris bei stalčius.'],
+  ],
+  team: 'Prie kiekvieno užsakymo dirba klientų konsultantas, baldų projektuotojas, staliai ir montuotojai. Matmenis, medžiagas ir terminus jie derina tarpusavyje.',
+  roles: [['Konsultavimas', 'Poreikiai, medžiagos ir biudžetas'], ['Projektavimas', 'Brėžiniai ir sąmata'], ['Gamyba', 'Detalės, surinkimas ir apdaila'], ['Montavimas', 'Pristatymas ir sureguliavimas']],
+  clients: [
+    ['namas', 'Privatiems klientams', 'Baldai butams, namams ir sodyboms.'],
+    ['dizainas', 'Interjero dizaineriams', 'Gamyba pagal parengtus interjero projektus ir brėžinius.'],
+    ['verslas', 'Verslui', 'Baldai biurams, parduotuvėms ir kavinėms.'],
+    ['statyba', 'Statybų ir įrengimo įmonėms', 'Baldai naujai įrengiamiems butams ir namams.'],
+  ],
+};

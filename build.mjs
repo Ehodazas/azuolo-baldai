@@ -5,7 +5,7 @@ import { dirname } from 'node:path';
 import * as D from './src/data.mjs';
 import * as T from './src/client/stalas.js';
 import { boardSVG } from './src/boards.mjs';
-const { SITE, CATEGORIES, PROJECTS, WOODS, FINISHES, BOARDS, STEPS, PREPARE, FACTORS, CARE, FAQ } = D;
+const { SITE, CATEGORIES, PROJECTS, WOODS, FINISHES, BOARDS, STEPS, PREPARE, FACTORS, CARE, FAQ, ABOUT } = D;
 const BASE = process.env.BASE_PATH || '/azuolo-baldai/'; const URL_ = process.env.SITE_URL || SITE.url;
 const IMG = JSON.parse(readFileSync('src/images.json', 'utf8')); const V = Date.now().toString(36);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -36,10 +36,16 @@ const LINE = {
   nuotrauka: '<path d="M4 9.500h6L12.500 6h7L22 9.500h6V25H4z"/><circle cx="16" cy="17" r="4.500"/>',
   matmenys: '<path d="M3 12h26v9H3zM7.500 12v4M12 12v5.500M16.500 12v4M21 12v5.500M25.500 12v4"/>',
   pavyzdys: '<path d="M8 4h16v24l-8-6-8 6zM12 10h8M12 14h5"/>',
+  namas: '<path d="M4 15.500 16 5l12 10.500M7.500 13v14h17V13M13 27v-8h6v8"/>',
+  dizainas: '<path d="M5 27 7 20.500 22.500 5l4.500 4.500L11.500 25 5 27zM19.500 8l4.500 4.500M17 27h10"/>',
+  verslas: '<path d="M4 12 6.500 5h19L28 12M4 12c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M6.500 16v11h19V16M12 27v-7h8v7"/>',
+  statyba: '<path d="M5 28V9h11v19M16 28V15h11v13M3 28h26M9 13.500h3M9 18h3M9 22.500h3M20 19h3M20 23.500h3"/>',
   terminas: '<path d="M4 7h24v20H4zM4 13h24M10 4v5M22 4v5M12.500 20l2.500 2.500 5-5"/>',
 };
 const line = n => `<svg class="li" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${LINE[n]}</svg>`;
 const STEP_I = ['pokalbis', 'matavimas', 'projektas', 'gamyba', 'montavimas'], PREP_I = ['nuotrauka', 'matmenys', 'pavyzdys', 'terminas'];
+const drawn = n => line(n).replace('class="li"', 'class="li li--d"').replace(/<path /g, '<path pathLength="1" ');
+const stats = (l, cls, foto = '') => `<dl class="stats ${cls}">${l.map(x => `<div><dt>${x.label}</dt><dd><span data-count="${x.n}">${x.n}</span>${x.plus ? '+' : ''}</dd></div>`).join('')}</dl>${l.some(x => x.demo) ? `<p class="illus stats__n"><strong>Skaičiai pavyzdiniai</strong>${foto || ', nes svetainė demonstracinė'}.</p>` : ''}`;
 const stepsHTML = lvl => `<ol class="flow">${STEPS.map(([t, d], i) => `<li>${line(STEP_I[i])}<div><${lvl}><span class="flow__n">${i + 1}.</span> ${t}</${lvl}><p>${d}</p></div></li>`).join('')}</ol>`;
 const logo = `<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="17" cy="17" r="15.500" stroke-width="1.500"/><circle cx="17" cy="17" r="10.500" stroke-width="1.400"/><circle cx="17" cy="17" r="6" stroke-width="1.300"/><path d="M17 11v12" stroke-width="1.300"/></svg>`;
 
@@ -48,7 +54,7 @@ function pic(r, name, alt, { sizes = '100vw', pos = '', lazy = true, high = fals
   return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${m.ws.map(w => `${r}img/${name}-${w}.avif ${w}w`).join(', ')}" sizes="${sizes}"><img src="${r}img/${name}.webp" width="${m.w}" height="${m.h}" alt="${esc(alt)}" style="background-image:url(${m.b})${pos ? `;object-position:${pos};background-position:${pos}` : ''}"${high ? ' fetchpriority="high"' : ''}${lazy ? ' loading="lazy"' : ''} decoding="async"${attrs}></picture>`;
 }
 const save = (key, name, cls = '') => `<button class="save ${cls}" type="button" data-add="${key}" aria-pressed="false" aria-label="Išsaugoti: ${esc(name)}">${ico('mark')}<span data-label>Išsaugoti</span></button>`;
-const NAV = [['projektai.html', 'Projektai'], ['mediena.html', 'Medžiagos'], ['kainos.html', 'Kainos'], ['index.html#kontaktai', 'Kontaktai']];
+const NAV = [['projektai.html', 'Projektai'], ['mediena.html', 'Medžiagos'], ['kainos.html', 'Kainos'], ['apie.html', 'Apie mus'], ['index.html#kontaktai', 'Kontaktai']];
 const illus = (t = 'Nuotraukos iliustracinės, ne mūsų atlikti darbai.') => `<p class="illus">${t}</p>`;
 const heroAlt = c => PROJECTS.flatMap(p => p.images).find(i => i[0] === c.hero)[1];
 
@@ -95,13 +101,13 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
 </div></dialog>
 <main id="turinys" tabindex="-1">
 ${body(r)}
-${band ? `<section class="cta"><div class="wrap cta__in"><div><h2 class="h3">Reikia baldų pagal matmenis?</h2><p>Atsiųskite matmenis, nuotrauką arba eskizą ir gaukite pasiūlymą.</p></div><div class="acts"><a class="btn" href="${r}uzklausa.html">Gauti pasiūlymą</a><a class="btn btn--ghost" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a></div></div></section>` : ''}
+${band ? `<section class="cta"><div class="wrap cta__in"><div><h2 class="h3">${band.t || 'Reikia baldų pagal matmenis?'}</h2><p>Atsiųskite matmenis, nuotrauką arba eskizą ir gaukite pasiūlymą.</p></div><div class="acts"><a class="btn" href="${r}uzklausa.html">Gauti pasiūlymą</a>${band.t ? `<a class="btn btn--ghost" href="${r}projektai.html">Peržiūrėti projektus</a>` : `<a class="btn btn--ghost" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a>`}</div></div></section>` : ''}
 </main>
 <footer class="footer"><div class="wrap">
   <div class="footer__top">
     <div class="footer__brand"><span class="logo logo--light">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></span><p>Individualių baldų projektavimas ir gamyba Kaune.</p></div>
     <div class="footer__col"><h2>Baldai</h2>${cats.map(c => `<a href="${c.u}">${c.nav}</a>`).join('')}</div>
-    <div class="footer__col"><h2>Informacija</h2><a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
+    <div class="footer__col"><h2>Informacija</h2><a href="${r}apie.html">Apie mus</a><a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
     <div class="footer__col"><h2>Kontaktai</h2><a href="tel:${SITE.phoneHref}">${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a><span>${SITE.address}</span><span>${SITE.hours}</span></div>
   </div>
   <div class="footer__bottom"><p><strong>Demonstracinė svetainė.</strong> Kontaktai ir kainos pavyzdiniai, nuotraukos iliustracinės.</p><a href="${r}privatumas.html">Privatumo politika</a></div>
@@ -143,6 +149,8 @@ pages.push(page({
 <section class="section section--t" id="darbai"><div class="wrap">${h('', 'Projektų pavyzdžiai', '<a class="link-arrow" href="projektai.html">Visi projektai</a>')}
   <div class="strip" tabindex="0" role="group" aria-label="Projektų pavyzdžiai">${[PROJECTS[8], PROJECTS[5], PROJECTS[7]].map(p => pcard(r, p, '(max-width: 700px) 78vw, 42vw')).join('')}</div>${illus()}
 </div></section>
+
+<section class="section section--t" id="apie"><div class="wrap ab"><div class="ab__t"><h2 class="h2">Apie mus</h2><p>${ABOUT.home}</p>${stats(ABOUT.stats.filter(x => x.home), 'stats--s', ', nuotrauka iliustracinė')}<a class="link-arrow" href="apie.html">Daugiau apie mus</a></div><figure class="ab__i wipe-l">${pic(r, 'dirbtuve-cechas', 'Šviesus baldų gamybos cechas: prie staklių ir darbastalių dirba du žmonės', { sizes: '(max-width: 900px) 92vw, 54vw', pos: '60% 60%' })}</figure></div></section>
 
 <section class="section section--alt" id="skaiciuokle"><div class="wrap calc" data-calc>
   <div class="calc__v"><svg ${viewBox} role="img" aria-label="Stalo vaizdas pagal pasirinktus matmenis" style="--wt:#b08a5e" data-plan>${T.viewSVG(T.DEFAULT)}</svg></div>
@@ -204,6 +212,18 @@ PROJECTS.forEach((p, i) => {
     body: r => `<article data-zoom-group>${body(r)}</article>
 <nav class="wrap nx" aria-label="Kitas projektas"><a href="${next.slug}.html" data-vt><span class="nx__i">${pic(r, next.images[0][0], '', { sizes: '200px', pos: next.images[0][2] })}</span><span><small>Kitas projektas</small><strong>${esc(next.title)}</strong></span>${ico('arrow')}</a></nav>` }));
 });
+
+/* ---------- Apie mus ---------- */
+pages.push(page({
+  path: 'apie.html', band: { t: 'Planuojate užsakyti baldus?' }, title: 'Apie mus – baldų gamyba Kaune | Ąžuolo Baldai', desc: 'Individualių baldų gamybos įmonė Kaune: projektavimas, medžiagų parinkimas, gamyba, apdaila ir montavimas. Komanda ir klientai.',
+  body: r => `${ph('', 'Apie mus', ABOUT.lead)}
+<div class="wrap"><figure class="ap__h">${pic(r, 'dirbtuve-slifavimas', 'Meistras šlifuokliu lygina šviesios medienos paviršių', { sizes: '(max-width: 1360px) 92vw, 1232px', pos: '40% 48%', lazy: false, high: true })}</figure>
+<div class="ap__in"><p class="ap__b">${ABOUT.text[0]}</p><div><p>${ABOUT.text[1]}</p><a class="link-arrow" href="projektai.html">Projektų pavyzdžiai</a></div></div></div>
+<section class="wrap ap__s" aria-labelledby="ap-s"><h2 class="vh" id="ap-s">Įmonė skaičiais</h2>${stats(ABOUT.stats, 'stats--l')}</section>
+<section class="section section--alt"><div class="wrap ap__g"><div class="ap__p"><figure class="ap__p1 wipe-u">${pic(r, 'dirbtuve-frezavimas', 'Stalius frezuoja detalę, aplink skraido smulkios drožlės', { sizes: '(max-width: 900px) 62vw, 34vw', pos: '50% 60%' })}</figure><figure class="ap__p2">${pic(r, 'dirbtuve-zymejimas', 'Rankos pieštuku žymi medinę detalę', { sizes: '(max-width: 900px) 44vw, 20vw', pos: '46% 50%' })}</figure></div>
+<div><h2 class="h2">Nuo brėžinio iki montavimo</h2><dl class="ap__w">${ABOUT.work.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><div class="acts"><a class="link-arrow" href="procesas.html">Užsakymo eiga</a><a class="link-arrow" href="mediena.html">Medžiagos ir apdaila</a></div></div></div></section>
+<section class="ap__k"><figure class="ap__ki wipe-l">${pic(r, 'dirbtuve-cechas', 'Šviesus baldų gamybos cechas: prie staklių ir darbastalių dirba du žmonės', { sizes: '(max-width: 900px) 100vw, 60vw', pos: '62% 60%' })}</figure><div class="ap__kt"><h2 class="h2">Komanda</h2><p>${ABOUT.team}</p><dl>${ABOUT.roles.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="illus">Komandos aprašymas pavyzdinis. Nuotraukos iliustracinės, jose ne mūsų darbuotojai.</p></div></section>
+<section class="section"><div class="wrap"><h2 class="h2">Kam gaminame baldus</h2><ul class="ap__c">${ABOUT.clients.map(([i, t, d]) => `<li>${drawn(i)}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>` }));
 
 /* ---------- Mediena ---------- */
 pages.push(page({
