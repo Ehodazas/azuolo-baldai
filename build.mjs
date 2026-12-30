@@ -108,9 +108,9 @@ const hm = IMG['hero-valgomasis'];
 pages.push(page({
   path: 'index.html', cls: 'home', band: false, title: 'Mediniai baldai pagal matmenis Kaune | Ąžuolo Baldai', desc: 'Stalai, virtuvės, spintos, lentynos ir lovos pagal jūsų namų matmenis. Susidėliokite stalą, palyginkite medieną ir gaukite pasiūlymą.',
   head: `<script>(function(m,h){h=location.hash.slice(1);if(m[h])location.replace(m[h]);else if(h.indexOf('f-')===0)location.replace('projektai.html');else if(h.indexOf('u-')===0)location.replace('uzklausa.html')})({darbai:'projektai.html',kainos:'kainos.html',skaiciuokle:'stalo-konfiguratorius.html',pavyzdziai:'mediena.html'})</script>
-<link rel="preload" as="image" type="image/avif" imagesrcset="${hm.ws.map(w => `img/hero-valgomasis-${w}.avif ${w}w`).join(', ')}" imagesizes="(max-width: 700px) 175vw, 100vw" fetchpriority="high">\n`,
+<link rel="preload" as="image" type="image/avif" imagesrcset="${hm.ws.map(w => `img/hero-valgomasis-${w}.avif ${w}w`).join(', ')}" imagesizes="(max-width: 700px) 120vw, 100vw" fetchpriority="high">\n`,
   body: r => `
-<section class="hero"><div class="hero__bg">${pic(r, 'hero-valgomasis', 'Valgomasis žalsvomis sienomis: medinis stalas, kėdės ir medinė komoda', { sizes: '(max-width: 700px) 175vw, 100vw', lazy: false, high: true })}</div>
+<section class="hero"><div class="hero__bg">${pic(r, 'hero-valgomasis', 'Valgomasis žalsvomis sienomis: medinis stalas, kėdės ir medinė komoda', { sizes: '(max-width: 700px) 120vw, 100vw', lazy: false, high: true })}</div>
   <div class="wrap hero__in"><p class="hero__eyebrow"><span></span>Baldų dirbtuvė Kaune</p>
     <h1 class="hero__title">Mediniai baldai, kurie lieka <em>kartoms</em></h1>
     <p class="hero__sub">Stalai, virtuvės ir spintos pagal jūsų namų matmenis. Nuo brėžinio iki montavimo.</p>
