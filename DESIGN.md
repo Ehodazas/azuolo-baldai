@@ -2,7 +2,7 @@
 
 > Šaka `v1-tobulinimas`. Vieša versija (`main`, https://ehodazas.github.io/azuolo-baldai/) nekeičiama be patvirtinimo.
 > Grįžti: žyma `v1-pries-tobulinima` (452b8f5).
-> **Būsena: planas laukia patvirtinimo. Svetainės kodas dar nekeistas.**
+> **Būsena: planas patvirtintas 2026-12-30 (hero A) ir įgyvendintas šakoje. Laukia peržiūros prieš skelbiant.**
 
 ## Project passport
 - Type: product. Site model: catalogue + service/leads (perkama ne internetu, o per užklausą).
@@ -68,6 +68,7 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 - S6 https://www.devolkitchens.co.uk – ramybę kuria nuotraukos, ne dekoras (verified).
 - S7 https://timberwood.lt – skaičių blokas be šaltinių atrodo šabloniškai (verified).
 - S8 https://wewood.lt – kainos matomos iškart (verified).
+- Competitor scores (evaluation.md, preliminarūs, iš V3 tyrimo): WoodQ 36/52, EJ Furniture 33/52, Dutch Studio 34/52, Taurų baldai 30/52.
 - S9 https://interi.lt, S10 https://woodaim.com, S11 https://forma-objektas.lt – ta pati serifo ir kreminės kryptis (verified).
 - Rizika: V1 stilius (serifas, kreminė, kursyvinis žodis) Lietuvos rinkoje dažnas. Išskiria žalia, tikra mediena nuotraukose ir funkcijos, todėl jas stipriname.
 
@@ -85,6 +86,30 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 - Pašalinama: skaitliukai, antraščių atsiradimas po žodį, hero paralaksas, slinkties ženklas, slenkanti proceso juosta.
 - Nauja: vienas ramus skilčių atsiradimas (iki 0,5 s, tik CSS), brėžinio dydžio kaita 0,26 s. Sumažinto judesio režime – be judesio.
 
+- Motion pass: animate – palikti tik mygtukų, meniu, akordeono, įsiminimo, brėžinio ir nuotraukų judesiai, animuojami transform, opacity ir spalva; choreograph – skiltis atsiranda kaip vienas blokas, be vaikų pakopų; hero, antraštės ir kainos nejuda.
+
+## Tokens
+Žalia #2E5A4C, tamsi #17251F, mėtinė #BCD6C9 (tik ant tamsaus), kreminė #F6F2EA / #EDE6D9, paviršius #FFFDF9, ąžuolo #A8743F (fokusas, pastabos). Tekstas #1B1F1C, antrinis #585F5A (patamsintas iš #646B66 dėl kontrasto). Playfair Display 400–500 ir kursyvas, Manrope 400–700, abu vietiniai, 52 KB. Kampai 10 / 14 / 22 px ir apvalūs mygtukai.
+
+## Business functionality
+| Feature | Behaviour | Test tag |
+|---|---|---|
+| Navigacija | „Baldai“ sąrašas, meniu telefone, seni adresai nukreipiami | @navigation |
+| Pradžia | Stalo skaičiuoklė ir greita kortelė perduoda pasirinkimus | @home |
+| Projektai | Filtrai adrese, nuotraukų langas, 9 puslapiai | @filters, @gallery |
+| Mediena | 2 pavyzdžiai greta, perkėlimas į konfigūratorių | @wood |
+| Konfigūratorius | 7 parametrai, kaina, vietos, kambario patikra | @calculator, unit |
+| Mano projektas | Įsiminti, atšaukti, išlieka (localStorage `ab1-projektas`) | @favourites |
+| Užklausa | Kontekstas, failai, klaidos, demonstracinė būsena | @contact-form |
+| Kainos | Skirtukai, pavyzdinių kainų žyma | @prices |
+
+## Acceptance criteria
+- [x] Testai, axe, WebKit, 320–1920 px (rezultatai README).
+- [ ] Tikri kontaktai, kainos, nuotraukos; PHP serveris; tikras telefonas – neatlikta.
+
 ## Decisions log
+- 2026-12-30 – H1 „Baldai iš ąžuolo…“ → „Mediniai baldai, kurie lieka kartoms“: nuotraukoje tamsesnė mediena, siūlomos kelios rūšys.
+- 2026-12-30 – greita forma su telefonu pakeista kortele, kuri perduoda baldą ir matmenis į pilną užklausą: be serverio skambučio žadėti negalima.
+- 2026-12-30 – puslapius generuoja `build.mjs` (kaip V3): 25 puslapiai su viena antrašte ir vienu turinio šaltiniu.
 - 2026-12-30 – V1 tobulinama atskiroje šakoje; V2 ir V3 nekeičiamos.
 - 2026-12-30 – hero: siūlomas variantas A (Unsplash 1770988962875). Laukia patvirtinimo.

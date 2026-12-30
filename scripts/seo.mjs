@@ -8,17 +8,21 @@
 //              null              BLOCKS: decide before launch
 //   "localBusiness": "VeterinaryCare" expected schema.org type (a LocalBusiness subtype) in JSON-LD on the home page
 //                    true         any LocalBusiness type; false = not a local business (check skipped); null BLOCKS
-//   "siteUrl": "https://…"       production origin (+ basePath); og:url and sitemap <loc> must start with it
+//   "siteUrl": "https://…"       production origin (+ basePath); canonical, hreflang, og:url and sitemap <loc> must be under it.
+//                                Required when indexing is "public"
+//   "monolingual": ["blogas.html"] pages of a multilingual site that have no translation (no hreflang expected)
+// Canonical and hreflang rules: scripts/seo-links.mjs. hreflang is required only when langOverrides adds a second language.
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { linkIssues, pageLang, pathKey } from './seo-links.mjs';
 
 const urls = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!urls.length) { console.error('Usage: node scripts/seo.mjs <pageUrl>…'); process.exit(1); }
 const cfg = JSON.parse(readFileSync('qa.config.json', 'utf8'));
-const seo = { lang: 'lt', langOverrides: {}, indexing: null, localBusiness: null, siteUrl: null, ...(cfg.seo || {}) };
+const seo = { lang: 'lt', langOverrides: {}, indexing: null, localBusiness: null, siteUrl: null, monolingual: [], ...(cfg.seo || {}) };
 const blockers = [], notes = [];
 const base = new URL(cfg.basePath || '/', urls[0]);
-const pathOf = u => decodeURIComponent(new URL(u).pathname).slice(base.pathname.length).replace(/(index)?\.html$/, '').replace(/\/$/, '');
+const pathOf = u => decodeURIComponent(new URL(u).pathname).slice(base.pathname.length);
 
 // schema.org LocalBusiness and its common subtypes (https://schema.org/LocalBusiness).
 const LOCAL = new Set(('LocalBusiness AnimalShelter ArchiveOrganization AutomotiveBusiness AutoBodyShop AutoDealer AutoPartsStore AutoRental AutoRepair AutoWash GasStation MotorcycleDealer MotorcycleRepair ChildCare Dentist DryCleaningOrLaundry EmergencyService FireStation Hospital PoliceStation EmploymentAgency EntertainmentBusiness AdultEntertainment AmusementPark ArtGallery Casino ComedyClub MovieTheater NightClub FinancialService AccountingService AutomatedTeller BankOrCreditUnion InsuranceAgency FoodEstablishment Bakery BarOrPub Brewery CafeOrCoffeeShop Distillery FastFoodRestaurant IceCreamShop Restaurant Winery GovernmentOffice PostOffice HealthAndBeautyBusiness BeautySalon DaySpa HairSalon HealthClub NailSalon TattooParlor HomeAndConstructionBusiness Electrician GeneralContractor HVACBusiness HousePainter Locksmith MovingCompany Plumber RoofingContractor InternetCafe LegalService Attorney Notary Library LodgingBusiness BedAndBreakfast Campground Hostel Hotel Motel Resort VacationRental MedicalBusiness CommunityHealth Dermatology DietNutrition Emergency Geriatric Gynecologic MedicalClinic Midwifery Nursing Obstetric Oncologic Optician Optometric Otolaryngologic Pediatric Pharmacy Physician Physiotherapy PlasticSurgery Podiatric PrimaryCare Psychiatric PublicHealth ProfessionalService RadioStation RealEstateAgent RecyclingCenter SelfStorage ShoppingCenter SportsActivityLocation BowlingAlley ExerciseGym GolfCourse PublicSwimmingPool SkiResort SportsClub StadiumOrArena TennisComplex Store BikeStore BookStore ClothingStore ComputerStore ConvenienceStore DepartmentStore ElectronicsStore Florist FurnitureStore GardenStore GroceryStore HardwareStore HobbyShop HomeGoodsStore JewelryStore LiquorStore MensClothingStore MobilePhoneStore MovieRentalStore MusicStore OfficeEquipmentStore OutletStore PawnShop PetStore ShoeStore SportingGoodsStore TireShop ToyStore WholesaleStore TelevisionStation TouristInformationCenter TravelAgency VeterinaryCare').split(' '));
@@ -26,9 +30,10 @@ const LOCAL = new Set(('LocalBusiness AnimalShelter ArchiveOrganization Automoti
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const homeLd = [];
+const linkPages = [];
 try {
   for (const [i, url] of urls.entries()) {
-    const p = pathOf(url) || '/';
+    const p = pathKey(pathOf(url)) || '/';
     const res = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
     const d = await page.evaluate(() => {
       const meta = sel => document.querySelector(sel)?.getAttribute('content')?.trim() || '';
@@ -38,12 +43,15 @@ try {
         description: meta('meta[name="description"]'),
         robots: meta('meta[name="robots"]').toLowerCase(),
         og: Object.fromEntries(['og:title', 'og:description', 'og:image', 'og:url', 'og:type', 'og:locale'].map(k => [k, meta(`meta[property="${k}"]`)])),
+        canonicals: [...document.querySelectorAll('link[rel~="canonical" i]')].map(l => l.getAttribute('href') || ''),
+        alternates: [...document.querySelectorAll('link[rel~="alternate" i][hreflang]')].map(l => ({ lang: l.getAttribute('hreflang'), href: l.getAttribute('href') || '' })),
         ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
       };
     });
     const xRobots = (res?.headers()['x-robots-tag'] || '').toLowerCase();
 
-    const expectLang = Object.entries(seo.langOverrides).find(([k]) => p.startsWith(k.replace(/\/$/, '')) && k)?.[1] || seo.lang;
+    linkPages.push({ path: pathOf(url), canonicals: d.canonicals, alternates: d.alternates });
+    const expectLang = pageLang(pathOf(url), seo);
     if (!d.lang) blockers.push(`${p}: <html lang> missing`);
     else if (expectLang && !d.lang.toLowerCase().startsWith(expectLang)) blockers.push(`${p}: <html lang="${d.lang}">, expected "${expectLang}"`);
 
@@ -69,6 +77,11 @@ try {
       catch { blockers.push(`${p}: invalid JSON-LD (${raw.trim().slice(0, 60)}…)`); }
     }
   }
+
+  // Canonical and hreflang
+  const links = linkIssues(linkPages, seo);
+  blockers.push(...links.blockers);
+  notes.push(...links.notes);
 
   // LocalBusiness JSON-LD on the home page
   if (seo.localBusiness === null) blockers.push('seo.localBusiness not set in qa.config.json (schema.org type, true, or false if not a local business)');
@@ -109,8 +122,9 @@ try {
       const locs = [...(await smRes.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(m => m[1]);
       if (!locs.length) blockers.push('sitemap.xml has no <loc> entries');
       if (seo.siteUrl) { const off = locs.filter(l => !l.startsWith(seo.siteUrl)); if (off.length) blockers.push(`sitemap.xml: ${off.length} URL(s) not under siteUrl, e.g. ${off[0]}`); }
-      const listed = new Set(locs.map(l => { try { const u = new URL(l); const bp = new URL(seo.siteUrl || u.origin + (cfg.basePath || '/')).pathname; return decodeURIComponent(u.pathname).slice(bp.length).replace(/(index)?\.html$/, '').replace(/\/$/, ''); } catch { return l; } }));
-      for (const u of urls) { const p = pathOf(u); if (!listed.has(p)) blockers.push(`sitemap.xml does not list /${p}`); }
+      const listed = new Set(locs.map(l => { try { const u = new URL(l); const bp = new URL(seo.siteUrl || u.origin + (cfg.basePath || '/')).pathname; return pathKey(decodeURIComponent(u.pathname).slice(bp.length)); } catch { return l; } }));
+      for (const u of urls) { const p = pathKey(pathOf(u)); if (!listed.has(p)) blockers.push(`sitemap.xml does not list /${p}`);
+        else if (links.canonicals?.has(p) && !locs.includes(links.canonicals.get(p))) blockers.push(`sitemap.xml lists /${p} under another address than its canonical (${links.canonicals.get(p)})`); }
     }
   }
 } finally {

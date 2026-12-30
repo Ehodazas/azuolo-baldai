@@ -1,36 +1,26 @@
-# Ąžuolo Baldai — svetainė
+# Ąžuolo Baldai V1
 
-Baldų iš masyvo dirbtuvės svetainė: projektų galerija, kainoraštis su stalo skaičiuokle, krepšelis (užsakymo užklausa), paieška, medienos pavyzdžiai, matavimo ir vizito registracija, užklausos forma.
+Baldų dirbtuvės svetainė: miško žalia, kreminė, Playfair Display ir Manrope. Statinis HTML, CSS ir JavaScript be bibliotekų. Vieša versija: https://ehodazas.github.io/azuolo-baldai/
 
-Demonstracinė versija: nuotraukos iš Unsplash, atsiliepimai, įvertinimai ir kontaktai yra pavyzdiniai.
+```
+npm install        # pirmą kartą
+npm run dev        # http://127.0.0.1:5173
+npm run build      # sugeneruoja puslapius į projekto šaknį
+npm run gate:final # visos patikros
+```
 
-## Struktūra
-
-| Kelias | Paskirtis |
+| Kas | Kur keisti |
 |---|---|
-| `index.html` | Pagrindinis puslapis |
-| `projektas.html` | Projekto puslapis (`projektas.html#<projektas>` arba `?id=<projektas>`) |
-| `informacija.html` | Pirkimo sąlygos, garantija, priežiūra (juodraštis) |
-| `privatumas.html` | Privatumo politika (juodraštis) |
-| `404.html` | Puslapis „Nerasta“ |
-| `styles.css` | Visi stiliai |
-| `main.js` | Pagrindinio puslapio logika ir animacijos |
-| `js/` | Bendras kodas: išdėstymas, meniu, paieška, krepšelis, formos, projektų duomenys |
-| `js/projects-data.js` | Projektų duomenys — čia pildomi nauji darbai |
-| `config.js` | Formų ir paskyrų serverio adresai |
-| `api/uzklausa.php` | Užklausų priėmimas ir siuntimas el. paštu |
-| `img/` | Nuotraukos (`*-800.jpg` — lengvesnės kopijos telefonams) |
+| Kontaktai, baldai, projektai, kainos, DUK | `src/data.mjs` |
+| Stalo kaina | `src/client/stalas.js` (`PRICE`, `WOOD`) |
+| Išvaizda | `src/styles.css` |
+| Nuotraukos | `src/photos/`, tada `node src/images.mjs` ir `npm run build` |
+| Formos siuntimas | `src/config.js` |
 
-## Peržiūra kompiuteryje
+Sugeneruotų `*.html`, `js/`, `styles.css` ranka nekeiskite.
 
-Atidarykite `index.html` naršyklėje arba paleiskite vietinį serverį (Windows PowerShell):
+**Demonstracinis turinys:** kontaktai ir kainos pavyzdiniai, nuotraukos iliustracinės, projektai – ne atlikti darbai. Forma nieko nesiunčia, kol `src/config.js` tuščias.
 
-```
-powershell -ExecutionPolicy Bypass -File .claude/serve.ps1 -Root .
-```
+**Formos prijungimas:** PHP 7.4+ serveryje nustatykite aplinkos kintamuosius `AB_MAIL_TO`, `AB_MAIL_FROM`, `AB_ALLOWED_ORIGIN`, `src/config.js` įrašykite `formEndpoint: 'api/uzklausa.php'` ir paleiskite build. `api/uzklausa.php` tikrame serveryje dar nebandyta.
 
-ir atidarykite http://localhost:5500.
-
-## Paskelbimas
-
-Formų prijungimas, paskyros ir kas pakeisti prieš paskelbiant — žr. [INTEGRACIJA.md](INTEGRACIJA.md).
+**Licencijos:** nuotraukos – Unsplash (numeriai `src/photos/SALTINIAI.txt`); medienos pavyzdžiai – Achim Raschka, Wikimedia Commons, CC BY-SA 3.0 (autorius nurodytas `mediena.html`); šriftai – SIL OFL 1.1.

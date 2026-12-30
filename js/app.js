@@ -35,7 +35,7 @@ if (t === 'stalas') { const c = T.decode(id); return { t, id, title: `Stalas ${T
 if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, detail: `Apdaila: ${DATA.apdaila[f].toLowerCase()}`, img: DATA.mediena[w].i, url: `mediena.html#${id}` }; }
 const d = DATA[t][id]; return { t, id, title: d.t, detail: d.d, img: d.i, url: d.u };
 }
-export const thumb = i => `${ROOT}img/${i}-480.avif`;
+export const thumb = i => `${ROOT}img/${i}-480.webp`;
 function sync() {
 const n = memory.length;
 $$('[data-count]').forEach(e => { e.textContent = n; e.classList.toggle('has', n > 0); });
@@ -72,7 +72,7 @@ menu.addEventListener('click', e => { if (e.target === menu || e.target.closest(
 matchMedia('(min-width: 1160px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
 /** Stalviršis iš 15 cm pločio lamelių: kiekviena rodo kitą tos pačios medienos nuotraukos vietą. */
-export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.avif" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".2" stroke-width=".5"/>`).join('')}</g>`;
+export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.webp" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".2" stroke-width=".5"/>`).join('')}</g>`;
 const calc = $('[data-calc]');
 if (calc) {
 const input = $('#calc-l'), svg = $('[data-plan]', calc);
@@ -136,7 +136,7 @@ $('[data-p]', lb).hidden = $('[data-n]', lb).hidden = list.length < 2; $('[data-
 lb.from = from; show(); lb.showModal(); $('[data-x]', lb).focus(); lock(true);
 if (from && !calm()) { const a = from.getBoundingClientRect(); img.decode().catch(() => {}).then(() => { const b = img.getBoundingClientRect(); if (!b.width) return; const s = Math.max(.3, Math.min(1, a.width / b.width)); img.animate([{ transform: `translate(${a.x + a.width / 2 - b.x - b.width / 2}px,${a.y + a.height / 2 - b.y - b.height / 2}px) scale(${s})` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' }); }); }
 }
-const big = p => { const s = $('source', p)?.srcset.split(', ').at(-1).split(' ')[0]; const im = $('img', p); return { src: s ? new URL(s, location.href).href : im.src, alt: im.alt }; };
+const big = p => { const im = $('img', p); /* didelis AVIF tik jei naršyklė jį tikrai rodo, kitaip WebP */ const s = /\.avif$/.test(im.currentSrc) && $('source', p)?.srcset.split(', ').at(-1).split(' ')[0]; return { src: s ? new URL(s, location.href).href : im.src, alt: im.alt }; };
 const grp = $('[data-zoom-group]');
-if (grp) { const zs = $$('[data-zoom]', grp); const list = zs.map(z => big($('picture', z))); zs.forEach((z, i) => z.addEventListener('click', () => openPhotos(list, i, z))); }
+if (grp) { const zs = $$('[data-zoom]', grp); zs.forEach((z, i) => z.addEventListener('click', () => openPhotos(zs.map(x => big($('picture', x))), i, z))); }
 export { big };

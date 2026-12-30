@@ -1,14 +1,15 @@
 // Launch gate. Exit 0 = pass, 1 = blocked. Prints a short summary and blockers only.
-//   node scripts/gate.mjs           checkpoint: functional tests on the dev server + required-feature coverage
-//   node scripts/gate.mjs --final   production build → preview server → tests, Lighthouse, screenshots, links
+//   node scripts/gate.mjs           checkpoint: functional tests on the dev server + required-feature coverage (Chromium: mobile, desktop)
+//   node scripts/gate.mjs --final   production build → preview server → tests (also WebKit), Lighthouse (median), screenshots, links
 // Every gate also runs tests/qa.spec.mjs: axe-core (@a11y), fonts in use (@fonts) and, if "primaryCta" is set, the
-// above-the-fold CTA check (@cta), and checks DESIGN.md (scripts/design-check.mjs).
+// above-the-fold CTA check (@cta), tests/content.spec.mjs: content without JavaScript (@nojs), zoom (@zoom), small text
+// (@text-size; "To review" lines are for a person and do not block), and checks DESIGN.md (scripts/design-check.mjs).
 // qa.config.json "mode": "client" = full QA (integration test, [DEMO] blocks, all pages/widths, SEO checks via scripts/seo.mjs)
 //                        "demo"   = light QA (no integration, [DEMO] allowed, Lighthouse + screenshots on main pages only)
 import { spawnSync, spawn } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { testBlockers, configBlockers, requiredFeatures } from './verdict.mjs';
+import { testBlockers, configBlockers, projectBlockers, requiredFeatures, reviewNotes } from './verdict.mjs';
 import { designBlockers } from './design-check.mjs';
 
 const final = process.argv.includes('--final');
@@ -20,6 +21,7 @@ const blockers = [...configBlockers(cfg, { final }), ...designBlockers(existsSyn
 if (!final && !cfg.primaryCta?.selector) console.log('Note: primaryCta not set – H1/CTA first-screen check (@cta) is skipped now and blocks the final gate.');
 const sh = (cmdline, env = {}) => spawnSync(cmdline, { shell: true, encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
 const lastLine = r => ((r.stderr || '') + (r.stdout || '')).split('\n').map(s => s.trim()).filter(Boolean).slice(-1)[0] || `exit ${r.status}`;
+const PROJECTS = final ? ['mobile', 'desktop', 'webkit'] : ['mobile', 'desktop'];
 const base = cfg.basePath || '/';
 const urlFor = (root, p) => new URL(p.replace(/^\//, ''), new URL(base, root)).href;
 
@@ -45,7 +47,7 @@ if (motionFiles.length && !cfg.requiredFeatures.includes('@reduced-motion')) {
 }
 
 function runTests(baseURL, extraEnv) {
-  const pw = sh('npx playwright test --reporter=json', { ...(baseURL ? { BASE_URL: baseURL } : {}), ...extraEnv });
+  const pw = sh(`npx playwright test --reporter=json ${PROJECTS.map(p => `--project=${p}`).join(' ')}`, { ...(baseURL ? { BASE_URL: baseURL } : {}), ...extraEnv });
   let report;
   try { report = JSON.parse(pw.stdout); } catch { blockers.push(`Playwright gave no report: ${lastLine(pw)}`); return; }
   if (report.errors?.length) blockers.push(`Playwright errors: ${report.errors[0].message?.split('\n')[0]}`);
@@ -62,10 +64,12 @@ function runTests(baseURL, extraEnv) {
   };
   (report.suites || []).forEach(s => walk(s));
   const { blockers: tb, failed } = testBlockers(tests, requiredFeatures(cfg, { final, client }));
-  blockers.push(...tb);
+  blockers.push(...tb, ...projectBlockers(tests, PROJECTS));
   // Respect Playwright's own exit code even if the report looked fine.
   if (pw.status !== 0 && !failed.length) blockers.push(`Playwright exited ${pw.status}: ${lastLine(pw)}`);
   console.log(`Tests${baseURL ? ` (${baseURL})` : ''}: ${tests.filter(t => t.status === 'expected').length} passed, ${failed.length} failed, ${tests.filter(t => t.status === 'skipped').length} skipped`);
+  const review = reviewNotes(tests);
+  if (review.length) console.log(`To review (does not block):\n${review.slice(0, 10).map(r => `  - ${r}`).join('\n')}${review.length > 10 ? `\n  … and ${review.length - 10} more` : ''}`);
 }
 
 function checkTestEmail() {

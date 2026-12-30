@@ -1,9 +1,10 @@
 // Regression tests for gate verdict rules: npm run qa:verdict-test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { testBlockers, configBlockers, requiredFeatures } from './verdict.mjs';
+import { testBlockers, configBlockers, projectBlockers, requiredFeatures, reviewNotes, ALWAYS } from './verdict.mjs';
 
 const t = (title, status, tags = [], project = 'mobile', ann = []) => ({ title, status, tags, project, ann, error: '' });
+const always = ALWAYS.map(x => [x, false]);
 const req = (...tags) => tags.map(x => [x, false]);
 
 test('all required tests passed → no blockers', () => {
@@ -47,20 +48,32 @@ test('final gate without primaryCta → blocker; checkpoint → none', () => {
 
 test('@cta becomes required when primaryCta is set; integration only in final client', () => {
   const cfg = { requiredFeatures: ['@navigation'], primaryCta: { selector: 'x' }, integrationFeatures: ['@contact-form'] };
-  assert.deepEqual(requiredFeatures(cfg, { final: false, client: true }), [['@navigation', false], ['@cta', false], ['@fonts', false]]);
-  assert.equal(requiredFeatures(cfg, { final: true, client: true }).length, 4);
-  assert.equal(requiredFeatures(cfg, { final: true, client: false }).length, 3);
+  assert.deepEqual(requiredFeatures(cfg, { final: false, client: true }), [['@navigation', false], ['@cta', false], ...always]);
+  assert.equal(requiredFeatures(cfg, { final: true, client: true }).length, 3 + always.length);
+  assert.equal(requiredFeatures(cfg, { final: true, client: false }).length, 2 + always.length);
 });
 
 test('@cta skipped everywhere while primaryCta set → blocker (H1/CTA check never ran)', () => {
   const cfg = { requiredFeatures: [], primaryCta: { selector: 'x' } };
-  const r = testBlockers([t('cta', 'skipped', ['@cta']), t('cta', 'skipped', ['@cta'], 'desktop'), t('f', 'expected', ['@fonts'])], requiredFeatures(cfg, { final: true, client: true }));
+  const r = testBlockers([t('cta', 'skipped', ['@cta']), t('cta', 'skipped', ['@cta'], 'desktop'), ...ALWAYS.map(x => t(x, 'expected', [x]))], requiredFeatures(cfg, { final: true, client: true }));
   assert.equal(r.blockers.length, 1);
 });
 
+test('a browser project that never ran or only skipped → blocker', () => {
+  const tests = [t('nav', 'expected'), t('nav', 'expected', [], 'desktop'), t('nav', 'skipped', [], 'webkit')];
+  assert.deepEqual(projectBlockers(tests, ['mobile', 'desktop']), []);
+  assert.match(projectBlockers(tests, ['mobile', 'desktop', 'webkit'])[0], /"webkit"/);
+});
+
+test('review notes are collected once and never block', () => {
+  const tests = [t('s', 'expected', ['@text-size'], 'mobile', [{ type: 'review', description: 'a' }]), t('s', 'expected', ['@text-size'], 'desktop', [{ type: 'review', description: 'a' }])];
+  assert.deepEqual(reviewNotes(tests), ['a']);
+  assert.deepEqual(testBlockers(tests, req('@text-size')).blockers, []);
+});
+
 test('@fonts is always required: missing or failing fonts test → blocker', () => {
-  const req = requiredFeatures({ requiredFeatures: [] }, { final: false, client: false });
-  assert.deepEqual(req, [['@fonts', false]]);
+  assert.deepEqual(requiredFeatures({ requiredFeatures: [] }, { final: false, client: false }), always);
+  const req = [['@fonts', false]];
   assert.match(testBlockers([], req).blockers[0], /@fonts: no tests/);
   assert.equal(testBlockers([t('fonts', 'unexpected', ['@fonts']), t('fonts', 'unexpected', ['@fonts'], 'desktop')], req).blockers.length, 3);
 });

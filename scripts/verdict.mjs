@@ -25,6 +25,15 @@ export function testBlockers(tests, required) {
   return { blockers, failed, blocked, skipped: tests.filter(t => t.status === 'skipped') };
 }
 
+// Every browser project of the gate must really have run: at least one passed test each.
+export function projectBlockers(tests, projects) {
+  return projects.filter(p => !tests.some(t => t.project === p && t.status === 'expected'))
+    .map(p => `no passing test in the "${p}" project – check playwright.config.mjs and the installed browsers`);
+}
+
+// { type: 'review' } annotations: things a person should judge. Printed by the gate, never blockers.
+export const reviewNotes = tests => [...new Set(tests.flatMap(t => (t.ann || []).filter(a => a.type === 'review').map(a => a.description)))];
+
 // Config-level rules: the H1/CTA first-screen check is mandatory at launch.
 export function configBlockers(cfg, { final }) {
   const b = [];
@@ -32,10 +41,13 @@ export function configBlockers(cfg, { final }) {
   return b;
 }
 
+// Required by every gate: @fonts – tests/qa.spec.mjs; @nojs, @zoom, @text-size – tests/content.spec.mjs
+export const ALWAYS = ['@fonts', '@nojs', '@zoom', '@text-size'];
+
 export function requiredFeatures(cfg, { final, client }) {
   const list = [...new Set(cfg.requiredFeatures || [])];
   if (cfg.primaryCta?.selector && !list.includes('@cta')) list.push('@cta');
-  if (!list.includes('@fonts')) list.push('@fonts'); // fonts in use must be loaded – tests/qa.spec.mjs
+  for (const tag of ALWAYS) if (!list.includes(tag)) list.push(tag);
   const req = list.map(f => [f, false]);
   if (final && client) (cfg.integrationFeatures || []).forEach(f => req.push([f, true]));
   return req;

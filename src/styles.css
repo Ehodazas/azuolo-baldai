@@ -208,3 +208,4 @@ legend output,.rng output{font-family:var(--serif);font-size:1.25rem;color:var(-
 @media (min-width:900px){.facts:has(>:nth-child(4):last-child),.facts:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}}
 .section:not(.section--alt)+.band-w{padding-top:0}.cfgp main{padding-bottom:88px}.pcard h3,.nx strong{text-wrap:balance}
 .boards .bd,.boards article:nth-child(n+4) .bd{height:120px}
+code{font:inherit;font-weight:600}output{font-weight:400}

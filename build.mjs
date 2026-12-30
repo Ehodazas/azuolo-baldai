@@ -100,7 +100,7 @@ const pcard = (r, p, sizes, first = 0) => { const [im, alt, pos] = p.images[0]; 
 const rows = l => `<div class="prices">${l.map(([n, d, p]) => `<div class="row"><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><span>${p.replace(/ /g, '\u00a0')}</span></div>`).join('')}</div>`;
 const priceNote = '<p class="note"><strong>Pavyzdinės kainos.</strong> Jos rodo, kaip veiktų kainoraštis. Tikras kainas turi patvirtinti dirbtuvė.</p>';
 const facts = l => `<dl class="facts">${l.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
-const seg = (name, map, legend, def, sub = {}) => `<fieldset data-group="${name}"><legend>${legend}</legend><div class="seg">${Object.entries(map).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${def === k ? ' checked' : ''}><span>${name === 'wood' ? `<i style="background-image:url(img/mediena-${k}-480.avif)"></i>` : ''}${v.name}${sub[k] ? `<small>${sub[k]}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
+const seg = (name, map, legend, def, sub = {}) => `<fieldset data-group="${name}"><legend>${legend}</legend><div class="seg">${Object.entries(map).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${def === k ? ' checked' : ''}><span>${name === 'wood' ? `<i style="background-image:url(img/mediena-${k}-480.webp)"></i>` : ''}${v.name}${sub[k] ? `<small>${sub[k]}</small>` : ''}</span></label>`).join('')}</div></fieldset>`;
 
 const pages = [];
 /* ---------- Pradžia ---------- */
@@ -133,7 +133,7 @@ pages.push(page({
 
 <section class="section section--alt" id="paslaugos"><div class="wrap">${h('Baldai', 'Ką <em>gaminame</em>', 'Kiekvienoje grupėje rasite, ką išmatuoti ir kas lemia kainą.')}
   <div class="cards swipe">${CATEGORIES.map(c => `<a href="baldai/${c.id}.html" class="card">${pic(r, c.hero, heroAlt(c), { sizes: '(max-width: 640px) 82vw, (max-width: 1100px) 46vw, 30vw', pos: c.pos })}<div class="card__body"><h3 class="card__tag">${c.nav}</h3><p>${esc(c.types.slice(0, 3).map((t, i) => (i ? lc(t[1]) : t[1])).join(', '))}</p></div></a>`).join('')}
-    <a href="stalo-konfiguratorius.html" class="card card--cfg"><svg viewBox="-6 0 412 250" aria-hidden="true">${T.planSVG({ ...T.DEFAULT, shape: 'ovalus', l: 220, w: 100 })}</svg><div class="card__body"><h3 class="card__tag">Stalas pagal jus</h3><p>Pasirinkite formą, medieną ir ilgį, iškart matysite vietų skaičių.</p></div></a></div>${illus()}
+    <a href="stalo-konfiguratorius.html" class="card card--cfg"><svg viewBox="-6 0 412 250" aria-hidden="true">${T.planSVG({ ...T.DEFAULT, shape: 'ovalus', l: 220, w: 100 }).replace('id="tc"', 'id="tc-k"').replace('url(#tc)', 'url(#tc-k)')}</svg><div class="card__body"><h3 class="card__tag">Stalas pagal jus</h3><p>Pasirinkite formą, medieną ir ilgį, iškart matysite vietų skaičių.</p></div></a></div>${illus()}
 </div></section>
 
 <section class="section" id="darbai"><div class="wrap">${h('Projektai', 'Sprendimai, <em>kuriuos verta pamatyti</em>', 'Prie kiekvieno pavyzdžio aprašyta, kaip tokį baldą gamintume ir ką matuotume pas jus.')}

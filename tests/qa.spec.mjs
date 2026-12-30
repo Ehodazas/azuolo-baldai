@@ -7,7 +7,7 @@
 //
 // Primary CTA (@cta, optional): off while "primaryCta" is null. Enable per project:
 //   "primaryCta": { "selector": "[data-testid=primary-cta]", "pages": [""], "dismiss": null }
-//   Checks at 390×844 (mobile project) and 1440×900 (desktop project) before any scrolling: the CTA is visible,
+//   Checks at 390×844 (mobile and webkit projects) and 1440×900 (desktop project) before any scrolling: the CTA is visible,
 //   fully inside the viewport and not covered, and the page's single H1 is fully inside the first screen.
 //   The final gate requires primaryCta to be set; @cta then becomes a required feature.
 //   "dismiss": optional selector clicked first (e.g. a cookie banner's reject button), only if it is visible.
@@ -68,7 +68,7 @@ test.describe('accessibility @a11y', () => {
 
 test.describe('H1 and primary CTA above the fold @cta', () => {
   const cta = CFG.primaryCta;
-  const VIEWPORT = { mobile: [390, 844], desktop: [1440, 900] };
+  const VIEWPORT = { mobile: [390, 844], webkit: [390, 844], desktop: [1440, 900] };
   for (const path of cta?.pages || ['']) {
     test(`/${path}: H1 and primary CTA visible and uncovered in the first screen`, async ({ page }, info) => {
       test.skip(!cta?.selector, 'primaryCta not set in qa.config.json'); // the gate blocks this in --final
