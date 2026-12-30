@@ -1,5 +1,5 @@
-import DATA from './data.js?v=myal1pyc';
-import * as T from './stalas.js?v=myal1pyc';
+import DATA from './data.js?v=myamw6v6';
+import * as T from './stalas.js?v=myamw6v6';
 export const $ = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 export const ROOT = document.documentElement.dataset.root || '';

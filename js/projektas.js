@@ -1,4 +1,4 @@
-import { $, T, store, info, thumb, toast, esc, plural, topImage, TONE } from './app.js?v=myal1pyc';
+import { $, T, store, info, thumb, toast, esc, plural, topImage, TONE } from './app.js?v=myamw6v6';
 const root = $('[data-my]'); const G = [['stalas', 'Stalai'], ['baldas', 'Baldai'], ['projektas', 'Projektai'], ['mediena', 'Mediena']];
 const draw = () => {
 const items = store.items().map(k => ({ k, ...info(k) })); root.classList.toggle('has', items.length > 0);

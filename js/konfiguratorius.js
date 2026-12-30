@@ -1,4 +1,4 @@
-import { $, $$, T, store, toast, topImage, calm, TONE, plural } from './app.js?v=myal1pyc';
+import { $, $$, T, store, toast, topImage, calm, TONE, plural } from './app.js?v=myamw6v6';
 const root = $('[data-cfg]'), form = $('.cfg__f', root), plan = $('[data-plan]', root), side = $('[data-side]', root), view = $('[data-view]', root), len = $('#c-l');
 let cfg = T.decode(location.hash.slice(1)) || { ...T.DEFAULT };
 let editing = store.has('stalas:' + T.encode(cfg)) ? 'stalas:' + T.encode(cfg) : null;

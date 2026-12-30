@@ -54,13 +54,13 @@ function pic(r, name, alt, { sizes = '100vw', pos = '', lazy = true, high = fals
   return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${m.ws.filter(w => w <= max).map(w => `${r}img/${name}-${w}.avif ${w}w`).join(', ')}" sizes="${sizes}"><img src="${r}img/${name}.webp" width="${m.w}" height="${m.h}" alt="${esc(alt)}" style="background-image:url(${m.b})${pos ? `;object-position:${pos};background-position:${pos}` : ''}"${high ? ' fetchpriority="high"' : ''}${lazy ? ' loading="lazy"' : ''} decoding="async"${attrs}></picture>`;
 }
 const save = (key, name, cls = '') => `<button class="save ${cls}" type="button" data-add="${key}" aria-pressed="false" aria-label="Išsaugoti: ${esc(name)}">${ico('mark')}<span data-label>Išsaugoti</span></button>`;
-const NAV = [['projektai.html', 'Projektai'], ['mediena.html', 'Medžiagos'], ['kainos.html', 'Kainos'], ['apie.html', 'Apie mus'], ['index.html#kontaktai', 'Kontaktai']];
+const NAV = [['projektai.html', 'Projektai'], ['mediena.html', 'Medžiagos'], ['kainos.html', 'Kainos'], ['apie.html', 'Apie mus'], ['#kontaktai', 'Kontaktai']];
 const illus = (t = 'Nuotraukos iliustracinės, ne mūsų atlikti darbai.') => `<p class="illus">${t}</p>`;
 const heroAlt = c => PROJECTS.flatMap(p => p.images).find(i => i[0] === c.hero)[1];
 
 function page({ path, title, desc, body, cls = '', scripts = [], nav = '', head = '', band = true, hold = false }) {
   const r = '../'.repeat(path.split('/').length - 1), here = nav || path;
-  const a = ([h, t]) => `<a href="${r}${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`;
+  const a = ([h, t]) => `<a href="${h[0] === '#' ? '' : r}${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`;
   const cats = CATEGORIES.map(c => ({ ...c, u: `${r}baldai/${c.id}.html` }));
   const html = `<!doctype html>
 <html lang="lt" data-root="${r}">
@@ -105,10 +105,10 @@ ${band ? `<section class="cta"><div class="wrap cta__in"><div><h2 class="h3">${b
 </main>
 <footer class="footer" id="meniu-apacioje"><div class="wrap">
   <div class="footer__top">
-    <div class="footer__brand"><span class="logo logo--light">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></span><p>Individualių baldų projektavimas ir gamyba Kaune.</p></div>
-    <div class="footer__col"><h2>Baldai</h2>${cats.map(c => `<a href="${c.u}">${c.nav}</a>`).join('')}</div>
-    <div class="footer__col"><h2>Informacija</h2><a href="${r}apie.html">Apie mus</a><a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
-    <div class="footer__col"><h2>Kontaktai</h2><a href="tel:${SITE.phoneHref}">${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a><span>${SITE.address}</span><span>${SITE.hours}</span></div>
+    <div class="footer__brand"><span class="logo logo--light">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></span><p>Individualių baldų projektavimas ir gamyba.</p></div>
+    <div class="footer__col"><h2>Baldai</h2>${cats.map(c => `<a href="${c.u}">${c.nav}</a>`).join('')}<a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a></div>
+    <div class="footer__col"><h2>Informacija</h2><a href="${r}apie.html">Apie mus</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}procesas.html#duk">Dažniausi klausimai</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
+    <div class="footer__col footer__c" id="kontaktai"><h2>Kontaktai</h2><a href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a><a href="mailto:${SITE.email}">${ico('mail')}${SITE.email}</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaunas" target="_blank" rel="noopener">${ico('pin')}${SITE.address}<span class="vh"> („Google Maps“, naujame lange)</span></a><span>${ico('clock')}${SITE.hours}</span></div>
   </div>
   <div class="footer__bottom"><p><strong>Demonstracinė svetainė.</strong> Įmonė, skaičiai, kontaktai ir kainos pavyzdiniai, nuotraukos iliustracinės.</p><a href="${r}privatumas.html">Privatumo politika</a></div>
 </div></footer>
@@ -166,15 +166,7 @@ pages.push(page({
 
 <section class="section section--line" id="procesas"><div class="wrap">${h('', 'Užsakymo eiga', '<a class="link-arrow" href="procesas.html">Kaip pasiruošti konsultacijai</a>')}${stepsHTML('h3')}</div></section>
 
-<section class="section section--line" id="duk"><div class="wrap faq"><h2 class="h2">Dažniausi klausimai</h2><dl class="faq__list">${FAQ.map(([q, t]) => `<div><dt>${q}</dt><dd>${t}</dd></div>`).join('')}</dl></div></section>
-
-<section class="contact" id="kontaktai"><div class="wrap contact__grid"><div class="contact__l"><h2 class="h2">Kontaktai</h2>
-  <a class="contact__tel" href="tel:${SITE.phoneHref}">${SITE.phone}</a>
-  <dl><div><dt>El. paštas</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>Darbo laikas</dt><dd>${SITE.hours}</dd></div><div><dt>Dirbtuvė</dt><dd>${SITE.address}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaunas" target="_blank" rel="noopener">Atidaryti „Google Maps“</a></dd></div></dl>
-  <p class="contact__n">Kontaktai pavyzdiniai, bus pakeisti tikrais.</p></div>
-  <form class="ask" action="uzklausa.html" method="get" novalidate data-quick><h3 class="h3">Greita užklausa</h3><p>Kitame žingsnyje pridėsite nuotraukas ir įrašysite kontaktus.</p>
-    <div class="field"><label for="q-type">Kokių baldų reikia?</label><select id="q-type" name="tipas">${CATEGORIES.map(c => `<option value="${c.id}">${c.nav}</option>`).join('')}</select></div><div class="field"><label for="q-size">Apytiksliai matmenys</label><input id="q-size" name="matmenys" maxlength="120" placeholder="Pvz., niša 240 × 265 cm"></div><button class="btn btn--block" type="submit">Tęsti</button></form>
-</div></section>` }));
+<section class="cta cta--h"><div class="wrap cta__in"><div><h2 class="h2">Planuojate užsakyti baldus?</h2><p>Aprašykite, kokių baldų norite, ir pridėkite nuotraukų arba apytikslius matmenis. Jei patogiau, paskambinkite.</p></div><div class="acts"><a class="btn" href="uzklausa.html">Gauti pasiūlymą</a><a class="lnk" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a></div></div></section>` }));
 
 /* ---------- Baldų grupės ---------- */
 for (const c of CATEGORIES) {
@@ -264,6 +256,7 @@ pages.push(page({
   body: r => `${ph('', 'Užsakymo eiga', 'Nuo konsultacijos iki sumontuotų baldų.')}
 <div class="wrap">${stepsHTML('h2')}</div>
 <section class="section"><div class="wrap prep"><figure class="prep__i">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(max-width: 900px) 92vw, 40vw', lazy: false, pos: '70% 50%' })}<figcaption class="illus">Nuotrauka iliustracinė, ne iš mūsų dirbtuvės.</figcaption></figure><div><h2 class="h2">Ką paruošti konsultacijai</h2><ul class="prep__l">${PREPARE.map(([t, d], i) => `<li>${line(PREP_I[i])}<div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul></div></div></section>
+<section class="section section--line" id="duk"><div class="wrap faq"><h2 class="h2">Dažniausi klausimai</h2><dl class="faq__list">${FAQ.map(([q, t]) => `<div><dt>${q}</dt><dd>${t}</dd></div>`).join('')}</dl></div></section>
 <section class="section section--alt terms" id="sutartis"><div class="wrap">${h('', 'Kas nurodoma sutartyje', 'Šias sąlygas suderiname ir surašome prieš pradėdami gaminti.')}<dl>${ABOUT.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="illus">Svetainė demonstracinė, todėl konkrečios sąlygos čia nenurodytos.</p></div></section>` }));
 pages.push(page({
   path: 'prieziura.html', title: 'Medinių baldų priežiūra: alyva ir lakas | Ąžuolo Baldai', desc: 'Kaip valyti ir atnaujinti alyvuotus bei lakuotus medinius baldus, kokios drėgmės reikia medienai ir ko vengti.',
