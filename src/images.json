@@ -87,6 +87,17 @@
   ],
   "b": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAsABABoJbACdADQybxDgAD+tCQcoowR6PqHYM3WY7vLBMQKd21bn5qRD17L3ebhDJ/psHysgxQfxyddqeQaeAO2dOdebsuqY4SRE4AAAA=="
  },
+ "komanda-brezinys": {
+  "w": 1600,
+  "h": 2000,
+  "ws": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "b": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoQABQAPxFysFAsJqSisAgBgCIJYwCdIIjCYtnZV3+3UHuPAAD1lplp7i/HDo0tsFndJFQqg54dhdhxR8nrvRG3BHKKe/aKJsRkGbijXpqzLyCQ78IcB8awuBPmfEY+b7X/t3FCXv7zmHLOofL+L7p4+nSU1VAgAAA="
+ },
  "komoda-a1": {
   "w": 1800,
   "h": 2250,
@@ -164,14 +175,14 @@
   "b": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAgCdASoQABQAPxFyslCsJqSisAgBgCIJYwAAfKAAAOGz/vctFIrzse+qggAA"
  },
  "mediena-berzas": {
-  "w": 1080,
-  "h": 1350,
+  "w": 1024,
+  "h": 1280,
   "ws": [
    480,
    800,
-   1080
+   1024
   ],
-  "b": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAwCdASoQABQAPxFysFAsJqSisAgBgCIJYmDrRgATNLJeqAD+3aYj6KpgPbvLM4V7L4Elas3TPM0hju4ZL6fyQADLGm2UAAA="
+  "b": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoQABQAPxFwsFAsJiSisAgBgCIJYwCdAC0kAAD+6p92GEwTkTdhRD9E/AAAAA=="
  },
  "mediena-riesutmedis": {
   "w": 1080,
@@ -224,17 +235,6 @@
    1200
   ],
   "b": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAsABABoJYgCsAYuvgd5eNGpgAD+9DKrIuyWfizryUY6us61bz/z+XyO8kkJ5xw4FQM8HaDUlO9UANOyqFcaI3b/R37T57RZeEOl3Gw6Nh0nrXcsAAAA"
- },
- "meistras-rankos": {
-  "w": 1800,
-  "h": 1200,
-  "ws": [
-   480,
-   800,
-   1200,
-   1800
-  ],
-  "b": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAsABABoJZQAD42Mpi7xpWyAAP7zJPwOFhCzVyyuClDHKWb2O/PcL24hgijupyTDOh0LRokjcC5I9xqE9od/hBC38JYcMPIAAA=="
  },
  "spinta-a1": {
   "w": 1800,

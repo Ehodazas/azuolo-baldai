@@ -150,6 +150,15 @@ Atmesta: istorijos laiko juosta (nėra duomenų, būtų išgalvota); GSAP (visk�
 **Pasitikėjimo auditas – ką turi pateikti įmonė:** įmonės duomenys ir kontaktai; metai rinkoje, projektų ir darbuotojų skaičius; savos dirbtuvių, komandos ir darbų nuotraukos (su klientų sutikimu); garantijos trukmė ir sąlygos; avansas ir mokėjimo tvarka; tipinės gamybos trukmės; aptarnaujama teritorija ir atvykimo kaina; kas atlieka montavimą ir atsako už matavimo klaidas; naudojamos furnitūros gamintojai; kainos ir stalo formulė; tikri atsiliepimai; privatumo politikos duomenys.
 Svetainėje jau aiškiai pateikta: gamybos specifika, kompetencijos, eiga, medžiagos, kainos principai, priežiūra, kontaktai (pavyzdiniai).
 
+## Užbaigimo etapas 2026-12-30 (šaka `v1-final`, žymos `v1-apie-8.4`, `v1-pries-apie`)
+| Pastaba | Rezultatas |
+|---|---|
+| Sulietos nuotraukos slenkant | Slenkant įprastu greičiu neatkartota (20 ir 1,6 Mb/s, githack ir GitHub Pages: 0). Atkartota **nušokus žemyn**: 107–146 ms (20 Mb/s), 529 ms (4 Mb/s), 1 240 ms (1,6 Mb/s). Po pataisos 11, 2 ir 395 ms: po `load` likusios nuotraukos parsiunčiamos fone po tris (ne `saveData` ir ne 2G); kortelėms iki 1200 px pločio, nes 1800 px AVIF iškodavimas čia trunka iki 360 ms |
+| Persidengiantys vaizdai | Priežastis – View Transitions: puslapių perėjimas ir filtras maišė seną bei naują vaizdą. Pašalinta; filtras – 180 ms paryškėjimas, projekto nuotrauka – 0,9 s nurimimas |
+| Neveikiantis pašalinimas | **Tikra klaida:** per pirmas ~250 ms po perėjimo paspaudimą gaudavo `html`, ne mygtukas. Dingo kartu su perėjimu; testas @favourites |
+| Nėra miniatiūrų | Neatkartota: miniatiūros buvo, bet lėtai kraunantis matėsi tuščias langelis. Pridėta suliejusi miniatiūra |
+| Oranžinis beržas | Pakeistas: „Furnier messerbirke“, MatthiasKabel, CC BY-SA 3.0, spalvos nekeistos |
+
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
 |---|---|---|

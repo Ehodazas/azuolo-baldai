@@ -29,6 +29,7 @@ lova-c1 1780672823770-dc40e2181cdf
 mediena-azuolas Poly Haven oak_veneer_01 (CC0), https://polyhaven.com/a/oak_veneer_01
 mediena-uosis Poly Haven ash_veneer (CC0), https://polyhaven.com/a/ash_veneer
 meistras-oblius 1631396327481-661e938ae313
-meistras-rankos 1631396326838-de37e5f8bcbc
 meistras-kresle 1631396326646-c06a935ff3a6
 meistras-dirbtuve 1631396328075-9c65a7406f09
+komanda-brezinys 1632862378103-8248dccb7e3d
+mediena-berzas Wikimedia Commons, Furnier_messerbirke.jpg, MatthiasKabel, CC BY-SA 3.0, apkirpta, spalvos nekeistos

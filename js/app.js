@@ -32,8 +32,8 @@ clear() { const old = [...memory]; write([]); return old; }, restore(l) { write(
 export function info(key) {
 const i = key.indexOf(':'), t = key.slice(0, i), id = key.slice(i + 1);
 if (t === 'stalas') { const c = T.decode(id); return { t, id, title: `Stalas ${T.size(c)}`, detail: T.describe(c), price: T.price(c), url: `stalo-konfiguratorius.html#${id}`, cfg: c }; }
-if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, fin: !!f, detail: f ? `Apdaila: ${DATA.apdaila[f].toLowerCase()}` : DATA.mediena[w].look, img: DATA.mediena[w].i, url: `mediena.html#${w}` }; }
-const d = DATA[t][id]; return { t, id, title: d.t, detail: d.d, img: d.i, url: d.u };
+if (t === 'mediena') { const [w, f] = id.split('-'); return { t, id, title: DATA.mediena[w].t, lq: DATA.lq[DATA.mediena[w].i], fin: !!f, detail: f ? `Apdaila: ${DATA.apdaila[f].toLowerCase()}` : DATA.mediena[w].look, img: DATA.mediena[w].i, url: `mediena.html#${w}` }; }
+const d = DATA[t][id]; return { t, id, title: d.t, detail: d.d, img: d.i, lq: DATA.lq[d.i], url: d.u };
 }
 export const thumb = i => `${ROOT}img/${i}-480.webp`;
 function sync() {
@@ -74,7 +74,7 @@ menu.addEventListener('click', e => { const a = e.target.closest('a'); if (e.tar
 matchMedia('(min-width: 1160px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
 /** Kojų ir briaunų tonas, artimas medienos nuotraukai. */
-export const TONE = { azuolas: '#b08a5e', uosis: '#b89c7c', riesutmedis: '#6b4029', berzas: '#d6a46f' };
+export const TONE = { azuolas: '#b08a5e', uosis: '#b89c7c', riesutmedis: '#6b4029', berzas: '#d9b98f' };
 /** Stalviršis iš 15 cm pločio lamelių: kiekviena rodo kitą tos pačios medienos nuotraukos vietą. */
 export const topImage = (wood, extra = '') => `<g${extra}>${Array.from({ length: 10 }, (_, i) => `<svg x="20" y="${50 + i * 15}" width="360" height="15.2" viewBox="0 0 360 15.2"><image href="${ROOT}img/mediena-${wood}-800.webp" width="372" height="465" preserveAspectRatio="none" transform="translate(${360 + ((i * 47) % 100)} ${-((i * 97) % 340)}) rotate(90)"/></svg><path d="M20 ${50 + i * 15}H380" stroke="#1f1a1a" stroke-opacity=".16" stroke-width=".4"/>`).join('')}</g>`;
 const calc = $('[data-calc]');
@@ -98,6 +98,13 @@ b.addEventListener('click', () => open(m.hidden)); b.addEventListener('keydown',
 m.addEventListener('keydown', e => { const i = items.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); } });
 dd.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { open(false); b.focus(); } }); document.addEventListener('pointerdown', e => { if (!dd.contains(e.target)) open(false); }); dd.addEventListener('focusout', e => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) open(false); });
 }
+/* ---------- Nuotraukos iš anksto: įkėlus pirmą ekraną, likusios parsiunčiamos fone po tris, kad slenkant jau būtų ryškios ---------- */
+const net = navigator.connection || {};
+if (!net.saveData && !/2g/.test(net.effectiveType || '')) {
+const go = () => { const q = $$('img[loading="lazy"]'); const next = () => { const i = q.shift(); if (!i) return; i.loading = 'eager'; i.decode().catch(() => {}).then(next); }; next(); next(); next(); };
+const later = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 400));
+if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+}
 /* ---------- Įmonės skaičiai: priartėjus suskaičiuoja iki HTML jau įrašytos reikšmės ---------- */
 const nums = $$('.stats [data-count]');
 if (nums.length && !calm() && 'IntersectionObserver' in window) {
@@ -116,16 +123,12 @@ const set = (f, push) => {
 const apply = () => { let n = 0; gal.classList.toggle('pgrid--m', !f); gal.classList.toggle('pgrid--u', !!f); cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) c.dataset.i = ++n; }); gal.dataset.n = n; $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
 btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
 if (push) history.pushState(null, '', f ? `#${f}` : location.pathname);
-if (push && document.startViewTransition && !calm()) document.startViewTransition(apply); else apply();
+apply(); if (push && !calm()) gal.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
 };
 flt.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) set(b.dataset.f, true); });
 const from = () => { const h = location.hash.slice(1); if (btns.some(b => b.dataset.f === h)) set(h, false); };
 from(); document.documentElement.classList.remove('wait'); addEventListener('popstate', from);
 }
-/* ---------- Perėjimas iš galerijos į projektą ---------- */
-document.addEventListener('click', e => { const a = e.target.closest('[data-vt]'); if (!a || calm()) return; const i = $('.pcard__img, .nx__i', a.closest('.pcard') || a); if (i) i.style.viewTransitionName = 'cover'; });
-if ($('[data-cover]')) $('[data-cover]').style.viewTransitionName = 'cover';
-addEventListener('pagehide', () => setTimeout(() => $$('.pcard__img, .nx__i').forEach(i => { i.style.viewTransitionName = ''; }), 0));
 /* ---------- Nuotraukų langas ---------- */
 let lb;
 export function openPhotos(list, index, from) {
