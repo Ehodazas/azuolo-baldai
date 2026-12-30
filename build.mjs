@@ -66,7 +66,7 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
     ${NAV.map(a).join('')}
   </nav>
   <a class="nav__phone" href="tel:${SITE.phoneHref}" aria-label="Skambinti ${SITE.phone}">${ico('phone')}<span>${SITE.phone}</span></a>
-  <a class="nav__my" href="${r}mano-projektas.html"${here === 'mano-projektas.html' ? ' aria-current="page"' : ''}><span class="nav__my-t">Mano projektas</span> <span class="cnt" data-count>0</span><span class="vh" data-count-w> elementų</span></a>
+  <a class="nav__my" href="${r}mano-projektas.html"${here === 'mano-projektas.html' ? ' aria-current="page"' : ''}>${ico('mark')}<span class="nav__my-t">Mano projektas</span> <span class="cnt" data-count>0</span><span class="vh" data-count-w> elementų</span></a>
   <a class="btn btn--sm nav__cta" href="${r}uzklausa.html">Gauti pasiūlymą</a>
   <button class="burger" type="button" aria-haspopup="dialog" aria-label="Atidaryti meniu" data-menu-open><span></span><span></span></button>
 </div></div></header>
@@ -128,7 +128,7 @@ pages.push(page({
   <div class="about__text"><p class="eyebrow">Apie dirbtuvę</p><h2 class="h2">Pirmiausia matuojame, <em>tik tada braižome</em></h2>
     <p class="lead">Kiekvieną baldą pritaikome vietai, kurioje jis stovės: nišai, nuožulnioms luboms ar didelės šeimos stalui.</p>
     <ul class="ticks"><li>${ico('check')}Brėžinyje matote matmenis, medžiagas ir furnitūrą</li><li>${ico('check')}Gaminame tik tai, ką patvirtinote</li><li>${ico('check')}Atvežame, sumontuojame ir sureguliuojame</li></ul>
-    <a href="procesas.html" class="link-arrow">Kaip dirbame ${ico('arrow')}</a></div>
+    <a href="procesas.html" class="link-arrow">Kaip dirbame ${ico('arrow')}</a>${illus('Nuotraukos iliustracinės, ne iš mūsų dirbtuvės.')}</div>
 </div></section>
 
 <section class="section section--alt" id="paslaugos"><div class="wrap">${h('Baldai', 'Ką <em>gaminame</em>', 'Kiekvienoje grupėje rasite, ką išmatuoti ir kas lemia kainą.')}
@@ -136,7 +136,7 @@ pages.push(page({
     <a href="stalo-konfiguratorius.html" class="card card--cfg"><svg viewBox="-6 0 412 250" aria-hidden="true">${T.planSVG({ ...T.DEFAULT, shape: 'ovalus', l: 220, w: 100 }).replace('id="tc"', 'id="tc-k"').replace('url(#tc)', 'url(#tc-k)')}</svg><div class="card__body"><h3 class="card__tag">Stalas pagal jus</h3><p>Pasirinkite formą, medieną ir ilgį, iškart matysite vietų skaičių.</p></div></a></div>${illus()}
 </div></section>
 
-<section class="section" id="darbai"><div class="wrap">${h('Projektai', 'Sprendimai, <em>kuriuos verta pamatyti</em>', 'Prie kiekvieno pavyzdžio aprašyta, kaip tokį baldą gamintume ir ką matuotume pas jus.')}
+<section class="section" id="darbai"><div class="wrap">${h('Projektai', 'Projektai <em>su paaiškinimais</em>', 'Prie kiekvieno pavyzdžio aprašyta, kaip tokį baldą gamintume ir ką matuotume pas jus.')}
   <div class="pgrid">${[PROJECTS[1], PROJECTS[4], PROJECTS[7]].map(p => pcard(r, p, '(max-width: 640px) 92vw, 30vw')).join('')}</div>
   <p class="more"><a href="projektai.html" class="btn btn--ghost">Visi projektų pavyzdžiai ${ico('arrow')}</a></p>${illus()}
 </div></section>
@@ -151,7 +151,7 @@ pages.push(page({
     <a class="btn btn--light" href="stalo-konfiguratorius.html" data-calc-link>Tęsti konfigūratoriuje ${ico('arrow')}</a></div>
 </div></div></section>
 
-<section class="section" id="mediena"><div class="wrap">${h('Mediena', 'Keturios rūšys, <em>keturi charakteriai</em>', 'Spalva ir raštas – tik pradžia. Rūšis lemia, kaip baldas senės ir kaip jį prižiūrėsite.')}
+<section class="section" id="mediena"><div class="wrap">${h('Mediena', 'Iš kokios <em>medienos?</em>', 'Spalva ir raštas – tik pradžia. Rūšis lemia, kaip baldas senės ir kaip jį prižiūrėsite.')}
   <div class="woods">${WOODS.map(w => `<a class="wood" href="mediena.html#${w.id}-alyva">${pic(r, w.img, w.name + ', medienos raštas iš arti', { sizes: '(max-width: 640px) 46vw, 22vw' })}<h3>${w.name}</h3><p>${w.work}</p></a>`).join('')}</div>
   <p class="more"><a class="btn btn--ghost" href="mediena.html">Palyginti medieną ir plokštes ${ico('arrow')}</a></p></div></section>
 
@@ -220,8 +220,7 @@ pages.push(page({
   ${seg('wood', T.WOOD, 'Mediena', 'azuolas')}${seg('shape', T.SHAPE, 'Stalviršio forma', 'staciakampis')}
   <fieldset data-group="size"><legend>Matmenys</legend><label class="rng" for="c-l"><span data-l-name>Ilgis</span> <output data-l-out>180 cm</output></label><input id="c-l" type="range" name="l" min="120" max="300" step="5" value="180"><div data-w-row><p class="sublab" id="w-l">Plotis</p><div class="seg" role="group" aria-labelledby="w-l">${T.WIDTHS.map(w => `<label><input type="radio" name="w" value="${w}"${w === 90 ? ' checked' : ''}><span>${w} cm</span></label>`).join('')}</div></div></fieldset>
   <fieldset data-group="room"><legend>Ar tilps jūsų kambaryje? <span class="muted">(neprivaloma)</span></legend><div class="room"><div class="field"><label for="k-l">Kambario ilgis, cm</label><input id="k-l" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="field"><label for="k-w">Kambario plotis, cm</label><input id="k-w" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><p class="fit" data-fit role="status" data-testid="fit"></p></fieldset>
-  ${seg('legs', T.LEGS, 'Kojos', 'medines', { medines: 'Kampuose, su rėmu', metalines: 'Vidurys lieka laisvas' })}${seg('edge', T.EDGE, 'Briaunos profilis', 'tiesi')}<p class="fine">Briaunos profilis pavyzdinės kainos nekeičia. Jis bus nurodytas užklausoje.</p>
-  <svg class="side side-m" viewBox="-6 0 412 92" aria-hidden="true" data-side-m></svg>
+  ${seg('legs', T.LEGS, 'Kojos', 'medines', { medines: 'Kampuose, su rėmu', metalines: 'Vidurys lieka laisvas' })}<figure class="side-m"><figcaption>Vaizdas iš šono</figcaption><svg class="side" viewBox="-6 0 412 92" aria-hidden="true" data-side-m></svg></figure>${seg('edge', T.EDGE, 'Briaunos profilis', 'tiesi')}<p class="fine">Briaunos profilis pavyzdinės kainos nekeičia. Jis bus nurodytas užklausoje.</p>
   ${seg('finish', T.FINISH, 'Apdaila', 'alyva', { alyva: 'Matinė, lengva atnaujinti', lakas: 'Mažiau kasdienės priežiūros' })}
   <section class="sum" aria-labelledby="su-h"><h2 class="h3" id="su-h">Iš ko susideda <em>kaina</em></h2><dl data-parts></dl>${priceNote}<div class="acts"><a class="btn" href="uzklausa.html" data-cfg-ask>Siųsti su užklausa ${ico('arrow')}</a><button class="lnk" type="button" data-cfg-reset>Pradėti iš naujo</button></div></section>
 </form></div></div><p class="vh" role="status" data-cfg-live></p>
@@ -236,7 +235,7 @@ pages.push(page({
 pages.push(page({
   path: 'procesas.html', title: 'Kaip gaminami baldai pagal užsakymą | Ąžuolo Baldai', desc: 'Penki etapai nuo pirmos nuotraukos iki sumontuoto baldo ir ką kiekviename iš jų turite padaryti jūs.',
   body: r => `${ph('Kaip dirbame', 'Nuo nuotraukos iki <em>sumontuoto baldo</em>', 'Penki etapai. Prie kiekvieno parašyta, ko reikia iš jūsų.')}
-<section class="process process--r"><div class="wrap process__in"><div class="process__img">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(max-width: 900px) 92vw, 42vw', lazy: false, high: true, pos: '60% 50%' })}</div><ol class="steps">${STEPS.map(([t, d, y], i) => `<li class="step"><span class="step__n" aria-hidden="true">${i + 1}</span><div><h2>${t}</h2><p>${d}</p><span class="step__t">${y}</span></div></li>`).join('')}</ol></div></section>
+<section class="process process--r"><div class="wrap process__in"><div class="process__img">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(max-width: 900px) 92vw, 42vw', lazy: false, high: true, pos: '60% 50%' })}<p class="illus illus--d">Nuotrauka iliustracinė, ne iš mūsų dirbtuvės.</p></div><ol class="steps">${STEPS.map(([t, d, y], i) => `<li class="step"><span class="step__n" aria-hidden="true">${i + 1}</span><div><h2>${t}</h2><p>${d}</p><span class="step__t">${y}</span></div></li>`).join('')}</ol></div></section>
 <section class="section"><div class="wrap">${h('Pasiruošimas', 'Ką paruošti prieš <em>pirmą pokalbį</em>')}${facts([['Nuotrauka', 'Visos sienos ar kambario vaizdas, ne tik kampas, kuriame stovės baldas.'], ['Apytiksliai matmenys', 'Plotis, aukštis ir gylis. Kelių centimetrų paklaida pradžioje nesvarbi.'], ['Pavyzdys', 'Baldo, kuris patinka, nuotrauka. Naudinga parašyti ir kas jame nepatinka.'], ['Terminas', 'Jei laukia remontas ar kraustymasis, pasakykite datą. Gamybos terminą dirbtuvė patvirtina kartu su sąmata.']])}${illus()}</div></section>` }));
 pages.push(page({
   path: 'prieziura.html', title: 'Medinių baldų priežiūra: alyva ir lakas | Ąžuolo Baldai', desc: 'Kaip valyti ir atnaujinti alyvuotus bei lakuotus medinius baldus, kokios drėgmės reikia medienai ir ko vengti.',

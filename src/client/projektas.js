@@ -9,7 +9,7 @@ const draw = () => {
   root.innerHTML = `<div>${G.map(([t, h]) => { const l = items.filter(i => i.t === t); return l.length ? `<section class="my-g"><h2>${h}</h2><ul>${l.map(row).join('')}</ul></section>` : ''; }).join('')}</div><aside class="my-f"><p>${n} ${plural(n, 'elementas', 'elementai', 'elementų')} užklausai. Santrauką pridėsime prie formos, o prieš siųsdami galėsite ją pakeisti.</p><a class="btn btn--light" href="uzklausa.html">Tęsti į užklausą</a><button type="button" data-clr>Išvalyti sąrašą</button></aside>`;
 };
 root.addEventListener('click', e => {
-  const b = e.target.closest('[data-rm]'); if (b) { const k = b.dataset.rm, t = info(k).title, i = store.remove(k); toast(`Pašalinta: ${t}`, { undo: () => store.insert(k, i) }); (root.querySelector('[data-rm], a')).focus(); }
+  const b = e.target.closest('[data-rm]'); if (b) { const at = [...root.querySelectorAll('[data-rm]')].indexOf(b), k = b.dataset.rm, t = info(k).title, i = store.remove(k); toast(`Pašalinta: ${t}`, { undo: () => store.insert(k, i) }); const l = root.querySelectorAll('[data-rm]'); (l[Math.min(at, l.length - 1)] || root.querySelector('a')).focus(); }
   if (e.target.closest('[data-clr]')) { const old = store.clear(); toast('Sąrašas išvalytas', { undo: () => store.restore(old) }); root.querySelector('a')?.focus(); }
 });
 document.addEventListener('ab:projektas', draw); draw();

@@ -50,7 +50,7 @@ export function toast(text, { undo, link } = {}) {
   const el = $('[data-toast]'); clearTimeout(tt); el.classList.remove('bye'); el.innerHTML = `<span>${esc(text)}</span>${undo ? '<button type="button">Atšaukti</button>' : ''}${link ? `<a href="${ROOT}mano-projektas.html">Peržiūrėti</a>` : ''}`; el.hidden = false;
   if (undo) $('button', el).onclick = () => { undo(); hide(); };
   const hide = () => { el.classList.add('bye'); tt = setTimeout(() => { el.hidden = true; }, 220); };
-  tt = setTimeout(hide, 6000);
+  tt = setTimeout(hide, 8000);
   // kol rodyklė ar fokusas ant pranešimo, jis nedingsta
   const hold = () => clearTimeout(tt), go = () => { clearTimeout(tt); tt = setTimeout(hide, 3000); };
   el.onpointerenter = hold; el.onpointerleave = go; const u = $('button, a', el); if (u) { u.onfocus = hold; u.onblur = go; }
@@ -73,8 +73,8 @@ if (menu) {
   
   $('[data-menu-open]').addEventListener('click', () => { menu.showModal(); lock(true); });
   $('[data-menu-close]').addEventListener('click', () => menu.close());
-  menu.addEventListener('close', () => { lock(false); $('[data-menu-open]').focus(); });
-  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('a')) menu.close(); });
+  let went = false; menu.addEventListener('close', () => { lock(false); if (!went) $('[data-menu-open]').focus(); went = false; });
+  menu.addEventListener('click', e => { const a = e.target.closest('a'); if (e.target !== menu && !a) return; went = !!a; menu.close(); if (a?.hash && a.pathname === location.pathname) { const t = document.getElementById(a.hash.slice(1)); if (t) { t.tabIndex = -1; setTimeout(() => t.focus(), 0); } } });
   matchMedia('(min-width: 1160px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
 

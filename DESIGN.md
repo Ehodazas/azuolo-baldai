@@ -13,7 +13,7 @@
 ## Pradinė būklė (vieša V1, 2026-12-30)
 | Rodiklis | Dabar | Tikslas |
 |---|---|---|
-| Pradžios ilgis 1440 px | 13 988 px, 14 skilčių | ~8 500 px, 9 skiltys |
+| Pradžios ilgis 1440 px | 13 988 px, 14 skilčių | ~8 500 px, ne daugiau kaip 10 skilčių |
 | Pradžios ilgis 390 px | 19 685 px (~23 ekranai) | ~10 500 px |
 | Lighthouse telefone (3 eigų mediana) | 71 (78/69/71), prieinamumas 96 | ≥ 90 ir 100 |
 | LCP / CLS / TBT | 2,5 s / 0 / 1,2 s | ≤ 2,5 s / ≤ 0,1 / ≤ 200 ms |
@@ -44,7 +44,7 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 | Tiekėjai | Pašalinti | Blum, Hettich ir kitų naudojimas nepatvirtintas |
 | Atsiliepimai | Pašalinti | Išgalvoti. Vieta liks paruošta tikriems |
 | „Aplankykite dirbtuvę“ | Sujungti | Ta pati žinutė kaip kontaktuose |
-| DUK | Sutrumpinti | 4 klausimai be avanso, garantijos ir terminų pažadų |
+| DUK | Sutrumpinti | 5 klausimai be avanso, garantijos ir terminų pažadų |
 | Kontaktai ir forma | Patobulinti | V3 logika: privalomas vardas ir vienas kontaktas, „Mano projekto“ santrauka, aiški demonstracinė būsena |
 | Šoninis „Susisiekite“, apatinė juosta telefone | Šoninis – pašalinti | CTA jau yra antraštėje; telefone lieka viena juosta |
 | Poraštė, `informacija.html` | Sutrumpinti | Karjera, parama, naujienos ir akcijos tuščios; lieka priežiūra, eiga, privatumas |
@@ -112,4 +112,4 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 - 2026-12-30 – greita forma su telefonu pakeista kortele, kuri perduoda baldą ir matmenis į pilną užklausą: be serverio skambučio žadėti negalima.
 - 2026-12-30 – puslapius generuoja `build.mjs` (kaip V3): 25 puslapiai su viena antrašte ir vienu turinio šaltiniu.
 - 2026-12-30 – V1 tobulinama atskiroje šakoje; V2 ir V3 nekeičiamos.
-- 2026-12-30 – hero: siūlomas variantas A (Unsplash 1770988962875). Laukia patvirtinimo.
+- 2026-12-30 – hero: patvirtintas variantas A (Unsplash 1770988962875).

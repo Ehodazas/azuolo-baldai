@@ -1,6 +1,6 @@
 <?php
 /* =========================================================
-   Ąžuolo Baldai V3: užklausų priėmimas (NEPATIKRINTA tikrame serveryje) (PHP 7.4+)
+   Ąžuolo Baldai V1: užklausų priėmimas (NEPATIKRINTA tikrame serveryje) (PHP 7.4+)
    ---------------------------------------------------------
    Priima užklausos formą, dar kartą tikrina duomenis,
    apsaugo nuo brukalo ir išsiunčia laišką su priedais.
@@ -11,7 +11,7 @@
      AB_ALLOWED_ORIGIN  leidžiamas svetainės adresas, pvz. https://azuolobaldai.lt (rekomenduojama)
 
    Laiškas siunčiamas PHP mail() funkcija. Jei talpinimo
-   paslauga reikalauja SMTP, žr. INTEGRACIJA.md.
+   paslauga reikalauja SMTP, žr. README.md.
    ========================================================= */
 
 declare(strict_types=1);
