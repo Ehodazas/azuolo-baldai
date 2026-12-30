@@ -1,7 +1,7 @@
 # DESIGN.md – Ąžuolo Baldai V1, kryptingas tobulinimas
 
 > Vieša versija – `main` (https://ehodazas.github.io/azuolo-baldai/). Žymos: `v1-pries-tobulinima`, `v1-pries-tekstus`, `v1-pries-dizaina`.
-> **Būsena: 2026-12-30 dizaino etapas šakoje `v1-dizainas`. Laukia patvirtinimo prieš skelbiant.**
+> **Būsena: 2026-12-30 užbaigta ir paskelbta (`main`).** Atkūrimo žyma prieš paskutinį skelbimą – `v1-pries-apie`.
 
 ## Project passport
 - Type: product. Site model: catalogue + service/leads (perkama ne internetu, o per užklausą).
@@ -158,6 +158,8 @@ Svetainėje jau aiškiai pateikta: gamybos specifika, kompetencijos, eiga, medž
 | Neveikiantis pašalinimas | **Tikra klaida:** per pirmas ~250 ms po perėjimo paspaudimą gaudavo `html`, ne mygtukas. Dingo kartu su perėjimu; testas @favourites |
 | Nėra miniatiūrų | Neatkartota: miniatiūros buvo, bet lėtai kraunantis matėsi tuščias langelis. Pridėta suliejusi miniatiūra |
 | Oranžinis beržas | Pakeistas: „Furnier messerbirke“, MatthiasKabel, CC BY-SA 3.0, spalvos nekeistos |
+
+**Galutinis nepriklausomas auditas: 7,5/10, P0 nėra, vienas P1.** P1: keturiuose puslapiuose „Baldai“ meniu neatsidarė, nes `app.js` buvo įkeliamas du kartus (su `?v=` ir be); buvo ir viešoje versijoje. Pataisyta visa: vienoda versija visuose importuose ir testas 13 puslapių, konsolės klaidos keičiant formą, „Atšaukti“ klaviatūra, meniu riba `em` vienetais, forma be JavaScript, privatumo tekstas be spragų, skirtukų matomumas, 20 MB riba, 4 tekstai. `gate:final` po pataisymų: PASS, 627 testai.
 
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
