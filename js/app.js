@@ -103,10 +103,10 @@ const nums = $$('.stats [data-count]');
 if (nums.length && !calm() && 'IntersectionObserver' in window) {
 const io = new IntersectionObserver(l => l.forEach(e => {
 if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target, to = +el.dataset.count, D = Math.min(1100, 420 + to * 2), t0 = performance.now();
-const tick = t => { const p = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); else el.textContent = to; };
+const tick = t => { const p = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (.6 + .4 * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(tick); else el.textContent = to; };
 requestAnimationFrame(tick); setTimeout(() => { el.textContent = to; }, D + 400);
 }), { threshold: .6 });
-nums.forEach(n => io.observe(n));
+nums.filter(n => +n.dataset.count > 10 && n.getBoundingClientRect().top > innerHeight).forEach(n => { n.textContent = Math.round(n.dataset.count * .6); io.observe(n); });
 }
 /* ---------- Galerijos filtras ---------- */
 const flt = $('[data-filter]');

@@ -92,7 +92,7 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
   <a class="nav__phone" href="tel:${SITE.phoneHref}" aria-label="Skambinti ${SITE.phone}">${ico('phone')}<span>${SITE.phone}</span></a>
   <a class="nav__my" href="${r}mano-projektas.html"${here === 'mano-projektas.html' ? ' aria-current="page"' : ''} title="Išsaugoti pasirinkimai">${ico('mark')}<span class="vh">Išsaugoti pasirinkimai: </span><span class="cnt" data-count>0</span></a>
   <a class="btn btn--sm nav__cta" href="${r}uzklausa.html">Gauti pasiūlymą</a>
-  <button class="burger" type="button" aria-haspopup="dialog" aria-label="Atidaryti meniu" data-menu-open><span></span><span></span></button>
+  <a class="nojs" href="#meniu-apacioje">Meniu</a><button class="burger" type="button" aria-haspopup="dialog" aria-label="Atidaryti meniu" data-menu-open><span></span><span></span></button>
 </div></div></header>
 <dialog class="mobile-menu" id="meniu" aria-label="Meniu"><div class="mm">
   <div class="mm__top"><span class="logo">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></span><button class="mm__x" type="button" data-menu-close>Uždaryti</button></div>
@@ -103,14 +103,14 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
 ${body(r)}
 ${band ? `<section class="cta"><div class="wrap cta__in"><div><h2 class="h3">${band.t || 'Reikia baldų pagal matmenis?'}</h2><p>Atsiųskite matmenis, nuotrauką arba eskizą ir gaukite pasiūlymą.</p></div><div class="acts"><a class="btn" href="${r}uzklausa.html">Gauti pasiūlymą</a>${band.t ? `<a class="btn btn--ghost" href="${r}projektai.html">Peržiūrėti projektus</a>` : `<a class="btn btn--ghost" href="tel:${SITE.phoneHref}">${ico('phone')}${SITE.phone}</a>`}</div></div></section>` : ''}
 </main>
-<footer class="footer"><div class="wrap">
+<footer class="footer" id="meniu-apacioje"><div class="wrap">
   <div class="footer__top">
     <div class="footer__brand"><span class="logo logo--light">${logo}<span class="logo__text"><strong>Ąžuolo</strong> Baldai</span></span><p>Individualių baldų projektavimas ir gamyba Kaune.</p></div>
     <div class="footer__col"><h2>Baldai</h2>${cats.map(c => `<a href="${c.u}">${c.nav}</a>`).join('')}</div>
     <div class="footer__col"><h2>Informacija</h2><a href="${r}apie.html">Apie mus</a><a href="${r}stalo-konfiguratorius.html">Stalo konfigūratorius</a><a href="${r}mediena.html">Medžiagos ir apdaila</a><a href="${r}kainos.html">Pavyzdinės kainos</a><a href="${r}procesas.html">Užsakymo eiga</a><a href="${r}prieziura.html">Baldų priežiūra</a></div>
     <div class="footer__col"><h2>Kontaktai</h2><a href="tel:${SITE.phoneHref}">${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a><span>${SITE.address}</span><span>${SITE.hours}</span></div>
   </div>
-  <div class="footer__bottom"><p><strong>Demonstracinė svetainė.</strong> Kontaktai ir kainos pavyzdiniai, nuotraukos iliustracinės.</p><a href="${r}privatumas.html">Privatumo politika</a></div>
+  <div class="footer__bottom"><p><strong>Demonstracinė svetainė.</strong> Įmonė, skaičiai, kontaktai ir kainos pavyzdiniai, nuotraukos iliustracinės.</p><a href="${r}privatumas.html">Privatumo politika</a></div>
 </div></footer>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 </body>
@@ -150,7 +150,7 @@ pages.push(page({
   <div class="strip" tabindex="0" role="group" aria-label="Projektų pavyzdžiai">${[PROJECTS[8], PROJECTS[5], PROJECTS[7]].map(p => pcard(r, p, '(max-width: 700px) 78vw, 42vw')).join('')}</div>${illus()}
 </div></section>
 
-<section class="section section--t" id="apie"><div class="wrap ab"><div class="ab__t"><h2 class="h2">Apie mus</h2><p>${ABOUT.home}</p>${stats(ABOUT.stats.filter(x => x.home), 'stats--s', ', nuotrauka iliustracinė')}<a class="link-arrow" href="apie.html">Daugiau apie mus</a></div><figure class="ab__i wipe-l">${pic(r, 'dirbtuve-cechas', 'Šviesus baldų gamybos cechas: prie staklių ir darbastalių dirba du žmonės', { sizes: '(max-width: 900px) 92vw, 54vw', pos: '60% 60%' })}</figure></div></section>
+<section class="section section--t" id="apie"><div class="wrap ab"><div class="ab__t"><h2 class="h2">Apie mus</h2><p>${ABOUT.home}</p>${stats(ABOUT.stats.filter(x => x.home), 'stats--s', ', nuotrauka iliustracinė')}<a class="link-arrow" href="apie.html">Daugiau apie mus</a></div><figure class="ab__i wipe-l">${pic(r, 'meistras-dirbtuve', 'Stalius prie darbastalio baldų dirbtuvėse', { sizes: '(max-width: 900px) 92vw, 54vw', pos: '50% 60%' })}</figure></div></section>
 
 <section class="section section--alt" id="skaiciuokle"><div class="wrap calc" data-calc>
   <div class="calc__v"><svg ${viewBox} role="img" aria-label="Stalo vaizdas pagal pasirinktus matmenis" style="--wt:#b08a5e" data-plan>${T.viewSVG(T.DEFAULT)}</svg></div>
@@ -215,14 +215,14 @@ PROJECTS.forEach((p, i) => {
 
 /* ---------- Apie mus ---------- */
 pages.push(page({
-  path: 'apie.html', band: { t: 'Planuojate užsakyti baldus?' }, title: 'Apie mus – baldų gamyba Kaune | Ąžuolo Baldai', desc: 'Individualių baldų gamybos įmonė Kaune: projektavimas, medžiagų parinkimas, gamyba, apdaila ir montavimas. Komanda ir klientai.',
-  body: r => `${ph('', 'Apie mus', ABOUT.lead)}
-<div class="wrap"><figure class="ap__h">${pic(r, 'dirbtuve-slifavimas', 'Meistras šlifuokliu lygina šviesios medienos paviršių', { sizes: '(max-width: 1360px) 92vw, 1232px', pos: '40% 48%', lazy: false, high: true })}</figure>
+  path: 'apie.html', band: { t: 'Planuojate užsakyti baldus?' }, title: 'Apie mus – baldų gamyba Kaune | Ąžuolo Baldai', desc: 'Individualių baldų gamybos įmonė Kaune: projektavimas, medžiagų parinkimas, gamyba, apdaila ir montavimas. Kas dirba prie jūsų baldų ir kam juos gaminame.',
+  body: r => `<div class="wrap ph ph--s"><h1 class="h1">Apie mus</h1><p class="lead">${ABOUT.lead}</p></div>
+<div class="wrap"><figure class="ap__h"><div class="ap__hi">${pic(r, 'meistras-dirbtuve', 'Stalius prie darbastalio baldų dirbtuvėse, priekyje – oblius ir drožlės', { sizes: '(max-width: 1360px) 92vw, 1232px', pos: '50% 62%', lazy: false, high: true })}</div><figcaption class="illus">Nuotraukos iliustracinės: jose ne mūsų dirbtuvės ir ne mūsų darbuotojai.</figcaption></figure>
 <div class="ap__in"><p class="ap__b">${ABOUT.text[0]}</p><div><p>${ABOUT.text[1]}</p><a class="link-arrow" href="projektai.html">Projektų pavyzdžiai</a></div></div></div>
 <section class="wrap ap__s" aria-labelledby="ap-s"><h2 class="vh" id="ap-s">Įmonė skaičiais</h2>${stats(ABOUT.stats, 'stats--l')}</section>
-<section class="section section--alt"><div class="wrap ap__g"><div class="ap__p"><figure class="ap__p1 wipe-u">${pic(r, 'dirbtuve-frezavimas', 'Stalius frezuoja detalę, aplink skraido smulkios drožlės', { sizes: '(max-width: 900px) 62vw, 34vw', pos: '50% 60%' })}</figure><figure class="ap__p2">${pic(r, 'dirbtuve-zymejimas', 'Rankos pieštuku žymi medinę detalę', { sizes: '(max-width: 900px) 44vw, 20vw', pos: '46% 50%' })}</figure></div>
+<section class="section section--alt"><div class="wrap ap__g"><div class="ap__p"><figure class="ap__p1 wipe-u">${pic(r, 'meistras-kresle', 'Stalius dirbtuvėse apžiūri surinktą medinį krėslą', { sizes: '(max-width: 900px) 72vw, 34vw', pos: '50% 78%' })}</figure><figure class="ap__p2">${pic(r, 'meistras-oblius', 'Medinis oblius tarp drožlių', { sizes: '(max-width: 900px) 44vw, 20vw', pos: '60% 50%' })}</figure></div>
 <div><h2 class="h2">Nuo brėžinio iki montavimo</h2><dl class="ap__w">${ABOUT.work.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><div class="acts"><a class="link-arrow" href="procesas.html">Užsakymo eiga</a><a class="link-arrow" href="mediena.html">Medžiagos ir apdaila</a></div></div></div></section>
-<section class="ap__k"><figure class="ap__ki wipe-l">${pic(r, 'dirbtuve-cechas', 'Šviesus baldų gamybos cechas: prie staklių ir darbastalių dirba du žmonės', { sizes: '(max-width: 900px) 100vw, 60vw', pos: '62% 60%' })}</figure><div class="ap__kt"><h2 class="h2">Komanda</h2><p>${ABOUT.team}</p><dl>${ABOUT.roles.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="illus">Komandos aprašymas pavyzdinis. Nuotraukos iliustracinės, jose ne mūsų darbuotojai.</p></div></section>
+<section class="ap__k"><figure class="ap__ki wipe-l">${pic(r, 'meistras-rankos', 'Stalius odine prijuoste obliuoja lentą ant darbastalio', { sizes: '(max-width: 900px) 100vw, 60vw', pos: '70% 45%' })}</figure><div class="ap__kt"><h2 class="h2">Komanda</h2><p>${ABOUT.team}</p><h3 class="ap__kh">Kas nurodoma sutartyje</h3><dl>${ABOUT.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="illus">Komandos ir sutarties aprašymas pavyzdinis, konkrečias sąlygas nurodo įmonė.</p></div></section>
 <section class="section"><div class="wrap"><h2 class="h2">Kam gaminame baldus</h2><ul class="ap__c">${ABOUT.clients.map(([i, t, d]) => `<li>${drawn(i)}<h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>` }));
 
 /* ---------- Mediena ---------- */

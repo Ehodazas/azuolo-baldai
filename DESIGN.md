@@ -145,6 +145,11 @@ Rodikliai ir komandos aprašymas – `ABOUT` faile `src/data.mjs`. Laukas `demo:
 
 Atmesta: istorijos laiko juosta (nėra duomenų, būtų išgalvota); GSAP (viską atlieka CSS `animation-timeline`; kur nepalaikoma, turinys tiesiog matomas).
 
+**Nepriklausomas auditas: 7/10, 1 blokuojanti pastaba.** Pataisyta: viršutinė nuotrauka (priminė banglentę) ir visas rinkinys – keturi vieno fotografo kadrai iš tų pačių dirbtuvių; nuotraukų atidengimas (`overflow:hidden` tėvas tampa `view()` slinkties konteineriu, todėl keista į `overflow:clip`; taip pat atgijo kategorijų ir projektų nuotraukų priartėjimas); „Kas nurodoma sutartyje“ vietoj pasikartojančių komandos rolių; antraštės prieš nuotraukas telefone; aiškesnė demonstracinė žyma; meniu be JavaScript; 9 teksto pataisos. Neperimta: skaičių animacija ir ikonėlės (savininko prašymas; skaičiuojama nuo 60 %, tik dideli skaičiai).
+
+**Pasitikėjimo auditas – ką turi pateikti įmonė:** įmonės duomenys ir kontaktai; metai rinkoje, projektų ir darbuotojų skaičius; savos dirbtuvių, komandos ir darbų nuotraukos (su klientų sutikimu); garantijos trukmė ir sąlygos; avansas ir mokėjimo tvarka; tipinės gamybos trukmės; aptarnaujama teritorija ir atvykimo kaina; kas atlieka montavimą ir atsako už matavimo klaidas; naudojamos furnitūros gamintojai; kainos ir stalo formulė; tikri atsiliepimai; privatumo politikos duomenys.
+Svetainėje jau aiškiai pateikta: gamybos specifika, kompetencijos, eiga, medžiagos, kainos principai, priežiūra, kontaktai (pavyzdiniai).
+
 ## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
 | Elementas | Judesys | Paskirtis |
 |---|---|---|

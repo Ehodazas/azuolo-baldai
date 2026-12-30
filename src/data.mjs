@@ -260,9 +260,9 @@ export const FAQ = [
 // „Apie mus“. Viskas, kas pažymėta demo: true, yra PAVYZDYS: pritaikant svetainę įmonei keiskite reikšmę ir ištrinkite „demo“.
 // Kol yra bent vienas demo rodiklis, svetainė pati rodo pastabą „Skaičiai pavyzdiniai“.
 export const ABOUT = {
-  lead: '„Ąžuolo Baldai“ – individualių baldų gamybos įmonė Kaune. Projektuojame, gaminame ir montuojame baldus pagal patalpos matmenis ir kliento poreikius.',
-  text: ['Gaminame virtuves, spintas ir drabužines, stalus, svetainės ir miegamojo baldus.', 'Individualiai gaminamas baldas išnaudoja nišą, palėpę ar kitą vietą, kuriai netinka standartiniai matmenys. Medžiagas, furnitūrą ir vidaus išdėstymą pasirenkate patys, o visus sprendimus suderiname prieš gamybą.'],
-  home: '„Ąžuolo Baldai“ – individualių baldų gamybos įmonė Kaune. Projektuojame, gaminame ir montuojame virtuves, spintas, stalus ir kitus baldus. Dirbame su privačiais klientais, interjero dizaineriais ir verslu. Matmenis, medžiagas ir furnitūrą suderiname prieš pradėdami gaminti.',
+  lead: '„Ąžuolo Baldai“ – individualių baldų gamybos įmonė Kaune. Projektuojame, gaminame ir montuojame baldus pagal jūsų patalpos matmenis ir poreikius.',
+  text: ['Gaminame virtuves, spintas ir drabužines, stalus, svetainės ir miegamojo baldus.', 'Pagal matmenis pagamintas baldas leidžia išnaudoti nišą, palėpę ar kitą vietą, kurioje standartiniai baldai netelpa. Medžiagas, furnitūrą ir vidaus išdėstymą pasirenkate patys.'],
+  home: '„Ąžuolo Baldai“ – individualių baldų gamybos įmonė Kaune. Baldus projektuojame, gaminame ir montuojame patys, todėl dėl matmenų, kainos ir montavimo kreipiatės į vieną vietą. Dirbame su privačiais klientais, interjero dizaineriais ir verslu.',
   stats: [
     { n: 12, plus: true, label: 'metų patirties', demo: true, home: true },
     { n: 350, plus: true, label: 'įgyvendintų projektų', demo: true, home: true },
@@ -270,14 +270,20 @@ export const ABOUT = {
     { n: 5, label: 'baldų kategorijos' },
   ],
   work: [
-    ['Projektavimas', 'Pagal patalpos matmenis parengiame brėžinius ir suderiname juos su jumis.'],
+    ['Matavimas ir projektavimas', 'Išmatuojame patalpą, parengiame brėžinius ir suderiname juos su jumis.'],
     ['Medžiagų parinkimas', 'Padedame išsirinkti medieną, plokštes ir furnitūrą pagal baldo paskirtį ir biudžetą.'],
-    ['Gamyba', 'Pjauname, frezuojame ir surenkame baldų dalis pagal patvirtintą projektą.'],
+    ['Gamyba', 'Pjauname ir frezuojame detales, surenkame baldus pagal patvirtintą projektą.'],
     ['Apdaila', 'Šlifuojame paviršius ir padengiame juos alyva, laku arba dažais.'],
-    ['Pristatymas ir montavimas', 'Atvežame baldus, sumontuojame ir sureguliuojame duris bei stalčius.'],
+    ['Pristatymas ir montavimas', 'Atvežame baldus, sumontuojame ir sureguliuojame dureles ir stalčius.'],
   ],
-  team: 'Prie kiekvieno užsakymo dirba klientų konsultantas, baldų projektuotojas, staliai ir montuotojai. Matmenis, medžiagas ir terminus jie derina tarpusavyje.',
-  roles: [['Konsultavimas', 'Poreikiai, medžiagos ir biudžetas'], ['Projektavimas', 'Brėžiniai ir sąmata'], ['Gamyba', 'Detalės, surinkimas ir apdaila'], ['Montavimas', 'Pristatymas ir sureguliavimas']],
+  team: 'Prie užsakymo dirba klientų konsultantas, baldų projektuotojas, staliai ir montuotojai. Už matavimą, gamybą ir montavimą atsako ta pati įmonė.',
+  // Kas turi būti sutartyje. Konkrečias sąlygas (trukmę, dalis, terminus) įrašo įmonė – čia jos sąmoningai neišgalvotos.
+  terms: [
+    ['Kaina ir mokėjimas', 'Galutinė kaina, avansas ir likusios sumos mokėjimo tvarka.'],
+    ['Terminas', 'Gamybos trukmė ir montavimo data.'],
+    ['Medžiagos', 'Mediena, plokštės, apdaila ir furnitūra pagal suderintą projektą.'],
+    ['Garantija', 'Garantijos trukmė ir kaip šalinami trūkumai.'],
+  ],
   clients: [
     ['namas', 'Privatiems klientams', 'Baldai butams, namams ir sodyboms.'],
     ['dizainas', 'Interjero dizaineriams', 'Gamyba pagal parengtus interjero projektus ir brėžinius.'],
