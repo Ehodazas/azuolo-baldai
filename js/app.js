@@ -1,5 +1,5 @@
-import DATA from './data.js';
-import * as T from './stalas.js';
+import DATA from './data.js?v=myal1pyc';
+import * as T from './stalas.js?v=myal1pyc';
 export const $ = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 export const ROOT = document.documentElement.dataset.root || '';
@@ -71,7 +71,7 @@ $('[data-menu-open]').addEventListener('click', () => { menu.showModal(); lock(t
 $('[data-menu-close]').addEventListener('click', () => menu.close());
 let went = false; menu.addEventListener('close', () => { lock(false); if (!went) $('[data-menu-open]').focus(); went = false; });
 menu.addEventListener('click', e => { const a = e.target.closest('a'); if (e.target !== menu && !a) return; went = !!a; menu.close(); if (a?.hash && a.pathname === location.pathname) { const t = document.getElementById(a.hash.slice(1)); if (t) { t.tabIndex = -1; setTimeout(() => t.focus(), 0); } } });
-matchMedia('(min-width: 1160px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
+matchMedia('(min-width: 72.5em)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
 /** Kojų ir briaunų tonas, artimas medienos nuotraukai. */
 export const TONE = { azuolas: '#b08a5e', uosis: '#b89c7c', riesutmedis: '#6b4029', berzas: '#d9b98f' };
@@ -83,7 +83,7 @@ const input = $('#calc-l'), svg = $('[data-plan]', calc);
 const draw = () => {
 const c = T.normalize({ ...T.DEFAULT, wood: $('input[name="wood"]:checked', calc).value, l: +input.value }), n = T.seats(c);
 svg.style.setProperty('--wt', TONE[c.wood]); svg.innerHTML = T.viewSVG(c, null, { img: topImage(c.wood) });
-$('[data-len]', calc).textContent = `${c.l} cm`; input.setAttribute('aria-valuetext', `${c.l} centimetrų`); $('[data-price]', calc).textContent = T.eur(T.price(c));
+$('[data-len]', calc).textContent = `${c.l} cm`; input.setAttribute('aria-valuetext', `${c.l} ${plural(c.l, 'centimetras', 'centimetrai', 'centimetrų')}`); $('[data-price]', calc).textContent = T.eur(T.price(c));
 $('[data-seats]', calc).textContent = `Vietų skaičius: apie ${n}`; $('[data-calc-link]', calc).href = `stalo-konfiguratorius.html#${T.encode(c)}`;
 };
 calc.addEventListener('input', draw); near(calc, draw);
@@ -110,18 +110,20 @@ const nums = $$('.stats [data-count]');
 if (nums.length && !calm() && 'IntersectionObserver' in window) {
 const io = new IntersectionObserver(l => l.forEach(e => {
 if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target, to = +el.dataset.count, D = Math.min(1100, 420 + to * 2), t0 = performance.now();
-const tick = t => { const p = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (.6 + .4 * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(tick); else el.textContent = to; };
+const tick = t => { const p = Math.max(0, Math.min(1, (t - t0) / D)); el.textContent = Math.round(to * (.6 + .4 * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(tick); else el.textContent = to; };
 requestAnimationFrame(tick); setTimeout(() => { el.textContent = to; }, D + 400);
 }), { threshold: .6 });
 nums.filter(n => +n.dataset.count > 10 && n.getBoundingClientRect().top > innerHeight).forEach(n => { n.textContent = Math.round(n.dataset.count * .6); io.observe(n); });
 }
+/** Pasirinktą skirtuką telefone paslenka į matomą eilutės dalį (puslapis vertikaliai nejuda). */
+export const intoRow = t => { const r = t.parentElement; if (r.scrollWidth > r.clientWidth) r.scrollLeft = t.offsetLeft - r.offsetLeft - 24; };
 /* ---------- Galerijos filtras ---------- */
 const flt = $('[data-filter]');
 if (flt) {
 const gal = $('[data-gallery]'), cards = $$('.pcard', gal), btns = $$('[data-f]', flt);
 const set = (f, push) => {
 const apply = () => { let n = 0; gal.classList.toggle('pgrid--m', !f); gal.classList.toggle('pgrid--u', !!f); cards.forEach(c => { c.hidden = !!f && c.dataset.cat !== f; if (!c.hidden) c.dataset.i = ++n; }); gal.dataset.n = n; $('[data-filter-status]').textContent = `Rodoma: ${n} ${plural(n, 'pavyzdys', 'pavyzdžiai', 'pavyzdžių')}`; };
-btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+btns.forEach(b => { const on = b.dataset.f === f; b.setAttribute('aria-pressed', on); if (on) intoRow(b); });
 if (push) history.pushState(null, '', f ? `#${f}` : location.pathname);
 apply(); if (push && !calm()) gal.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
 };

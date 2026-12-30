@@ -11,11 +11,11 @@
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/playfair-1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/manrope-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=myakp6ji">
+<link rel="stylesheet" href="styles.css?v=myal1pyc">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="modulepreload" href="js/stalas.js"><link rel="modulepreload" href="js/data.js">
-<script type="module" src="js/app.js?v=myakp6ji"></script>
-<script type="module" src="js/uzklausa.js?v=myakp6ji"></script>
+<link rel="modulepreload" href="js/stalas.js?v=myal1pyc"><link rel="modulepreload" href="js/data.js?v=myal1pyc">
+<script type="module" src="js/app.js?v=myal1pyc"></script>
+<script type="module" src="js/uzklausa.js?v=myal1pyc"></script>
 </head>
 <body class="">
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
@@ -46,11 +46,11 @@
   <fieldset><legend>Kokių baldų reikia? <span class="muted">(galima pasirinkti kelis)</span></legend><div class="seg" data-types><label><input type="checkbox" name="tipai[]" value="virtuves"><span>Virtuvės</span></label><label><input type="checkbox" name="tipai[]" value="spintos"><span>Spintos ir drabužinės</span></label><label><input type="checkbox" name="tipai[]" value="stalai"><span>Stalai</span></label><label><input type="checkbox" name="tipai[]" value="lentynos"><span>Svetainės baldai</span></label><label><input type="checkbox" name="tipai[]" value="lovos"><span>Miegamojo baldai</span></label><label><input type="checkbox" name="tipai[]" value="kita"><span>Kita</span></label></div><div class="seg seg--sub" data-sub hidden></div></fieldset>
   <div class="form__grid"><div class="field " data-f="matmenys"><label for="matmenys">Apytiksliai matmenys <span class="muted">(neprivaloma)</span></label><input id="matmenys" name="matmenys" maxlength="200" placeholder="Pvz., niša 240 × 265 cm"><p class="err" id="matmenys-e" data-testid="form-error" hidden></p></div><div class="field " data-f="biudzetas"><label for="biudzetas">Biudžetas <span class="muted">(neprivaloma)</span></label><select id="biudzetas" name="biudzetas"><option value="">Dar nežinau</option><option value="iki-1000">Iki 1 000 €</option><option value="1000-3000">1 000–3 000 €</option><option value="3000-7000">3 000–7 000 €</option><option value="virs-7000">Daugiau nei 7 000 €</option></select><p class="err" id="biudzetas-e" data-testid="form-error" hidden></p></div>
   <div class="field field--full" data-f="zinute"><label for="zinute">Papildoma informacija <span class="muted">(neprivaloma)</span></label><textarea id="zinute" name="zinute" rows="4" maxlength="3000"></textarea><p class="err" id="zinute-e" data-testid="form-error" hidden></p></div>
-  <div class="field field--full" data-f="failai"><label for="failai">Nuotraukos, eskizai ar brėžiniai <span class="muted">(neprivaloma)</span></label><div class="upload"><input id="failai" name="failai[]" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="failai-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-hidden="true">Pasirinkti failus</span></div><ul class="fl" data-files></ul><p class="hint" id="failai-h">JPG, PNG arba PDF. Iki 5 failų, kiekvienas iki 10 MB</p><p class="err" id="failai-e" data-testid="form-error" hidden></p></div>
+  <div class="field field--full" data-f="failai"><label for="failai">Nuotraukos, eskizai ar brėžiniai <span class="muted">(neprivaloma)</span></label><div class="upload"><input id="failai" name="failai[]" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="failai-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-hidden="true">Pasirinkti failus</span></div><ul class="fl" data-files></ul><p class="hint" id="failai-h">JPG, PNG arba PDF. Iki 5 failų, kiekvienas iki 10 MB, iš viso iki 20 MB</p><p class="err" id="failai-e" data-testid="form-error" hidden></p></div>
   <div class="field field--full" data-f="laikas"><label for="laikas">Kada reikia baldų? <span class="muted">(neprivaloma)</span></label><input id="laikas" name="laikas" maxlength="100" placeholder="Pvz., iki rugsėjo"><p class="err" id="laikas-e" data-testid="form-error" hidden></p></div></div>
   <div class="hp" aria-hidden="true"><label for="website">Svetainė</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="field" data-f="sutikimas"><label class="check"><input type="checkbox" id="sutikimas" name="sutikimas" value="1" data-testid="consent" required><span>Sutinku, kad mano duomenys būtų naudojami atsakyti į šią užklausą. <a href="privatumas.html">Privatumo politika</a></span></label><p class="err" id="sutikimas-e" data-testid="form-error" hidden></p></div>
-  <button class="btn btn--block" type="submit">Siųsti užklausą</button><div class="res" data-result role="alert" tabindex="-1" hidden></div></form></div>
+  <noscript><p class="demo-n">Formai reikia JavaScript. Taip pat galite skambinti <a href="tel:+37060000000">+370 600 00000</a> arba rašyti <a href="mailto:info@azuolobaldai.lt">info@azuolobaldai.lt</a>.</p></noscript><button class="btn btn--block" type="submit">Siųsti užklausą</button><div class="res" data-result role="alert" tabindex="-1" hidden></div></form></div>
 
 </main>
 <footer class="footer" id="meniu-apacioje"><div class="wrap">

@@ -1,4 +1,4 @@
-import { $, $$, T, store, toast, topImage, calm, TONE } from './app.js';
+import { $, $$, T, store, toast, topImage, calm, TONE, plural } from './app.js?v=myal1pyc';
 const root = $('[data-cfg]'), form = $('.cfg__f', root), plan = $('[data-plan]', root), side = $('[data-side]', root), view = $('[data-view]', root), len = $('#c-l');
 let cfg = T.decode(location.hash.slice(1)) || { ...T.DEFAULT };
 let editing = store.has('stalas:' + T.encode(cfg)) ? 'stalas:' + T.encode(cfg) : null;
@@ -14,7 +14,7 @@ cancelAnimationFrame(raf); const to = { l: cfg.l, w: cfg.w, r: T.radii(cfg) }; c
 const still = from.l === to.l && from.w === to.w && from.r[0] === to.r[0] && from.r[1] === to.r[1];
 if (instant || calm() || document.hidden || still) { geo = to; paint(geo, wood); if (wood && !calm()) $('.nw', view)?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }); return; }
 const t0 = performance.now(), D = 260; const mix = (a, b, k) => a + (b - a) * k;
-const tick = t => { const p = Math.min(1, (t - t0) / D), k = 1 - (1 - p) ** 4; geo = { l: mix(from.l, to.l, k), w: mix(from.w, to.w, k), r: [mix(from.r[0], to.r[0], k), mix(from.r[1], to.r[1], k)] }; paint(geo); if (p < 1) raf = requestAnimationFrame(tick); else geo = to; };
+const tick = t => { const p = Math.max(0, Math.min(1, (t - t0) / D)), k = 1 - (1 - p) ** 4; geo = { l: mix(from.l, to.l, k), w: mix(from.w, to.w, k), r: [mix(from.r[0], to.r[0], k), mix(from.r[1], to.r[1], k)] }; paint(geo); if (p < 1) raf = requestAnimationFrame(tick); else geo = to; };
 raf = requestAnimationFrame(tick);
 };
 const fill = () => {
@@ -35,7 +35,7 @@ let soft = false; // kaina švelniai pasikeičia tik paspaudus, tempiant slankik
 const state = () => {
 room();
 const p = T.priceParts(cfg), n = T.seats(cfg), code = T.encode(cfg);
-$('[data-l-out]').textContent = `${cfg.l} cm`; len.setAttribute('aria-valuetext', `${cfg.l} centimetrų`);
+$('[data-l-out]').textContent = `${cfg.l} cm`; len.setAttribute('aria-valuetext', `${cfg.l} ${plural(cfg.l, 'centimetras', 'centimetrai', 'centimetrų')}`);
 const pr = $('[data-price]'), txt = T.eur(p.total); if (pr.textContent !== txt) { pr.textContent = txt; if (soft && !calm()) pr.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); } $('[data-seats]').textContent = `Vietų skaičius: apie ${n}`;
 const rows = [[`Stalviršio ruošinys, ${T.WOOD[cfg.wood].name.toLowerCase()}, ${p.area.toFixed(2).replace('.', ',')}\u00a0m²`, p.top], ['Kojos, pagrindas ir surinkimas', p.base]];
 if (p.legs) rows.push(['Priedas už metalines kojas', p.legs]); if (p.finish) rows.push(['Priedas už laką', p.finish]);

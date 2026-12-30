@@ -9,7 +9,7 @@ const draw = () => {
   root.innerHTML = `<div>${G.map(([t, h]) => { const l = items.filter(i => i.t === t); return l.length ? `<section class="my-g"><h2>${h}</h2><ul>${l.map(row).join('')}</ul></section>` : ''; }).join('')}</div><aside class="my-f"><p>${n} ${plural(n, 'išsaugotas pasirinkimas', 'išsaugoti pasirinkimai', 'išsaugotų pasirinkimų')}. Užklausos formoje pažymėsite, kuriuos pridėti.</p><a class="btn btn--light" href="uzklausa.html">Gauti pasiūlymą</a><button type="button" data-clr>Išvalyti sąrašą</button></aside>`;
 };
 root.addEventListener('click', e => {
-  const b = e.target.closest('[data-rm]'); if (b) { const at = [...root.querySelectorAll('[data-rm]')].indexOf(b), k = b.dataset.rm, t = info(k).title, i = store.remove(k); toast(`Pašalinta: ${t}`, { undo: () => store.insert(k, i) }); const l = root.querySelectorAll('[data-rm]'); (l[Math.min(at, l.length - 1)] || root.querySelector('a')).focus(); }
-  if (e.target.closest('[data-clr]')) { const old = store.clear(); toast('Sąrašas išvalytas', { undo: () => store.restore(old) }); root.querySelector('a')?.focus(); }
+  const b = e.target.closest('[data-rm]'); if (b) { const at = [...root.querySelectorAll('[data-rm]')].indexOf(b), k = b.dataset.rm, t = info(k).title, i = store.remove(k); toast(`Pašalinta: ${t}`, { undo: () => store.insert(k, i) }); const l = root.querySelectorAll('[data-rm]'); (e.detail === 0 && document.querySelector('[data-toast] button') || l[Math.min(at, l.length - 1)] || root.querySelector('a')).focus(); }
+  if (e.target.closest('[data-clr]')) { const old = store.clear(); toast('Sąrašas išvalytas', { undo: () => store.restore(old) }); (e.detail === 0 && document.querySelector('[data-toast] button') || root.querySelector('a'))?.focus(); }
 });
 document.addEventListener('ab:projektas', draw); draw();
