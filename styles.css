@@ -184,11 +184,12 @@ legend output,.rng output{font-family:var(--serif);font-size:1.25rem;color:var(-
 .faq__list{grid-template-columns:1fr;gap:18px}.row{gap:12px;align-items:start;padding:16px 0}.row>span{font-size:1.125rem}.contact dl{grid-template-columns:1fr;gap:14px}.prep__l{grid-template-columns:1fr;gap:20px}
 .form__grid{grid-template-columns:1fr}.cta .acts,.cta .btn{width:100%}.pj__c img,.pj--wide .pj__t{gap:16px}.pj--wide .pj__t .pj__b{margin-top:14px}.pj--wide .pj__c img{height:auto;aspect-ratio:1/1}
 .my-i{grid-template-columns:88px minmax(0,1fr);padding:10px}.my-i>img,.my-i>svg{width:88px;height:auto}.my-i>img{height:88px}.my-a{grid-column:2}.footer__top{grid-template-columns:1fr 1fr}.nx a{gap:14px;padding:12px}.nx__i{width:84px;height:72px}.nx strong{font-size:1.1875rem}.toast{padding-left:16px}}
-@media (max-width:360px){.logo__text{font-size:1.0625rem}.logo svg{width:26px;height:26px}.logo{gap:7px}.footer__top{grid-template-columns:1fr}}
+@media (max-width:360px){.logo__text{font-size:1.0625rem}.logo svg{display:none}.nav{padding-left:12px}.footer__top{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (min-width:900px){.facts:has(>:nth-child(4):last-child),.facts:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}}
 .cfgp main{padding-bottom:72px}.pcard h3,.nx strong{text-wrap:balance}
 code{font:inherit;font-weight:600}output{font-weight:400}
 .lnk{padding-block:0}.alt a{display:inline-flex;align-items:center;min-height:44px}.crumb a{min-width:44px}.range-scale{font-size:.875rem}.seg small{font-size:.875rem}
+@media (min-width:640px) and (max-width:900px){.nav{gap:14px}}
 .nav__my{gap:6px}.nav__my>svg{width:22px;height:22px;color:var(--green)}.nav__my .hf{fill:var(--green-soft)}
 [id][tabindex="-1"]:focus{outline:none}

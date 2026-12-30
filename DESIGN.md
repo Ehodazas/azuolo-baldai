@@ -1,8 +1,7 @@
 # DESIGN.md – Ąžuolo Baldai V1, kryptingas tobulinimas
 
-> Šaka `v1-tobulinimas`. Vieša versija (`main`, https://ehodazas.github.io/azuolo-baldai/) nekeičiama be patvirtinimo.
-> Grįžti: žyma `v1-pries-tobulinima` (452b8f5).
-> **Būsena: planas patvirtintas 2026-12-30 (hero A) ir įgyvendintas šakoje. Laukia peržiūros prieš skelbiant.**
+> Vieša versija – `main` (https://ehodazas.github.io/azuolo-baldai/). Žymos: `v1-pries-tobulinima`, `v1-pries-tekstus`, `v1-pries-dizaina`.
+> **Būsena: 2026-12-30 dizaino etapas šakoje `v1-dizainas`. Laukia patvirtinimo prieš skelbiant.**
 
 ## Project passport
 - Type: product. Site model: catalogue + service/leads (perkama ne internetu, o per užklausą).
@@ -81,15 +80,39 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 | S3, S4, S8 įrankis, kaina ir kambario patikra (verified) | functions | Konfigūratorius su kaina, vietomis ir kambario patikra; konfigūracija keliauja į užklausą |
 | V1 matavimas: TBT 1,2 s (verified, https://ehodazas.github.io/azuolo-baldai/) | motion | GSAP pašalinama; lieka trumpos CSS animacijos |
 
-## Motion plan (personality: ramus, šiltas; leading lens: Jakub, formose – Emil)
-- Lieka: nuotraukų priartėjimas užvedus, akordeonas, filtrai, mygtukų paspaudimas.
-- Pašalinama: skaitliukai, antraščių atsiradimas po žodį, hero paralaksas, slinkties ženklas, slenkanti proceso juosta.
-- Nauja: vienas ramus skilčių atsiradimas (iki 0,5 s, tik CSS), brėžinio dydžio kaita 0,26 s. Sumažinto judesio režime – be judesio.
+## Dizaino etapas 2026-12-30 (baldų katalogas)
+**Mintis:** svetainė skaitoma kaip gamintojo katalogas: nuotrauka, po ja pavadinimas, daugiau nieko. Žalia lieka veiksmams, ikonėlėms, kontaktams ir poraštei.
 
-- Motion pass: animate – palikti tik mygtukų, meniu, akordeono, įsiminimo, brėžinio ir nuotraukų judesiai, animuojami transform, opacity ir spalva; choreograph – skiltis atsiranda kaip vienas blokas, be vaikų pakopų; hero, antraštės ir kainos nejuda.
+Peržiūrėta 1366 px pločiu (tą pačią dieną). Room & Board (https://www.roomandboard.com/catalog/made-for-you/custom-tables) mūsų naršyklę užblokavo – **neperžiūrėta**.
+| Matyta | Sprendimas |
+|---|---|
+| deVOL: nuotraukos 296×370, stačiais kampais, pavadinimas po nuotrauka 18 px, H2 tik 24 px, pradžia 5 631 px | Pavadinimai po nuotraukomis, kampai 4 px, H2 iki 40 px (buvo 56), pradžia ~5 700 px |
+| Estuba: 761×372 šalia 353×507 – mišrios proporcijos | Kategorijos 7/5 ir 5/3/4, projektai 5/7, 4/4/4, 4/8, 6/6 |
+| Woodaim: du dideli darbai (580×435) iškart po hero, tekstas po jais | Po hero – iškart baldai; „apie“ skilties nebėra |
+| Jardan: medžiagų pavyzdžiai ~170–200 px, tik pavyzdys ir pavadinimas | Medžiagų biblioteka: 4 pavyzdžiai eilėje su paskirtimi, be dviejų didelių blokų |
+| EJ Furniture: eiga vienoje eilėje, trumpi sakiniai | Penki žingsniai eilėje su linijinėmis ikonėlėmis, 393 px (buvo 850) |
+| Artisan Born: nuotraukos 404×337, medienos pasirinkimas pagal pavyzdį | Konfigūratoriuje – tekstūrų, formų ir kojų miniatiūros |
+| Furnity 6 567, EJ 4 277, Sapelli 4 444 px pradžios | Trumpesnė pradžia rinkoje įprasta |
+
+**Atsisakyta:** užrašai virš antraščių, kortelės su šešėliais, tekstas ant nuotraukų, kapsulės (liko tik CTA mygtukai), tamsūs blokai puslapių viduryje, akordeonas trims trumpiems atsakymams, medienos palygintojas (keturios rūšys ir taip greta).
+
+**Skiriamoji detalė – stalo vaizdas:** `viewSVG` (`src/client/stalas.js`) kiekvieną tašką skaičiuoja iš matmenų, todėl proporcijos tikros; tekstūra – tos pačios rūšies nuotrauka. Be 3D bibliotekos ir be fotorealizmo pretenzijos. Atsako į klausimą „kaip atrodys mano dydžio stalas?“. Testas @calculator.
+
+**Nuotraukos:** penkių per šiltų interjerų sotis sumažinta (`TONE`, `src/images.mjs`); medienos pavyzdžiai nekeisti.
+
+## Motion plan (personality: ramus; leading lens: Emil įrankiams, Jakub nuotraukoms)
+| Elementas | Judesys | Paskirtis |
+|---|---|---|
+| Hero nuotrauka | mastelis 1.045 → 1, 1,6 s, vieną kartą; tekstas nejuda | nuotaika |
+| Kategorijų ir projektų nuotraukos | mastelis 1.09 → 1 pagal slinktį (`animation-timeline`, kur palaikoma) | gylis |
+| Užsakymo eiga | linija tarp žingsnių nusibrėžia pagal slinktį, iš kairės į dešinę | eiliškumas |
+| Stalo vaizdas | dydžio ir formos kaita 260 ms, medienos perėjimas | būsena |
+| Kaina | 180 ms tik paspaudus pasirinkimą; tempiant slankiklį – iškart | grįžtamasis ryšys |
+- Pašalinta: visų skilčių atsiradimas (fade-in). Sumažinto judesio režime judesio nėra, turinys tas pats.
+- Motion pass: animate – palikti tik judesiai su įvardyta paskirtimi, transform ir opacity; choreograph – eigos linija yra vienintelė seka, jos dalys persidengia, ikonėlės ir tekstai statiški.
 
 ## Tokens
-Žalia #2E5A4C, tamsi #17251F, mėtinė #BCD6C9 (tik ant tamsaus), kreminė #F6F2EA / #EDE6D9, paviršius #FFFDF9, ąžuolo #A8743F (fokusas, pastabos). Tekstas #1B1F1C, antrinis #585F5A (patamsintas iš #646B66 dėl kontrasto). Playfair Display 400–500 ir kursyvas, Manrope 400–700, abu vietiniai, 52 KB. Kampai 10 / 14 / 22 px ir apvalūs mygtukai.
+Žalia #2E5A4C, tamsi #17251F, mėtinė #BCD6C9 (tik ant tamsaus), kreminė #F6F2EA / #EDE6D9, paviršius #FFFDF9, ąžuolo #A8743F (fokusas). Tekstas #1B1F1C, antrinis #585F5A. Playfair Display 400–500, Manrope 400–700 (vietiniai). Skalė: hero iki 70, H1 iki 56, H2 iki 40, H3 iki 26, tekstas 16, smulkus 14–15 px. Kampai 4 px nuotraukoms, 6 px laukams; apvalūs tik CTA mygtukai.
 
 ## Business functionality
 | Feature | Behaviour | Test tag |
@@ -97,9 +120,9 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 | Navigacija | „Baldai“ sąrašas, meniu telefone, seni adresai nukreipiami | @navigation |
 | Pradžia | Stalo skaičiuoklė ir greita kortelė perduoda pasirinkimus | @home |
 | Projektai | Filtrai adrese, nuotraukų langas, 9 puslapiai | @filters, @gallery |
-| Mediena | 2 pavyzdžiai greta, perkėlimas į konfigūratorių | @wood |
+| Medžiagos | 4 rūšių biblioteka: didinimas, išsaugojimas, perkėlimas į konfigūratorių | @wood |
 | Konfigūratorius | 7 parametrai, kaina, vietos, kambario patikra | @calculator, unit |
-| Mano projektas | Įsiminti, atšaukti, išlieka (localStorage `ab1-projektas`) | @favourites |
+| Išsaugoti pasirinkimai | Išsaugoti, atšaukti, išlieka (localStorage `ab1-projektas`) | @favourites |
 | Užklausa | Kontekstas, failai, klaidos, demonstracinė būsena | @contact-form |
 | Kainos | Skirtukai, pavyzdinių kainų žyma | @prices |
 
@@ -108,6 +131,8 @@ Miško žalia #2E5A4C, tamsi #16241d, kreminė #F6F2EA; Playfair Display + Manro
 - [ ] Tikri kontaktai, kainos, nuotraukos; PHP serveris; tikras telefonas – neatlikta.
 
 ## Decisions log
+- 2026-12-30 – hero kryptis ir nuotrauka išlaikyta; tekstas pakeltas ant sienos, kad matytųsi stalas, aukštis iki 820 px. Paletė ir šriftai nekeisti, todėl atskiro eskizo nereikėjo.
+- 2026-12-30 – kainos formulė nekeista; testuojamos 1 350, 1 790 ir 1 630 € reikšmės.
 - 2026-12-30 – tekstų etapas (`v1-tekstai`, pagal `TEKSTU-AUDITAS.md`): H1 „Baldai pagal individualų užsakymą“, meniu 5 punktai, konfigūratorius po „Baldai“, „Mano projektas“ → „Išsaugoti pasirinkimai“, be kursyvo antraštėse, greita užklausa kontaktuose, techniniai teiginiai patikrinti.
 - 2026-12-30 – konfigūratoriaus kambario ribos 90/70 → 110/80 cm; kainos formulė nekeista.
 - 2026-12-30 – H1 „Baldai iš ąžuolo…“ → „Mediniai baldai, kurie lieka kartoms“: nuotraukoje tamsesnė mediena, siūlomos kelios rūšys.
