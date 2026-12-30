@@ -1,4 +1,4 @@
-import { $, $$, intoRow } from './app.js?v=myan3hee';
+import { $, $$, intoRow } from './app.js?v=myanq16y';
 const box = $('[data-tabs]'), tabs = $$('[data-tab]', box), panels = $$('[data-panel]');
 box.hidden = false; box.setAttribute('role', 'tablist'); box.setAttribute('aria-label', 'Kainos pagal baldą');
 const set = (id, focus) => {

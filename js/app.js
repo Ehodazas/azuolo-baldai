@@ -1,5 +1,5 @@
-import DATA from './data.js?v=myan3hee';
-import * as T from './stalas.js?v=myan3hee';
+import DATA from './data.js?v=myanq16y';
+import * as T from './stalas.js?v=myanq16y';
 export const $ = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 export const ROOT = document.documentElement.dataset.root || '';

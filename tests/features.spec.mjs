@@ -149,7 +149,7 @@ test.describe('užklausa @contact-form', () => {
 
 test.describe('ramesnis judesys @reduced-motion', () => {
   test('viskas matoma ir veikia be animacijų', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('./'); await expect(page.locator('.cta--h .acts')).toHaveCSS('opacity', '1'); await expect(page.locator('.hero__bg img')).toHaveCSS('transform', 'none'); const long = await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().duration > 50).length); expect(long).toBe(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('./'); await expect(page.locator('.cta--h .acts')).toHaveCSS('transform', 'none'); await expect(page.locator('.hero__bg img')).toHaveCSS('transform', 'none'); const long = await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().duration > 50).length); expect(long).toBe(0);
     await page.goto('stalo-konfiguratorius.html'); await pick(page, 'shape', 'ovalus'); expect(await page.locator('[data-plan] .top-l').getAttribute('rx')).toBe('90');
   });
 });

@@ -181,7 +181,7 @@ legend output,.rng output{font-family:var(--serif);font-size:1.25rem;color:var(-
 .ap__p2{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{transform:translateY(44px)}to{transform:translateY(-28px)}}
 .ap__w>div::before{animation:drawx linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
 .li--d path{stroke-dasharray:1;animation:pen linear both;animation-timeline:view();animation-range:entry 30% cover 30%}@keyframes pen{from{stroke-dashoffset:1}}
-.cta--h .cta__in>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}.cta--h .acts{animation-range:entry 20% entry 100%}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.cta--h .cta__in>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}.cta--h .acts{animation-range:entry 20% entry 100%}@keyframes rise{from{transform:translateY(28px)}}
 .flow li::after{animation:drawx linear both;animation-timeline:view();animation-range:entry 20% cover 32%}.flow li:nth-child(2)::after{animation-range:entry 60% cover 36%}.flow li:nth-child(3)::after{animation-range:entry 100% cover 40%}.flow li:nth-child(4)::after{animation-range:cover 24% cover 44%}@keyframes drawx{from{transform:scaleX(0)}}
 }
 }
